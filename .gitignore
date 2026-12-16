@@ -1,0 +1,4 @@
+/.env
+/.env.*
+/secrets/
+/public/api/liturgy-2027.json

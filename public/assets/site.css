@@ -1,0 +1,160 @@
+:root {
+  color-scheme: light;
+  --paper: #fbfaf6;
+  --ink: #262921;
+  --muted: #625f54;
+  --line: #e1d9cb;
+  --card: #f5efe3;
+  --accent: #315644;
+  --accent-ink: #fffdf6;
+  --tab: #e9eee6;
+}
+
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --paper: #201f1a;
+  --ink: #f4eddf;
+  --muted: #c9c0b1;
+  --line: #514b3f;
+  --card: #2d2921;
+  --accent: #bdd8c3;
+  --accent-ink: #162319;
+  --tab: #2e4133;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-appearance="light"]) {
+    color-scheme: dark;
+    --paper: #201f1a;
+    --ink: #f4eddf;
+    --muted: #c9c0b1;
+    --line: #514b3f;
+    --card: #2d2921;
+    --accent: #bdd8c3;
+    --accent-ink: #162319;
+    --tab: #2e4133;
+  }
+}
+
+[hidden] { display: none !important; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.55 system-ui, sans-serif;
+}
+a { color: var(--accent); text-underline-offset: 0.18em; }
+button, select, input, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip-link { position: absolute; inset: 0 auto auto 0; transform: translateY(-120%); padding: 0.75rem; background: var(--paper); z-index: 1; }
+.skip-link:focus { transform: translateY(0); }
+.site-header { border-bottom: 1px solid var(--line); }
+.header-inner {
+  width: min(calc(100% - 2.5rem), 68rem);
+  margin: auto;
+  min-height: 4.75rem;
+  padding: 0.75rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.brand { color: var(--ink); font: 1.65rem Georgia, serif; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.45rem; }
+nav a {
+  padding: 0.45rem 0.6rem;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 0.3rem;
+  font-size: 0.9rem;
+}
+nav a:hover, nav a[aria-current="page"] { background: var(--tab); color: var(--accent); }
+main { width: min(calc(100% - 2.5rem), 45rem); margin: auto; padding: clamp(2rem, 7vw, 5rem) 0; }
+h1, h2, h3 { margin: 0; font-family: Georgia, serif; font-weight: 400; line-height: 1.15; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.6rem); }
+h2 { font-size: clamp(1.45rem, 4vw, 2rem); }
+h3 { font-size: 1.2rem; }
+p { margin: 0.6rem 0 0; }
+.intro { max-width: 55ch; color: var(--muted); margin-top: 0.9rem; }
+.home { margin: clamp(0rem, 8vh, 5rem) auto 0; max-width: 34rem; }
+.card {
+  margin: 0;
+  padding: clamp(1.1rem, 4vw, 1.75rem);
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  background: var(--card);
+}
+.verse-card { margin-top: 1.5rem; }
+.verse-card blockquote { margin: 0; font: clamp(1.23rem, 3.5vw, 1.52rem)/1.55 Georgia, serif; }
+.verse-card p { margin: 0; }
+.verse-card figcaption, .actions { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem 0.8rem; margin-top: 1rem; }
+.verse-card figcaption, .quiet, .meta { font-size: 0.9rem; }
+.quiet, .meta { color: var(--muted); }
+.meta { margin: 0 0 0.6rem; }
+.week-celebration { margin-bottom: 0.8rem; border-inline-start: 3px solid var(--accent); }
+.home .week-celebration { margin: 0.8rem 0 0; }
+.alternate-name { display: inline-block; font-size: 0.48em; margin-left: 0.3em; color: var(--muted); }
+.calendar-controls { display: flex; align-items: end; flex-wrap: wrap; gap: 0.75rem; margin: 1.4rem 0; }
+label { display: grid; gap: 0.35rem; font-size: 0.9rem; }
+select, input, textarea, button {
+  min-height: 2.65rem;
+  max-width: 100%;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.35rem;
+  color: var(--ink);
+  background: var(--paper);
+}
+button { cursor: pointer; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+button.secondary { color: var(--ink); background: transparent; border-color: var(--line); }
+button:disabled { opacity: 0.48; cursor: default; }
+.stack { display: grid; gap: 0.8rem; }
+.stack + .stack:not(:empty) { margin-top: 1.25rem; }
+.readings { margin: 0.8rem 0; }
+.readings div { padding: 0.45rem 0; }
+.readings div + div { border-top: 1px solid var(--line); }
+.readings dt { color: var(--muted); font-size: 0.87rem; }
+.readings dd { margin: 0.1rem 0 0; }
+.reading-group { margin-top: 1rem; }
+.day-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.25rem 0; }
+.day-buttons button { min-width: 2.65rem; background: var(--paper); border-color: var(--line); color: var(--ink); }
+.day-buttons button[aria-pressed="true"] { border-color: var(--accent); background: var(--tab); }
+.day-buttons .complete { border-bottom: 3px solid var(--accent); }
+.prayer { font: 1.22rem/1.6 Georgia, serif; margin-top: 1rem; }
+.beads { display: flex; flex-wrap: wrap; gap: clamp(0.35rem, 2vw, 0.7rem); margin: 1rem 0; }
+.beads span { width: 0.85rem; height: 0.85rem; border: 1px solid var(--accent); border-radius: 50%; }
+.beads span.prayed { background: var(--accent); }
+.beads span.current { outline: 1px solid var(--accent); outline-offset: 2px; }
+.settings { margin-top: 1.25rem; display: grid; gap: 1rem; justify-items: start; }
+.plan-actions { margin-bottom: 0.8rem; }
+.plan-actions p:empty { display: none; }
+.mass-plan:not(:empty) { margin: 1.35rem 0; }
+.plan-fields { display: grid; gap: 0.9rem; min-width: 0; }
+.plan-fields h4, .plan-fields p, .plan-fields .actions { margin: 0; }
+.plan-fields textarea { width: 100%; resize: vertical; }
+.plan-fields form { margin-top: 0.75rem; }
+.plan-fields form button { justify-self: start; }
+.plan-field { display: grid; gap: 0.4rem; }
+.plan-suggestions summary { width: fit-content; color: var(--accent); cursor: pointer; }
+.plan-suggestions ul { margin: 0.5rem 0; padding-inline-start: 1.4rem; }
+.plan-suggestions li { margin-block: 0.5rem; }
+.plan-suggestions li button { min-height: 2rem; margin-top: 0.35rem; }
+.readings .plan-suggestions { margin-top: 0.3rem; }
+.mass-plan-print { display: none; }
+@media print {
+  body.printing-mass-plan > :not(.mass-plan-print) { display: none !important; }
+  .mass-plan-print { display: block; background: white; color: black; font-size: 11pt; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .mass-plan-print h1 { font-size: 22pt; }
+  .mass-plan-print h2 { font-size: 14pt; margin-top: 0.75rem; break-after: avoid; }
+  .mass-plan-print p { margin-top: 0.2rem; break-inside: avoid; }
+}
+@media (max-width: 38rem) {
+  .header-inner { align-items: flex-start; flex-direction: column; }
+  nav { gap: 0.15rem 0.2rem; }
+  nav a { padding-inline: 0.45rem; }
+}
