@@ -2,12 +2,13 @@ export const settingsKey = "tageswort.settings";
 export const novenaKey = "tageswort.novena.hope";
 export const rosaryKey = "tageswort.rosary";
 export const planPrefix = "tageswort.liturgy-plan.v1.";
+export const importedListKey = "tageswort.repertoire.imported";
 const modifiedKey = "tageswort.modified";
 const listeners = new Set();
 
 /** Documents that follow the reader to other devices when they sign in. */
 export function isSynced(key) {
-  return key === settingsKey || key === novenaKey || key === rosaryKey || key.startsWith(planPrefix);
+  return key === settingsKey || key === novenaKey || key === rosaryKey || key === importedListKey || key.startsWith(planPrefix);
 }
 
 export function readLocal(key, fallback) {

@@ -1,5 +1,5 @@
-import { readLocal, settingsKey } from "./storage.js?v=7";
-import english from "./locales/en.js?v=7";
+import { readLocal, settingsKey } from "./storage.js?v=9";
+import english from "./locales/en.js?v=9";
 
 export const languages = {
   de: "Deutsch",
@@ -23,7 +23,7 @@ const browserLanguages = globalThis.navigator?.languages ?? [];
 const requested = new URLSearchParams(globalThis.location?.search).get("lang");
 const chosen = chooseLanguage(requested, readLocal(settingsKey, {}).language, browserLanguages);
 export const locale = chosen === "en" ? english
-  : await import(`./locales/${chosen}.js?v=7`).then((module) => module.default, () => english);
+  : await import(`./locales/${chosen}.js?v=9`).then((module) => module.default, () => english);
 export const language = locale.code;
 
 const dateLocale = browserLanguages.find((tag) => tag.split("-")[0].toLowerCase() === language)
@@ -41,12 +41,14 @@ export function formatDate(date) {
 
 export const privacyURL = language === "de" ? "/datenschutz/" : "/privacy/";
 export const termsURL = language === "de" ? "/nutzungsbedingungen/" : "/terms/";
+export const aboutURL = { de: "/ueber/", id: "/tentang/" }[language] ?? "/about/";
 
 /** Replaces the English page text. Elements name their text with data-i18n. */
 export function translatePage() {
   document.documentElement.lang = language;
   for (const link of document.querySelectorAll("[data-privacy]")) link.href = privacyURL;
   for (const link of document.querySelectorAll("[data-terms]")) link.href = termsURL;
+  for (const link of document.querySelectorAll("[data-about]")) link.href = aboutURL;
   if (locale === english) return;
   for (const element of document.querySelectorAll("[data-i18n]")) element.textContent = t(element.dataset.i18n);
   for (const element of document.querySelectorAll("[data-i18n-label]")) {

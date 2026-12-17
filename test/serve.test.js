@@ -43,7 +43,7 @@ test("pages carry a strict content security policy", async () => {
 });
 
 test("versioned assets are cached for a year", async () => {
-  const versioned = await fetch(`${base}/assets/site.js?v=7`);
+  const versioned = await fetch(`${base}/assets/site.js?v=9`);
   assert.match(versioned.headers.get("cache-control"), /max-age=31536000, immutable/);
   const plain = await fetch(`${base}/assets/site.js`);
   assert.equal(plain.headers.get("cache-control"), "public, max-age=86400");

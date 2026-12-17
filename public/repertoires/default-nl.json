@@ -1,0 +1,210 @@
+{
+  "format": "tageswort.repertoire/1",
+  "id": "default-nl",
+  "name": "Suggesties van Tageswort",
+  "language": "nl",
+  "songs": [
+    {
+      "title": "Hoe helder staat de morgenster",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Epiphany"
+      ],
+      "note": "Het beeld van de ster past bij de openbaring van de Heer."
+    },
+    {
+      "title": "O kom, o kom, Immanuël",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "De herhaalde roep om Immanuël past bij de verwachting van de advent."
+    },
+    {
+      "title": "Kom tot ons, de wereld wacht",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "Het lied bidt om de komst van de Heiland."
+    },
+    {
+      "title": "Nu daagt het in het oosten",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "Het beeld van het opkomende licht past bij de advent."
+    },
+    {
+      "title": "Komt allen tezamen",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "De uitnodiging om Christus te aanbidden past bij de kersttijd."
+    },
+    {
+      "title": "Nu zijt wellekome",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "Het oude kerstlied heet Christus welkom."
+    },
+    {
+      "title": "Ere zij God",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "De lofzang van de engelen geeft de gemeenschap een vertrouwd kerstlied."
+    },
+    {
+      "title": "O hoofd vol bloed en wonden",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Het lied leidt tot overweging van het lijden van Christus."
+    },
+    {
+      "title": "Met de boom des levens",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Het lied verbindt het kruis met de hoop op nieuw leven."
+    },
+    {
+      "title": "Alles wat over ons geschreven is",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Het lied volgt Jezus op zijn weg naar Pasen."
+    },
+    {
+      "title": "Christus is opgestanden",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "De oude paasroep verkondigt de verrijzenis."
+    },
+    {
+      "title": "U zij de glorie",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Het refrein bezingt de overwinning van de verrezen Heer."
+    },
+    {
+      "title": "De Heer is waarlijk opgestaan",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Het lied geeft stem aan de paasvreugde van de gemeenschap."
+    },
+    {
+      "title": "De vreugde voert ons naar dit huis",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Het lied bezingt de vreugde om samen te komen."
+    },
+    {
+      "title": "Zomaar een dak boven wat hoofden",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Het lied gaat over het huis waar mensen Gods Woord horen."
+    },
+    {
+      "title": "Heer, onze Heer, hoe zijt Gij aanwezig",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Het lied bezingt Gods nabijheid bij wie samenkomen."
+    },
+    {
+      "title": "Zolang er mensen zijn op aarde",
+      "parts": [
+        "gifts"
+      ],
+      "note": "Het lied dankt God voor wat Hij geeft."
+    },
+    {
+      "title": "Het brood in de aarde gevonden",
+      "parts": [
+        "gifts"
+      ],
+      "note": "Het lied verbindt brood en wijn met het leven van mensen."
+    },
+    {
+      "title": "Ubi caritas",
+      "parts": [
+        "communion"
+      ],
+      "note": "Het gezang verbindt de communie met liefde en eenheid."
+    },
+    {
+      "title": "Adoro te devote",
+      "parts": [
+        "communion"
+      ],
+      "note": "De hymne nodigt uit tot aanbidding na de communie."
+    },
+    {
+      "title": "Dankt, dankt nu allen God",
+      "parts": [
+        "closing"
+      ],
+      "note": "Het danklied draagt de viering mee de week in."
+    },
+    {
+      "title": "Ga met God en Hij zal met je zijn",
+      "parts": [
+        "closing"
+      ],
+      "note": "Het lied sluit aan bij de zegen en de wegzending."
+    }
+  ]
+}

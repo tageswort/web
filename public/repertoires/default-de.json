@@ -1,0 +1,230 @@
+{
+  "format": "tageswort.repertoire/1",
+  "id": "default-de",
+  "name": "Vorschläge von Tageswort",
+  "language": "de",
+  "songs": [
+    {
+      "title": "Stern über Betlehem",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Epiphany"
+      ],
+      "note": "Das Lied folgt den Sterndeutern auf ihrem Weg zu Christus."
+    },
+    {
+      "title": "Zu Betlehem geboren",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "HolyFamily"
+      ],
+      "note": "Das Lied blickt auf das Kind in der Krippe."
+    },
+    {
+      "title": "Maria durch ein Dornwald ging",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Advent4"
+      ],
+      "note": "Das Lied begleitet Maria kurz vor der Geburt Jesu."
+    },
+    {
+      "title": "Macht hoch die Tür",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "Das Lied bittet den kommenden Herrn herein und eröffnet die Feier im Advent."
+    },
+    {
+      "title": "O Heiland, reiß die Himmel auf",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "Der Ruf nach dem Erlöser trifft die Erwartung des Advents."
+    },
+    {
+      "title": "Wachet auf, ruft uns die Stimme",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "Das Bild der wachenden Jungfrauen verbindet Erwartung und Freude."
+    },
+    {
+      "title": "Nun freut euch, ihr Christen",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "Die Einladung zur Anbetung passt zu einer Feier der Weihnachtszeit."
+    },
+    {
+      "title": "Es ist ein Ros entsprungen",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "Das Lied verbindet die Verheißung Jesajas mit der Geburt Jesu."
+    },
+    {
+      "title": "Lobt Gott, ihr Christen alle gleich",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "Das Lied dankt für die Menschwerdung Gottes."
+    },
+    {
+      "title": "Bekehre uns, vergib die Sünde",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Die Bitte um Umkehr und Vergebung prägt die Fastenzeit."
+    },
+    {
+      "title": "O Haupt voll Blut und Wunden",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Das Lied führt zur Betrachtung des Leidens Christi."
+    },
+    {
+      "title": "Wer leben will wie Gott auf dieser Erde",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Das Bild vom Weizenkorn passt zum Weg der Nachfolge."
+    },
+    {
+      "title": "Christ ist erstanden",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Der alte Osterruf verkündet die Auferstehung unmittelbar."
+    },
+    {
+      "title": "Gelobt sei Gott im höchsten Thron",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Das Lied erzählt die Osterbotschaft und antwortet mit dem Halleluja."
+    },
+    {
+      "title": "Das ist der Tag, den Gott gemacht",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Das Lied gibt der Osterfreude der Gemeinde eine Stimme."
+    },
+    {
+      "title": "Lobe den Herren",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Ein Loblied gibt der Gemeinde zu Beginn der Messe eine gemeinsame Stimme."
+    },
+    {
+      "title": "Nun jauchzt dem Herren, alle Welt",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Der Psalm 100 lädt ein, mit Dank vor Gott zu treten."
+    },
+    {
+      "title": "Ein Haus voll Glorie schauet",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Das Lied singt von der Kirche, zu der sich die Gemeinde versammelt."
+    },
+    {
+      "title": "Herr, wir bringen in Brot und Wein",
+      "parts": [
+        "gifts"
+      ],
+      "note": "Das Lied verbindet Brot und Wein mit unserem eigenen Leben."
+    },
+    {
+      "title": "Was uns die Erde Gutes spendet",
+      "parts": [
+        "gifts"
+      ],
+      "note": "Das Lied dankt für die Gaben der Schöpfung und der Arbeit."
+    },
+    {
+      "title": "O heilige Seelenspeise",
+      "parts": [
+        "communion"
+      ],
+      "note": "Das Lied betrachtet die Eucharistie als Nahrung auf dem Weg."
+    },
+    {
+      "title": "Gottheit tief verborgen",
+      "parts": [
+        "communion"
+      ],
+      "note": "Der Hymnus lädt zur Anbetung nach dem Empfang der Kommunion ein."
+    },
+    {
+      "title": "Großer Gott, wir loben dich",
+      "parts": [
+        "closing"
+      ],
+      "note": "Das Loblied trägt den Dank der Feier in die neue Woche."
+    },
+    {
+      "title": "Nun danket alle Gott",
+      "parts": [
+        "closing"
+      ],
+      "note": "Das Danklied schließt die Feier ab und begleitet die Gemeinde nach Hause."
+    }
+  ]
+}

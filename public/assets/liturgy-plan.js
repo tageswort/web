@@ -1,7 +1,9 @@
-import { formatCitation, readingLabel } from "./citations.js?v=7";
-import { formatDate, language, t } from "./i18n.js?v=7";
-import { intentionParts, liturgySuggestions, musicParts } from "./liturgy-suggestions.js?v=7";
-import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=7";
+import { formatCitation, readingLabel } from "./citations.js?v=9";
+import { formatDate, language, t } from "./i18n.js?v=9";
+import { intentionParts, liturgySuggestions, musicParts } from "./liturgy-suggestions.js?v=9";
+import { settings } from "./preferences.js?v=9";
+import { loadRepertoire } from "./songs.js?v=9";
+import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=9";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 
@@ -84,7 +86,7 @@ function readingFields(readings, draft, save) {
   return group;
 }
 
-function makeContext({ profileId, calendar, day, event, sourceURL }) {
+function makeContext({ profileId, calendar, day, event, sourceURL }, repertoire) {
   if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0 || !event?.readings) return null;
   const citations = Object.entries(event.readings);
   if (citations.some(([key, value]) => !sundayReadings.includes(key) || typeof value !== "string" || !value.trim())) return null;
@@ -96,7 +98,7 @@ function makeContext({ profileId, calendar, day, event, sourceURL }) {
     calendar: { id: profileId, label: calendar, source: sourceURL },
     celebration: { id: event.key, name: event.title, season },
     readings,
-    suggestions: liturgySuggestions(season, event),
+    suggestions: liturgySuggestions(season, event, repertoire),
   };
 }
 
@@ -105,6 +107,18 @@ function draftEntry(saved, options = []) {
   if (typeof saved?.text !== "string") return { text, reason };
   const match = options.find(([value]) => value === saved.text);
   return { text: saved.text, reason: match?.[1] };
+}
+
+/** A song can suit several parts of Mass, so a new draft avoids repeating one. */
+function draftMusic(suggested, saved = {}) {
+  const used = new Set();
+  return Object.fromEntries(musicParts.map((key) => {
+    const options = suggested[key];
+    // "Suggest more" still offers every song, including one used elsewhere.
+    const entry = draftEntry(saved[key], options.filter(([title]) => !used.has(title)));
+    used.add(entry.text);
+    return [key, entry];
+  }));
 }
 
 function makeDraft(context, saved) {
@@ -117,7 +131,7 @@ function makeDraft(context, saved) {
       return [key, choices.includes(prior) ? prior : choices[0]];
     })),
     reflection: draftEntry(saved?.reflection, suggestions.reflection),
-    music: Object.fromEntries(musicParts.map((key) => [key, draftEntry(saved?.music?.[key], suggestions.music[key])])),
+    music: draftMusic(suggestions.music, saved?.music),
     intentions: Object.fromEntries(intentionParts.map((key) => [key, draftEntry(saved?.intentions?.[key], suggestions.intentions[key])])),
   };
 }
@@ -287,8 +301,12 @@ export function initLiturgyPlan(section) {
     visitDrafts.delete(changed);
     if (context && changed === key) showSelection();
   });
-  return (selection) => {
-    context = selection && makeContext(selection);
+  let current = 0;
+  return async (selection) => {
+    const version = ++current;
+    const repertoire = selection ? await loadRepertoire(settings().repertoire) : null;
+    if (version !== current) return;
+    context = selection && makeContext(selection, repertoire);
     status.textContent = selection && !context ? t("liturgy.unavailable") : "";
     // A plan is written in one language, so each language keeps its own draft.
     key = context && planPrefix + [context.calendar.id, context.date, ...(language === "en" ? [] : [language])].join(".");

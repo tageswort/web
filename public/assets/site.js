@@ -1,10 +1,10 @@
-import { initAccount } from "./account.js?v=7";
-import { dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=7";
-import { formatCitation } from "./citations.js?v=7";
-import { initNovena, initRosary } from "./devotions.js?v=7";
-import { language, translatePage } from "./i18n.js?v=7";
-import { initSettings, settings } from "./preferences.js?v=7";
-import { novenaKey, onStorageChange, rosaryKey } from "./storage.js?v=7";
+import { initAccount } from "./account.js?v=9";
+import { dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=9";
+import { formatCitation } from "./citations.js?v=9";
+import { initNovena, initRosary } from "./devotions.js?v=9";
+import { language, translatePage } from "./i18n.js?v=9";
+import { initSettings, settings } from "./preferences.js?v=9";
+import { novenaKey, onStorageChange, rosaryKey } from "./storage.js?v=9";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
 const controls = [];

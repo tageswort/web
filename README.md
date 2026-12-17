@@ -24,7 +24,11 @@ The site is available in Dutch, English, French, German, Indonesian, Italian, Po
 3. Add the language to `cmd/calendar-snapshot/names.json` in Verse and rebuild the event names there.
 4. Add `public/api/reflection.<language>.json` with the featured verse from a Bible edition that permits it.
 
-The Indonesian locale has no hymn suggestions yet, because communities sing from their own songbooks, such as Puji Syukur or Madah Bakti. The translations, prayers, and hymn suggestions need a review by a native speaker who knows the local liturgy. Citations are the English calendar citations written the way each language prints them. Verse numbers can differ from a local lectionary in books such as Sirach.
+The translations, prayers, and hymn suggestions need a review by a native speaker who knows the local liturgy. Citations are the English calendar citations written the way each language prints them. Verse numbers can differ from a local lectionary in books such as Sirach.
+
+### Song lists
+
+The Liturgy Helper suggests songs from a [song list](docs/song-lists.md): titles and songbook numbers with the parts of Mass, seasons, and celebrations they suit, never lyrics. Each language has a built-in list in `public/repertoires`. The Indonesian list names songs from Puji Syukur by title and number. A parish can import its own list in Settings, and published lists appear there for everyone.
 
 ### Communities abroad
 

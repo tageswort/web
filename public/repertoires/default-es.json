@@ -1,0 +1,210 @@
+{
+  "format": "tageswort.repertoire/1",
+  "id": "default-es",
+  "name": "Sugerencias de Tageswort",
+  "language": "es",
+  "songs": [
+    {
+      "title": "Santa María de la Esperanza",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Advent4"
+      ],
+      "note": "El canto a María encaja con el último domingo antes de Navidad."
+    },
+    {
+      "title": "Ven, ven, Señor, no tardes",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "La súplica por la venida del Señor expresa la espera del Adviento."
+    },
+    {
+      "title": "Preparemos los caminos",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "El canto une la espera con la tarea de preparar el camino."
+    },
+    {
+      "title": "La Virgen sueña caminos",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "El canto acompaña a María en la espera del nacimiento."
+    },
+    {
+      "title": "Venid, fieles todos",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "La invitación a adorar a Cristo encaja con el tiempo de Navidad."
+    },
+    {
+      "title": "Noche de paz",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "Un canto que toda la asamblea conoce para acoger el nacimiento de Jesús."
+    },
+    {
+      "title": "Vamos, pastores, vamos",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "El villancico invita a acercarse al portal con los pastores."
+    },
+    {
+      "title": "Perdona a tu pueblo, Señor",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "La petición de perdón es propia de la Cuaresma."
+    },
+    {
+      "title": "Sí, me levantaré",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "El canto del hijo que vuelve al Padre expresa la conversión."
+    },
+    {
+      "title": "Hacia ti, morada santa",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "El canto presenta la Cuaresma como un camino hacia Dios."
+    },
+    {
+      "title": "Resucitó",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "El canto proclama directamente la resurrección."
+    },
+    {
+      "title": "Hoy el Señor resucitó",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "El canto expresa la alegría pascual de la asamblea."
+    },
+    {
+      "title": "El Señor resucitó, aleluya",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "La aclamación pascual reúne a la asamblea."
+    },
+    {
+      "title": "Juntos como hermanos",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "El canto expresa la unidad de la comunidad que se reúne."
+    },
+    {
+      "title": "Qué alegría cuando me dijeron",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "El salmo 122 canta la alegría de ir a la casa del Señor."
+    },
+    {
+      "title": "Reunidos en el nombre del Señor",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "El canto nombra la razón por la que se reúne la asamblea."
+    },
+    {
+      "title": "Te presentamos el vino y el pan",
+      "parts": [
+        "gifts"
+      ],
+      "note": "El canto acompaña la presentación de los dones."
+    },
+    {
+      "title": "Bendito seas, Señor",
+      "parts": [
+        "gifts"
+      ],
+      "note": "El canto da gracias por el pan y el vino."
+    },
+    {
+      "title": "Una espiga",
+      "parts": [
+        "communion"
+      ],
+      "note": "La imagen del trigo y la uva une la comunión con la vida de la comunidad."
+    },
+    {
+      "title": "Pescador de hombres",
+      "parts": [
+        "communion"
+      ],
+      "note": "El canto une la comunión con la llamada de Jesús a seguirlo."
+    },
+    {
+      "title": "Anunciaremos tu Reino, Señor",
+      "parts": [
+        "closing"
+      ],
+      "note": "El canto lleva la misión de la misa a la semana."
+    },
+    {
+      "title": "Id y enseñad",
+      "parts": [
+        "closing"
+      ],
+      "note": "El envío de los discípulos recuerda la despedida de la misa."
+    }
+  ]
+}

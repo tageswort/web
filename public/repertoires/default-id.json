@@ -1,0 +1,624 @@
+{
+  "format": "tageswort.repertoire/1",
+  "id": "default-id",
+  "name": "Usulan Tageswort",
+  "language": "id",
+  "songbooks": [
+    {
+      "id": "ps",
+      "title": "Puji Syukur",
+      "short": "PS"
+    }
+  ],
+  "songs": [
+    {
+      "title": "Wahai Saudara",
+      "book": "ps",
+      "number": "319",
+      "parts": [
+        "entrance"
+      ]
+    },
+    {
+      "title": "Awalilah Kurbanmu",
+      "book": "ps",
+      "number": "320",
+      "parts": [
+        "entrance"
+      ]
+    },
+    {
+      "title": "Wahai Umat",
+      "book": "ps",
+      "number": "321",
+      "parts": [
+        "entrance"
+      ]
+    },
+    {
+      "title": "Saudara Mari Semua",
+      "book": "ps",
+      "number": "322",
+      "parts": [
+        "entrance"
+      ]
+    },
+    {
+      "title": "Bergemarlah dan Bersukaria",
+      "book": "ps",
+      "number": "323",
+      "parts": [
+        "entrance"
+      ]
+    },
+    {
+      "title": "Tuhan Ambil Hidupku",
+      "book": "ps",
+      "number": "376",
+      "parts": [
+        "gifts"
+      ]
+    },
+    {
+      "title": "Kami Unjukkan, Kami Sembahkan",
+      "book": "ps",
+      "number": "377",
+      "parts": [
+        "gifts"
+      ]
+    },
+    {
+      "title": "Ya Tuhan Allahku",
+      "book": "ps",
+      "number": "378",
+      "parts": [
+        "gifts"
+      ]
+    },
+    {
+      "title": "Bapa di Surga Trimalah",
+      "book": "ps",
+      "number": "379",
+      "parts": [
+        "gifts"
+      ]
+    },
+    {
+      "title": "Sajian Roti Anggur",
+      "book": "ps",
+      "number": "380",
+      "parts": [
+        "gifts"
+      ]
+    },
+    {
+      "title": "Aku Rindu Akan Tuhan",
+      "book": "ps",
+      "number": "423",
+      "parts": [
+        "communion"
+      ]
+    },
+    {
+      "title": "Tuhan Engkau Mencipta",
+      "book": "ps",
+      "number": "424",
+      "parts": [
+        "communion"
+      ]
+    },
+    {
+      "title": "Laksana Rusa",
+      "book": "ps",
+      "number": "425",
+      "parts": [
+        "communion"
+      ]
+    },
+    {
+      "title": "Datanglah ya Yesus",
+      "book": "ps",
+      "number": "426",
+      "parts": [
+        "communion"
+      ]
+    },
+    {
+      "title": "Makanlah dan Minumlah",
+      "book": "ps",
+      "number": "427",
+      "parts": [
+        "communion"
+      ]
+    },
+    {
+      "title": "Kiranya Langit Terbelah",
+      "book": "ps",
+      "number": "436",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ]
+    },
+    {
+      "title": "O Datanglah Imanuel",
+      "book": "ps",
+      "number": "442",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ]
+    },
+    {
+      "title": "KepadaMu ya Tuhan",
+      "book": "ps",
+      "number": "444",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ]
+    },
+    {
+      "title": "Hai, Angkatlah Kepalamu",
+      "book": "ps",
+      "number": "445",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ]
+    },
+    {
+      "title": "Jurus'lamat Datanglah",
+      "book": "ps",
+      "number": "446",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ]
+    },
+    {
+      "title": "Malam Kudus, Malam Kudus",
+      "book": "ps",
+      "number": "451",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ]
+    },
+    {
+      "title": "Malam Kudus",
+      "book": "ps",
+      "number": "452",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ]
+    },
+    {
+      "title": "Dalam Kota Raja Daud",
+      "book": "ps",
+      "number": "453",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ]
+    },
+    {
+      "title": "Hai, Dengarkan Kau Gembala",
+      "book": "ps",
+      "number": "454",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ]
+    },
+    {
+      "title": "Gembala Pergilah Cepat",
+      "book": "ps",
+      "number": "455",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ]
+    },
+    {
+      "title": "Hamba-hambaMu Berhimpun",
+      "book": "ps",
+      "number": "479",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "LENT"
+      ]
+    },
+    {
+      "title": "Mari Kita Merenungkan",
+      "book": "ps",
+      "number": "480",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "LENT"
+      ]
+    },
+    {
+      "title": "Hanya Debulah Aku",
+      "book": "ps",
+      "number": "481",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "LENT"
+      ]
+    },
+    {
+      "title": "O Anak Domba Allah",
+      "book": "ps",
+      "number": "482",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "LENT"
+      ]
+    },
+    {
+      "title": "O Yesus Putra Bapa",
+      "book": "ps",
+      "number": "483",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "LENT"
+      ]
+    },
+    {
+      "title": "Pujian Paskah (Exsultet)",
+      "book": "ps",
+      "number": "514",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ]
+    },
+    {
+      "title": "Aku Sudah Bangkit",
+      "book": "ps",
+      "number": "516",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ]
+    },
+    {
+      "title": "Hai Putra-Putri, Lihatlah",
+      "book": "ps",
+      "number": "519",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ]
+    },
+    {
+      "title": "Haec Dies",
+      "book": "ps",
+      "number": "520",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ]
+    },
+    {
+      "title": "Gembira dan Bernyanyilah",
+      "book": "ps",
+      "number": "521",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ]
+    },
+    {
+      "title": "Hosanna Putra Daud",
+      "book": "ps",
+      "number": "491",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "PalmSun"
+      ]
+    },
+    {
+      "title": "Segala Hormat Bakti",
+      "book": "ps",
+      "number": "494",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "PalmSun"
+      ]
+    },
+    {
+      "title": "Datanglah, ya Roh Pencipta",
+      "book": "ps",
+      "number": "565",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ]
+    },
+    {
+      "title": "Ya Roh Pencipta, Datanglah",
+      "book": "ps",
+      "number": "567",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ]
+    },
+    {
+      "title": "Ya Roh Kudus, Datanglah",
+      "book": "ps",
+      "number": "569",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ]
+    },
+    {
+      "title": "Muliakan Allah yang Esa",
+      "book": "ps",
+      "number": "578",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "Trinity"
+      ]
+    },
+    {
+      "title": "Mari Kawan, Pujilah",
+      "book": "ps",
+      "number": "579",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "Trinity"
+      ]
+    },
+    {
+      "title": "Yesus Kristus Putra Allah",
+      "book": "ps",
+      "number": "536",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "ChristKing"
+      ]
+    },
+    {
+      "title": "Dengarlah Kisah Yesus",
+      "book": "ps",
+      "number": "537",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "ChristKing"
+      ]
+    },
+    {
+      "title": "Bangunlah Dengar Suara",
+      "book": "ps",
+      "number": "718",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "OrdSunday32",
+        "OrdSunday33",
+        "ChristKing"
+      ]
+    },
+    {
+      "title": "Sekawanan yang Esa",
+      "book": "ps",
+      "number": "719",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "OrdSunday32",
+        "OrdSunday33",
+        "ChristKing"
+      ]
+    },
+    {
+      "title": "Salve Regina",
+      "book": "ps",
+      "number": "623",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ]
+    },
+    {
+      "title": "Regina Caeli",
+      "book": "ps",
+      "number": "624",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ]
+    },
+    {
+      "title": "Ave Maria",
+      "book": "ps",
+      "number": "625",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ]
+    },
+    {
+      "title": "Ave Regina Caelorum",
+      "book": "ps",
+      "number": "626",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ]
+    },
+    {
+      "title": "Alma Redemptoris Mater",
+      "book": "ps",
+      "number": "627",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ]
+    },
+    {
+      "title": "Puji Syukur",
+      "book": "ps",
+      "number": "664",
+      "parts": [
+        "closing"
+      ]
+    },
+    {
+      "title": "Tuhan Allah NamaMu Kami Puji",
+      "book": "ps",
+      "number": "668",
+      "parts": [
+        "closing"
+      ]
+    },
+    {
+      "title": "Tuhan Engkau Ku Hormati",
+      "book": "ps",
+      "number": "670",
+      "parts": [
+        "closing"
+      ]
+    },
+    {
+      "title": "Bersyukurlah Kepada Tuhan",
+      "book": "ps",
+      "number": "671",
+      "parts": [
+        "closing"
+      ]
+    },
+    {
+      "title": "Hai Makhluk Semua",
+      "book": "ps",
+      "number": "672",
+      "parts": [
+        "closing"
+      ]
+    }
+  ]
+}

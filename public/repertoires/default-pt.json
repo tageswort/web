@@ -1,0 +1,200 @@
+{
+  "format": "tageswort.repertoire/1",
+  "id": "default-pt",
+  "name": "Sugestões do Tageswort",
+  "language": "pt",
+  "songs": [
+    {
+      "title": "Ó vem, ó vem, Emanuel",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "O apelo repetido pelo Emanuel exprime a espera do Advento."
+    },
+    {
+      "title": "Senhor, vem salvar teu povo",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "A súplica pela vinda do Salvador é própria do Advento."
+    },
+    {
+      "title": "Da cepa brotou a rama",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "O canto retoma a profecia de Isaías sobre o Messias."
+    },
+    {
+      "title": "Cristãos, vinde todos",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "O convite a adorar Cristo combina com o tempo do Natal."
+    },
+    {
+      "title": "Noite feliz",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "Um canto que toda a assembleia conhece para acolher o nascimento de Jesus."
+    },
+    {
+      "title": "Nasceu-nos hoje um menino",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "O canto anuncia a alegria do nascimento de Cristo."
+    },
+    {
+      "title": "Eis o tempo de conversão",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "O canto apresenta o sentido da Quaresma."
+    },
+    {
+      "title": "Pecador, agora é tempo",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "O apelo à conversão é próprio da Quaresma."
+    },
+    {
+      "title": "Prova de amor maior não há",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "O canto une o mandamento do amor à entrega de Cristo."
+    },
+    {
+      "title": "Cristo ressuscitou, aleluia",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "O canto proclama diretamente a ressurreição."
+    },
+    {
+      "title": "O Senhor ressurgiu",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "O canto exprime a alegria pascal da assembleia."
+    },
+    {
+      "title": "Cristo venceu, aleluia",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "A aclamação celebra a vitória de Cristo."
+    },
+    {
+      "title": "Eis-me aqui, Senhor",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "O canto exprime a disponibilidade de quem se reúne para escutar a Deus."
+    },
+    {
+      "title": "Senhor, quem entrará",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "O canto prepara a assembleia para entrar na casa de Deus."
+    },
+    {
+      "title": "O povo de Deus no deserto andava",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "O canto une a caminhada do povo de Deus à da comunidade."
+    },
+    {
+      "title": "Sabes, Senhor",
+      "parts": [
+        "gifts"
+      ],
+      "note": "O canto oferece a Deus o pouco que temos."
+    },
+    {
+      "title": "Minha vida tem sentido",
+      "parts": [
+        "gifts"
+      ],
+      "note": "O canto une as oferendas à entrega da própria vida."
+    },
+    {
+      "title": "Eu vim para que todos tenham vida",
+      "parts": [
+        "communion"
+      ],
+      "note": "O canto une a comunhão à vida que Cristo oferece."
+    },
+    {
+      "title": "É bom estarmos juntos",
+      "parts": [
+        "communion"
+      ],
+      "note": "O canto fala da alegria de partilhar a mesa do Senhor."
+    },
+    {
+      "title": "Quero ouvir teu apelo, Senhor",
+      "parts": [
+        "closing"
+      ],
+      "note": "O canto leva para a semana a resposta ao chamado de Deus."
+    },
+    {
+      "title": "Pelas estradas da vida",
+      "parts": [
+        "closing"
+      ],
+      "note": "O canto pede a companhia de Maria no caminho de cada dia."
+    }
+  ]
+}

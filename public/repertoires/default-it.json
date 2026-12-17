@@ -1,0 +1,210 @@
+{
+  "format": "tageswort.repertoire/1",
+  "id": "default-it",
+  "name": "Suggerimenti di Tageswort",
+  "language": "it",
+  "songs": [
+    {
+      "title": "Giovane donna",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Advent4"
+      ],
+      "note": "Il canto a Maria si addice all’ultima domenica prima di Natale."
+    },
+    {
+      "title": "Innalzate nei cieli lo sguardo",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "L’invito ad alzare lo sguardo esprime l’attesa dell’Avvento."
+    },
+    {
+      "title": "O cieli, piovete dall’alto",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "L’invocazione del Salvatore riprende la profezia di Isaia."
+    },
+    {
+      "title": "Tu, quando verrai",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "Il canto guarda alla venuta del Signore."
+    },
+    {
+      "title": "Venite, fedeli",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "L’invito ad adorare Cristo si addice al tempo di Natale."
+    },
+    {
+      "title": "Tu scendi dalle stelle",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "Un canto noto a tutti per accogliere la nascita di Gesù."
+    },
+    {
+      "title": "Astro del ciel",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "Il canto raccoglie l’assemblea attorno al presepe."
+    },
+    {
+      "title": "Purificami, o Signore",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "La supplica del salmo 50 (51) è propria della Quaresima."
+    },
+    {
+      "title": "Se tu mi accogli",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Il canto esprime il ritorno fiducioso al Padre."
+    },
+    {
+      "title": "Ti saluto, o croce santa",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Il canto porta l’assemblea a contemplare la croce."
+    },
+    {
+      "title": "Cristo risusciti in tutti i cuori",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Il canto proclama la risurrezione con tutta l’assemblea."
+    },
+    {
+      "title": "Nei cieli un grido risuonò",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "L’annuncio pasquale risuona con l’alleluia."
+    },
+    {
+      "title": "Le tue mani son piene di fiori",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Il canto racconta l’incontro con il Risorto."
+    },
+    {
+      "title": "Lodate Dio",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Un inno di lode dà all’assemblea una voce comune all’inizio della Messa."
+    },
+    {
+      "title": "Noi canteremo gloria a te",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Il canto loda il Padre, il Figlio e lo Spirito Santo."
+    },
+    {
+      "title": "Chiesa di Dio",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Il canto esprime la gioia del popolo che si raduna."
+    },
+    {
+      "title": "Benedici, o Signore",
+      "parts": [
+        "gifts"
+      ],
+      "note": "Il canto unisce il pane e il vino al lavoro di ogni giorno."
+    },
+    {
+      "title": "Guarda questa offerta",
+      "parts": [
+        "gifts"
+      ],
+      "note": "Il canto accompagna la presentazione dei doni."
+    },
+    {
+      "title": "Sei tu, Signore, il pane",
+      "parts": [
+        "communion"
+      ],
+      "note": "Il canto accompagna la processione di comunione."
+    },
+    {
+      "title": "Pane di vita nuova",
+      "parts": [
+        "communion"
+      ],
+      "note": "Il canto contempla l’Eucaristia come cibo per la vita."
+    },
+    {
+      "title": "Resta con noi, Signore, la sera",
+      "parts": [
+        "closing"
+      ],
+      "note": "Il canto chiede al Signore di accompagnarci nella settimana."
+    },
+    {
+      "title": "Andate per le strade",
+      "parts": [
+        "closing"
+      ],
+      "note": "L’invio dei discepoli richiama il congedo della Messa."
+    }
+  ]
+}

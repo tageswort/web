@@ -28,16 +28,8 @@ for (const locale of translations) {
     for (const part of ["ui", "readings", "mysteries", "prayers", "novena"]) {
       assert.deepEqual(shape(locale[part]), shape(english[part]), part);
     }
-    // Hymns follow the local repertoire, so their lists can differ in length or be empty.
-    const hymns = ["entrance", "celebrations", "gifts", "communion", "easterCommunion", "closing"];
-    const withoutHymns = (plan) => Object.fromEntries(Object.entries(plan).filter(([key]) => !hymns.includes(key)));
-    assert.deepEqual(shape(withoutHymns(locale.plan)), shape(withoutHymns(english.plan)), "plan");
-    assert.deepEqual(Object.keys(locale.plan.entrance).sort(), Object.keys(english.plan.entrance).sort());
-    const lists = [...Object.values(locale.plan.entrance), ...Object.values(locale.plan.celebrations),
-      locale.plan.gifts, locale.plan.communion, locale.plan.easterCommunion, locale.plan.closing];
-    for (const hymn of lists.flatMap((list) => Array.isArray(list[0]) ? list : [list]).filter((item) => item.length)) {
-      assert.ok(hymn.length === 2 && hymn.every((text) => typeof text === "string" && text.trim()), String(hymn));
-    }
+    // Songs live in song lists, so every language plans with the same structure.
+    assert.deepEqual(shape(locale.plan), shape(english.plan), "plan");
   });
 
   test(`${locale.code} keeps the placeholders`, () => {
@@ -57,8 +49,8 @@ test("each season has suggestions in every language", () => {
   for (const locale of locales) {
     for (const season of Object.keys(english.plan.church)) {
       const event = { key: "Epiphany", readings: { gospel: "Matthew 2:1-12" } };
-      const { reflection, music, intentions } = liturgySuggestions(season, event, locale.plan);
-      for (const options of Object.values(music)) assert.ok(Array.isArray(options));
+      const { reflection, music, intentions } = liturgySuggestions(season, event, null, locale.plan);
+      for (const options of Object.values(music)) assert.deepEqual(options, []);
       for (const options of [reflection, ...Object.values(intentions)]) {
         assert.ok(options.length, `${locale.code} ${season}`);
         for (const [text, reason] of options) assert.ok(text?.trim() && reason?.trim(), `${locale.code} ${season}`);
@@ -85,7 +77,7 @@ test("the code only asks for text that exists", () => {
 
 // Mixed versions would load a module twice and serve stale files from a cache.
 test("every asset is requested with one version", () => {
-  const pages = ["privacy", "datenschutz", "terms", "nutzungsbedingungen"].map((name) => readFileSync(new URL(`../public/${name}/index.html`, import.meta.url), "utf8"));
+  const pages = ["privacy", "datenschutz", "terms", "nutzungsbedingungen", "about", "ueber", "tentang"].map((name) => readFileSync(new URL(`../public/${name}/index.html`, import.meta.url), "utf8"));
   const sources = [html, ...pages, ...readdirSync(assets).filter((name) => name.endsWith(".js")).map((name) => readFileSync(new URL(name, assets), "utf8"))];
   const requests = sources.flatMap((source) => [...source.matchAll(/(?:from |import\(|src=|href=)["'`]((?:\.\/|\/assets\/)[^"'`]+)["'`]/g)].map(([, url]) => url));
   assert.ok(requests.length > 20);

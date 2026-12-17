@@ -9,8 +9,8 @@
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/site.css?v=7">
-  <script type="module" src="/assets/site.js?v=7"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=9">
+  <script type="module" src="/assets/site.js?v=9"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -137,6 +137,12 @@
           </select>
           <span class="quiet" data-i18n="settings.languageHint">For prayers and texts. It can differ from the language of your calendar.</span>
         </label>
+        <label><span data-i18n="settings.songs">Song list</span>
+          <select name="repertoire">
+            <option value="default" data-i18n="settings.songsDefault">Tageswort suggestions</option>
+          </select>
+          <span class="quiet" data-i18n="settings.songsHint">The Liturgy Helper suggests songs from this list.</span>
+        </label>
         <label><span data-i18n="settings.appearance">Appearance</span>
           <select name="appearance">
             <option value="system" data-i18n="settings.device">Follow this device</option>
@@ -154,6 +160,13 @@
         <button class="secondary" type="button" data-share-copy data-i18n="settings.copy">Copy link</button>
         <p class="quiet" role="status" data-share-status></p>
       </section>
+      <section class="card settings" aria-labelledby="songs-title">
+        <h2 id="songs-title" data-i18n="settings.songsImport">Import a song list</h2>
+        <p class="quiet" data-i18n="settings.songsImportHint">A JSON file with titles and songbook numbers. It stays in this browser and in your account.</p>
+        <input type="file" accept=".json,application/json" data-songs-file aria-labelledby="songs-title">
+        <button class="secondary" type="button" data-songs-remove data-i18n="settings.songsRemove" hidden>Remove imported list</button>
+        <p class="quiet" role="status" data-songs-status></p>
+      </section>
       <section class="card settings" id="account" aria-labelledby="account-title" hidden>
         <h2 id="account-title" data-i18n="account.title">Use Tageswort on your other devices</h2>
         <div data-account-content></div>
@@ -162,7 +175,7 @@
     </section>
   </main>
   <footer class="site-footer">
-    <p><span data-i18n="footer.about">A free website with daily Scripture, Mass readings, and prayer.</span> <a href="/privacy/" data-privacy data-i18n="footer.privacy">Privacy notice</a> · <a href="/terms/" data-terms data-i18n="footer.terms">Terms of service</a></p>
+    <p><span data-i18n="footer.about">A free website with daily Scripture, Mass readings, and prayer.</span> <a href="/privacy/" data-privacy data-i18n="footer.privacy">Privacy notice</a> · <a href="/terms/" data-terms data-i18n="footer.terms">Terms of service</a> · <a href="/about/" data-about data-i18n="footer.aboutLink">About</a></p>
   </footer>
 </body>
 </html>

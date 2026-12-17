@@ -12,6 +12,7 @@ export default {
     "celebration.label": "Sunday celebration",
     "celebration.view": "View in Liturgy Helper",
     "footer.about": "A free website with daily Scripture, Mass readings, and prayer.",
+    "footer.aboutLink": "About",
     "footer.privacy": "Privacy notice",
     "footer.terms": "Terms of service",
     "field.calendar": "Calendar",
@@ -83,6 +84,16 @@ export default {
     "settings.shareIntro": "This link opens Tageswort with your calendar and language. It doesn't include your prayer progress or plans.",
     "settings.copy": "Copy link",
     "settings.copied": "Link copied.",
+    "settings.songs": "Song list",
+    "settings.songsHint": "The Liturgy Helper suggests songs from this list.",
+    "settings.songsDefault": "Tageswort suggestions",
+    "settings.songsImported": "Imported: {name}",
+    "settings.songsImport": "Import a song list",
+    "settings.songsImportHint": "A JSON file with titles and songbook numbers. It stays in this browser and in your account.",
+    "settings.songsDone": "Imported {name} with {count} songs.",
+    "settings.songsInvalid": "This file isn't a song list Tageswort can read. {reason}",
+    "settings.songsRemove": "Remove imported list",
+    "settings.songsRemoved": "The imported list was removed.",
     "settings.save": "Save settings",
     "settings.saved": "Saved in this browser.",
     "settings.visit": "Applied for this visit. Browser storage is unavailable.",
@@ -211,52 +222,6 @@ export default {
       "The Magi’s joy and worship open a reflection on recognising Christ and offering what we have.",
       "Samuel’s readiness to listen echoes the first disciples’ response when Jesus calls them.",
       "Jesus meets Thomas in his doubt and offers the gathered disciples peace.",
-    ],
-    entrance: {
-      ADVENT: [
-        ["O Come, O Come, Emmanuel", "The recurring appeal for Emmanuel fits Advent’s expectation of Christ’s coming."],
-        ["Come, Thou Long-Expected Jesus", "Its prayer for Christ to come and free his people gives the gathering a shared Advent theme."],
-        ["Creator of the Stars of Night", "The hymn’s invocation of Christ draws together Advent’s themes of light and expectation."],
-      ],
-      CHRISTMAS: [
-        ["O Come, All Ye Faithful", "The invitation to adore Christ fits a Christmas-season gathering."],
-        ["Of the Father’s Love Begotten", "The hymn connects the birth of Christ with the eternal Word."],
-        ["Angels We Have Heard on High", "The angels’ praise gives the assembly a familiar Christmas-season song."],
-      ],
-      LENT: [
-        ["Lord, Who Throughout These Forty Days", "Jesus’ time in the wilderness frames the assembly’s Lenten journey."],
-        ["Forty Days and Forty Nights", "The hymn links fasting and prayer with following Christ through Lent."],
-        ["Take Up Thy Cross", "Its call to discipleship suits a Lenten reflection on following Christ."],
-      ],
-      EASTER: [
-        ["Christ the Lord Is Risen Today", "The refrain gives the gathered assembly a direct proclamation of the resurrection."],
-        ["That Easter Day with Joy Was Bright", "Its account of the risen Christ meeting the disciples fits the Easter season."],
-        ["The Strife Is O’er", "The hymn’s celebration of Christ’s victory fits the Easter season."],
-      ],
-      ORDINARY_TIME: [
-        ["Praise to the Lord, the Almighty", "A hymn of praise gives the gathered parish a common voice at the start of Mass."],
-        ["All Creatures of Our God and King", "Praise alongside all creation fits an entrance hymn of thanksgiving."],
-        ["The Church’s One Foundation", "The hymn names the unity of the Church in Christ as the assembly gathers."],
-      ],
-    },
-    // Optional hymns for single celebrations, keyed by the calendar's event key.
-    celebrations: {
-      Epiphany: ["As with Gladness Men of Old", "The hymn follows the Magi to Christ and turns their journey into a prayer for the assembly."],
-      HolyFamily: ["Once in Royal David’s City", "The hymn recalls Jesus’ childhood and family life."],
-      Advent4: ["The Angel Gabriel from Heaven Came", "Gabriel’s greeting to Mary fits the final Sunday of preparation for Christmas."],
-    },
-    gifts: [
-      ["Where Charity and Love Prevail", "The theme of love and unity fits the presentation of the community’s gifts."],
-      ["Take My Life and Let It Be", "The text makes the offering of our own lives a concrete response to the preparation of the gifts."],
-    ],
-    communion: [
-      ["One Bread, One Body", "The hymn connects sharing one bread with the unity of those receiving Communion."],
-      ["Gift of Finest Wheat", "Its Eucharistic theme fits the Communion procession."],
-    ],
-    easterCommunion: [["At the Lamb’s High Feast We Sing", "The image of the Paschal Lamb connects Communion with the Easter season."]],
-    closing: [
-      ["Now Thank We All Our God", "A song of thanksgiving gives the assembly a way to carry the celebration into the week."],
-      ["Go to the World!", "Its language of mission echoes the sending of the assembly after Mass."],
     ],
     church: {
       ADVENT: "For the Church, that in this season of waiting we may make room for Christ through prayer and service.",

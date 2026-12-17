@@ -1,0 +1,240 @@
+{
+  "format": "tageswort.repertoire/1",
+  "id": "default-en",
+  "name": "Tageswort suggestions",
+  "language": "en",
+  "songs": [
+    {
+      "title": "As with Gladness Men of Old",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Epiphany"
+      ],
+      "note": "The hymn follows the Magi to Christ and turns their journey into a prayer for the assembly."
+    },
+    {
+      "title": "Once in Royal David’s City",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "HolyFamily"
+      ],
+      "note": "The hymn recalls Jesus’ childhood and family life."
+    },
+    {
+      "title": "The Angel Gabriel from Heaven Came",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Advent4"
+      ],
+      "note": "Gabriel’s greeting to Mary fits the final Sunday of preparation for Christmas."
+    },
+    {
+      "title": "O Come, O Come, Emmanuel",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "The recurring appeal for Emmanuel fits Advent’s expectation of Christ’s coming."
+    },
+    {
+      "title": "Come, Thou Long-Expected Jesus",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "Its prayer for Christ to come and free his people gives the gathering a shared Advent theme."
+    },
+    {
+      "title": "Creator of the Stars of Night",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "The hymn’s invocation of Christ draws together Advent’s themes of light and expectation."
+    },
+    {
+      "title": "O Come, All Ye Faithful",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "The invitation to adore Christ fits a Christmas-season gathering."
+    },
+    {
+      "title": "Of the Father’s Love Begotten",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "The hymn connects the birth of Christ with the eternal Word."
+    },
+    {
+      "title": "Angels We Have Heard on High",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "The angels’ praise gives the assembly a familiar Christmas-season song."
+    },
+    {
+      "title": "Lord, Who Throughout These Forty Days",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Jesus’ time in the wilderness frames the assembly’s Lenten journey."
+    },
+    {
+      "title": "Forty Days and Forty Nights",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "The hymn links fasting and prayer with following Christ through Lent."
+    },
+    {
+      "title": "Take Up Thy Cross",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Its call to discipleship suits a Lenten reflection on following Christ."
+    },
+    {
+      "title": "Christ the Lord Is Risen Today",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "The refrain gives the gathered assembly a direct proclamation of the resurrection."
+    },
+    {
+      "title": "That Easter Day with Joy Was Bright",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Its account of the risen Christ meeting the disciples fits the Easter season."
+    },
+    {
+      "title": "The Strife Is O’er",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "The hymn’s celebration of Christ’s victory fits the Easter season."
+    },
+    {
+      "title": "Praise to the Lord, the Almighty",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "A hymn of praise gives the gathered parish a common voice at the start of Mass."
+    },
+    {
+      "title": "All Creatures of Our God and King",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Praise alongside all creation fits an entrance hymn of thanksgiving."
+    },
+    {
+      "title": "The Church’s One Foundation",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "The hymn names the unity of the Church in Christ as the assembly gathers."
+    },
+    {
+      "title": "Where Charity and Love Prevail",
+      "parts": [
+        "gifts"
+      ],
+      "note": "The theme of love and unity fits the presentation of the community’s gifts."
+    },
+    {
+      "title": "Take My Life and Let It Be",
+      "parts": [
+        "gifts"
+      ],
+      "note": "The text makes the offering of our own lives a concrete response to the preparation of the gifts."
+    },
+    {
+      "title": "At the Lamb’s High Feast We Sing",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "The image of the Paschal Lamb connects Communion with the Easter season."
+    },
+    {
+      "title": "One Bread, One Body",
+      "parts": [
+        "communion"
+      ],
+      "note": "The hymn connects sharing one bread with the unity of those receiving Communion."
+    },
+    {
+      "title": "Gift of Finest Wheat",
+      "parts": [
+        "communion"
+      ],
+      "note": "Its Eucharistic theme fits the Communion procession."
+    },
+    {
+      "title": "Now Thank We All Our God",
+      "parts": [
+        "closing"
+      ],
+      "note": "A song of thanksgiving gives the assembly a way to carry the celebration into the week."
+    },
+    {
+      "title": "Go to the World!",
+      "parts": [
+        "closing"
+      ],
+      "note": "Its language of mission echoes the sending of the assembly after Mass."
+    }
+  ]
+}

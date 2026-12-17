@@ -1,5 +1,6 @@
-import { formatCitation } from "./citations.js?v=7";
-import { locale } from "./i18n.js?v=7";
+import { formatCitation } from "./citations.js?v=9";
+import { locale } from "./i18n.js?v=9";
+import { songParts, suggestSongs } from "./repertoire.js?v=9";
 
 // Each locale explains these passages in the same order.
 const reflectionPassages = {
@@ -17,23 +18,18 @@ const gospelPassages = [
   ["John 20:19-31", "John 20:26–29"],
 ];
 
-export const musicParts = ["entrance", "gifts", "communion", "closing"];
+export const musicParts = songParts;
 export const intentionParts = ["church", "world", "needs", "community"];
 
-export function liturgySuggestions(season, event, content = locale.plan) {
+/** Music comes from the active song list. The other suggestions come with the language. */
+export function liturgySuggestions(season, event, repertoire = null, content = locale.plan) {
   const gospel = gospelPassages.findIndex(([citation]) => event.readings.gospel.includes(citation));
-  const celebration = content.celebrations[event.key];
   return {
     reflection: [
       ...(gospel === -1 ? [] : [[formatCitation(gospelPassages[gospel][1]), content.gospels[gospel]]]),
       ...reflectionPassages[season].map((passage, index) => [formatCitation(passage), content.reflections[season][index]]),
     ],
-    music: {
-      entrance: [...(celebration ? [celebration] : []), ...content.entrance[season]],
-      gifts: content.gifts,
-      communion: [...(season === "EASTER" ? content.easterCommunion : []), ...content.communion],
-      closing: content.closing,
-    },
+    music: Object.fromEntries(songParts.map((part) => [part, suggestSongs(repertoire, part, { key: event.key, season })])),
     intentions: {
       ...content.intentions,
       church: [[content.church[season], content.churchReason], ...content.intentions.church],

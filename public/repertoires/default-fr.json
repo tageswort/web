@@ -1,0 +1,220 @@
+{
+  "format": "tageswort.repertoire/1",
+  "id": "default-fr",
+  "name": "Suggestions de Tageswort",
+  "language": "fr",
+  "songs": [
+    {
+      "title": "Debout, resplendis",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Epiphany"
+      ],
+      "note": "Le chant reprend la prophétie d’Isaïe lue à l’Épiphanie."
+    },
+    {
+      "title": "Toi qui ravis le cœur de Dieu",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Advent4"
+      ],
+      "note": "Ce chant à Marie convient au dernier dimanche avant Noël."
+    },
+    {
+      "title": "Venez, divin Messie",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "L’appel au Messie exprime l’attente de l’Avent."
+    },
+    {
+      "title": "Ô viens, Emmanuel",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "L’invocation répétée de l’Emmanuel convient à l’attente de la venue du Christ."
+    },
+    {
+      "title": "Aube nouvelle",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "note": "Le chant associe la lumière qui vient et la préparation du chemin."
+    },
+    {
+      "title": "Peuple fidèle",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "L’invitation à adorer le Christ convient à une célébration du temps de Noël."
+    },
+    {
+      "title": "Il est né, le divin Enfant",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "Un chant connu de tous pour accueillir la naissance du Christ."
+    },
+    {
+      "title": "Les anges dans nos campagnes",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "note": "La louange des anges donne à l’assemblée un chant familier du temps de Noël."
+    },
+    {
+      "title": "Avec toi, nous irons au désert",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Le séjour de Jésus au désert éclaire la marche du Carême."
+    },
+    {
+      "title": "Changez vos cœurs",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "L’appel à la conversion est au centre du Carême."
+    },
+    {
+      "title": "Vivons en enfants de lumière",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "note": "Le chant relie la conversion à la lumière de Pâques."
+    },
+    {
+      "title": "À toi la gloire",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Le refrain proclame directement la victoire du Ressuscité."
+    },
+    {
+      "title": "Jour du Vivant",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "Le chant célèbre le Christ vivant au milieu des siens."
+    },
+    {
+      "title": "Chrétiens, chantons le Dieu vainqueur",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "note": "L’acclamation pascale rassemble l’assemblée dans la joie."
+    },
+    {
+      "title": "Dieu nous accueille en sa maison",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Le chant exprime la joie de se rassembler dans la maison de Dieu."
+    },
+    {
+      "title": "Si le Père vous appelle",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Le chant relie l’appel de Dieu à la vie quotidienne."
+    },
+    {
+      "title": "Peuple de Dieu, marche joyeux",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "note": "Le chant accompagne l’assemblée qui se met en marche."
+    },
+    {
+      "title": "Humblement, dans le silence de mon cœur",
+      "parts": [
+        "gifts"
+      ],
+      "note": "L’offrande de soi répond à la préparation des dons."
+    },
+    {
+      "title": "Accueille au creux de tes mains",
+      "parts": [
+        "gifts"
+      ],
+      "note": "Le chant confie à Dieu la prière et la vie de l’assemblée."
+    },
+    {
+      "title": "Recevez le corps du Christ",
+      "parts": [
+        "communion"
+      ],
+      "note": "Le chant accompagne la procession de communion."
+    },
+    {
+      "title": "Devenez ce que vous recevez",
+      "parts": [
+        "communion"
+      ],
+      "note": "Le chant relie la communion à la vie en Christ."
+    },
+    {
+      "title": "Que ma bouche chante ta louange",
+      "parts": [
+        "closing"
+      ],
+      "note": "La louange prolonge la célébration dans la semaine."
+    },
+    {
+      "title": "Allez par toute la terre",
+      "parts": [
+        "closing"
+      ],
+      "note": "L’envoi en mission fait écho à la fin de la messe."
+    }
+  ]
+}
