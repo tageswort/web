@@ -1,6 +1,6 @@
-import { t } from "./i18n.js?v=5";
-import { isSynced, markSynced, onStorageChange, readLocal, removeLocal, settingsKey, syncedDocuments, writeLocal } from "./storage.js?v=5";
-import { reconcile } from "./sync.js?v=5";
+import { privacyURL, t, termsURL } from "./i18n.js?v=6";
+import { isSynced, markSynced, onStorageChange, readLocal, removeLocal, settingsKey, syncedDocuments, writeLocal } from "./storage.js?v=6";
+import { reconcile } from "./sync.js?v=6";
 
 const library = "/assets/vendor/supabase-js-2.120.1.js";
 const sessionKey = "tageswort.auth";
@@ -44,6 +44,12 @@ function element(tag, text, className = "") {
   node.textContent = text;
   node.className = className;
   return node;
+}
+
+function link(text, url) {
+  const anchor = element("a", text);
+  anchor.href = url;
+  return anchor;
 }
 
 function button(text, action, className = "secondary") {
@@ -217,7 +223,9 @@ export async function initAccount(section) {
     }
     actions.append(...config.providers.map((provider) =>
       button(t("account.continue", { provider: providerNames[provider] }), () => signIn(provider))));
-    content.replaceChildren(element("p", t("account.intro", { host: config.host }), "quiet"), actions);
+    const consent = element("p", `${t("account.consent")} `, "quiet");
+    consent.append(link(t("footer.privacy"), privacyURL), " · ", link(t("footer.terms"), termsURL));
+    content.replaceChildren(element("p", t("account.intro", { host: config.host }), "quiet"), consent, actions);
   }
 
   onStorageChange(({ key, source }) => {

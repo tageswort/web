@@ -1,7 +1,7 @@
-import { formatCitation, readingLabel } from "./citations.js?v=5";
-import { formatDate, language, t } from "./i18n.js?v=5";
-import { intentionParts, liturgySuggestions, musicParts } from "./liturgy-suggestions.js?v=5";
-import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=5";
+import { formatCitation, readingLabel } from "./citations.js?v=6";
+import { formatDate, language, t } from "./i18n.js?v=6";
+import { intentionParts, liturgySuggestions, musicParts } from "./liturgy-suggestions.js?v=6";
+import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=6";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 

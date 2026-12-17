@@ -70,7 +70,7 @@ test("the page text matches the English locale", () => {
 test("the code only asks for text that exists", () => {
   for (const name of readdirSync(assets).filter((name) => name.endsWith(".js"))) {
     const source = readFileSync(new URL(name, assets), "utf8");
-    for (const [, key] of source.matchAll(/["'`]((?:nav|home|field|celebration|liturgy|readings|scope|calendar|novena|rosary|settings|account|plan)\.[a-zA-Z]+)["'`]/g)) {
+    for (const [, key] of source.matchAll(/["'`]((?:nav|home|field|footer|celebration|liturgy|readings|scope|calendar|novena|rosary|settings|account|plan)\.[a-zA-Z]+)["'`]/g)) {
       assert.ok(Object.hasOwn(english.ui, key), `${name}: ${key}`);
     }
   }
@@ -78,7 +78,8 @@ test("the code only asks for text that exists", () => {
 
 // Mixed versions would load a module twice and serve stale files from a cache.
 test("every asset is requested with one version", () => {
-  const sources = [html, ...readdirSync(assets).filter((name) => name.endsWith(".js")).map((name) => readFileSync(new URL(name, assets), "utf8"))];
+  const pages = ["privacy", "datenschutz", "terms", "nutzungsbedingungen"].map((name) => readFileSync(new URL(`../public/${name}/index.html`, import.meta.url), "utf8"));
+  const sources = [html, ...pages, ...readdirSync(assets).filter((name) => name.endsWith(".js")).map((name) => readFileSync(new URL(name, assets), "utf8"))];
   const requests = sources.flatMap((source) => [...source.matchAll(/(?:from |import\(|src=|href=)["'`]((?:\.\/|\/assets\/)[^"'`]+)["'`]/g)].map(([, url]) => url));
   assert.ok(requests.length > 20);
   const versions = new Set(requests.map((url) => url.split("?v=")[1]));

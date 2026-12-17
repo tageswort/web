@@ -28,6 +28,8 @@ The translations, prayers, and hymn suggestions need a review by a native speake
 
 Calendars come from Verse. After adding one there, add it to `profiles.js` with its country, time zones, and an official page for the readings. The tests compare the two lists.
 
+The logo is `public/icons/logo.svg`. `favicon.svg` is a simpler version for small sizes, and the PNG files next to them are rendered from these two.
+
 Every asset is requested with the same `?v=` number. Raise it in all files when assets change, because browsers and Cloudflare keep old copies.
 
 Liturgy Helper shows the celebration from the Sunday that begins the selected service week.
@@ -48,7 +50,7 @@ Accounts are optional and off by default. With an account, settings, prayer prog
 2. Set the Site URL and Redirect URLs, and turn on the providers you want.
 3. Put the project URL, the publishable key, and the providers in `api/account.json` in the live document root.
 
-The publishable key is meant for browsers. The site refuses a secret key. Publish a privacy notice before turning accounts on, because use of a prayer site reveals religious belief. Readers can delete their account and its data in Settings.
+The publishable key is meant for browsers. The site refuses a secret key. Use of a prayer site reveals religious belief, so keep the notices in `public/privacy`, `public/terms`, and their German versions in `public/datenschutz` and `public/nutzungsbedingungen` up to date. Readers can delete their account and its data in Settings.
 
 Sync keeps the version of each document that was edited last. Signing out removes prayer progress and plans from the browser once they are saved to the account.
 
