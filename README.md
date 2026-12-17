@@ -17,20 +17,24 @@ The site uses the time zone and browser locale to suggest a calendar, and the br
 
 ## Languages and calendars
 
-The site is available in Dutch, English, French, German, Italian, Portuguese, and Spanish. `public/assets/locales/en.js` is the template for a translation.
+The site is available in Dutch, English, French, German, Indonesian, Italian, Portuguese, and Spanish. `public/assets/locales/en.js` is the template for a translation.
 
 1. Copy `en.js`, translate it, and add `books` and `citation` as in the other locales. `citation` sets the separator and the Psalm numbering: `hebrew`, `hebrew-vulgate` for 72 (71), or `vulgate` for 71 (72).
 2. Add the language to `languages` in `i18n.js`.
 3. Add the language to `cmd/calendar-snapshot/names.json` in Verse and rebuild the event names there.
 4. Add `public/api/reflection.<language>.json` with the featured verse from a Bible edition that permits it.
 
-The translations, prayers, and hymn suggestions need a review by a native speaker who knows the local liturgy. Citations are the English calendar citations written the way each language prints them. Verse numbers can differ from a local lectionary in books such as Sirach.
+The Indonesian locale has no hymn suggestions yet, because communities sing from their own songbooks, such as Puji Syukur or Madah Bakti. The translations, prayers, and hymn suggestions need a review by a native speaker who knows the local liturgy. Citations are the English calendar citations written the way each language prints them. Verse numbers can differ from a local lectionary in books such as Sirach.
+
+### Communities abroad
+
+The calendar and the language are separate choices. A calendar follows the country where people go to Mass, and the language is the one they pray in. An Indonesian community in Auckland uses the New Zealand calendar in Indonesian. Settings explains both and offers a link such as `/?lang=id&calendar=nz` for a community to share. On a device without saved settings the link becomes the reader's setting. Otherwise it applies to that visit only.
 
 Calendars come from Verse. After adding one there, add it to `profiles.js` with its country, time zones, and an official page for the readings. The tests compare the two lists.
 
 The logo is `public/icons/logo.svg`. `favicon.svg` is a simpler version for small sizes, and the PNG files next to them are rendered from these two.
 
-Every asset is requested with the same `?v=` number. Raise it in all files when assets change, because browsers and Cloudflare keep old copies.
+Every asset is requested with the same `?v=` number. Raise it in all files whenever an asset changes, before publishing. Browsers and Cloudflare keep a versioned asset for up to a year.
 
 Liturgy Helper shows the celebration from the Sunday that begins the selected service week.
 
@@ -52,11 +56,17 @@ Accounts are optional and off by default. With an account, settings, prayer prog
 
 The publishable key is meant for browsers. The site refuses a secret key. Use of a prayer site reveals religious belief, so keep the notices in `public/privacy`, `public/terms`, and their German versions in `public/datenschutz` and `public/nutzungsbedingungen` up to date. Readers can delete their account and its data in Settings.
 
-Sync keeps the version of each document that was edited last. Signing out removes prayer progress and plans from the browser once they are saved to the account.
+An account can hold 500 documents and 1 MB in total, so a few accounts can't fill the database for everyone. Sync keeps the version of each document that was edited last. Signing out removes prayer progress and plans from the browser once they are saved to the account.
 
 ## Publishing
 
-The public Cloudflare tunnel points at the Delphi static origin on port 8805. The live document root is `~/Library/Application Support/Tageswort/site`. Update the live site from this repository with these two commands. The first one leaves the published JSON alone. The second one adds files the live site doesn't have yet.
+The public Cloudflare tunnel points at the Delphi static origin on port 8805. The live document root is `~/Library/Application Support/Tageswort/site`. The live site is served by `serve.py`, which adds security headers such as a content security policy, never lists directories, never serves hidden files, and keeps sign-in codes out of its log. The policy allows connections only to this site and to the sign-in service in `api/account.json`, so restart the server after changing that address. The LaunchAgent `com.tageswort.public-origin` runs a copy next to the live folder, so changes in this repository only take effect on the next update:
+
+```sh
+/opt/homebrew/bin/python3 "$HOME/Library/Application Support/Tageswort/serve.py" --port 8805 --bind 127.0.0.1 --directory "$HOME/Library/Application Support/Tageswort/site"
+```
+
+Update the live site from this repository with these two commands. The first one leaves the published JSON alone. The second one adds files the live site doesn't have yet.
 
 ```sh
 SITE="$HOME/Library/Application Support/Tageswort/site"
@@ -64,13 +74,13 @@ rsync -a --exclude '/api/account.json' --exclude '/api/reflection*.json' public/
 rsync -a --ignore-existing public/api/ "$SITE/api/"
 ```
 
-Neither command deletes anything. Pages that were opened before an update still use the older `/api/liturgy-2027.json` and `/api/sundays-2026.json`.
+After changing `serve.py`, copy it next to the site and restart the server with `launchctl kickstart -k gui/$(id -u)/com.tageswort.public-origin`. Neither command deletes anything. Pages that were opened before an update still use the older `/api/liturgy-2027.json` and `/api/sundays-2026.json`.
 
 ## License
 
 The code, translations, and hymn suggestions use the [MIT License](LICENSE). Other material keeps its own terms:
 
 - The calendar data derives from the Liturgical Calendar API under the [Apache License 2.0](public/data/liturgical-calendar.LICENSE).
-- The featured verses come from public domain Bible editions published by [eBible.org](https://ebible.org). Each file names its edition.
+- The featured verses come from Bible editions published by [eBible.org](https://ebible.org). Each file names its edition. All are in the public domain, except the Indonesian verse from Alkitab Yang Terbuka (AYT), © YLSA, which is quoted unchanged for non-commercial use under its Creative Commons license.
 - `public/assets/vendor` contains supabase-js under its own [MIT License](public/assets/vendor/supabase-js.LICENSE).
 - The Rosary prayers are traditional texts.

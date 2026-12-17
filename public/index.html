@@ -9,8 +9,8 @@
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/site.css?v=6">
-  <script type="module" src="/assets/site.js?v=6"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=7">
+  <script type="module" src="/assets/site.js?v=7"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -130,11 +130,12 @@
       <h1 tabindex="-1" data-i18n="nav.settings">Settings</h1>
       <p class="intro" data-i18n="settings.intro">Preferences and prayer progress are saved in this browser.</p>
       <form class="card settings" id="preferences">
-        <label><span data-i18n="settings.calendar">Default calendar</span> <select name="profile" data-profile></select></label>
+        <label><span data-i18n="settings.calendar">Default calendar</span> <select name="profile" data-profile></select><span class="quiet" data-i18n="settings.calendarHint">The country where you go to Mass. Feast days and readings follow its calendar.</span></label>
         <label><span data-i18n="settings.language">Language</span>
           <select name="language">
             <option value="system" data-i18n="settings.device">Follow this device</option>
           </select>
+          <span class="quiet" data-i18n="settings.languageHint">For prayers and texts. It can differ from the language of your calendar.</span>
         </label>
         <label><span data-i18n="settings.appearance">Appearance</span>
           <select name="appearance">
@@ -146,6 +147,13 @@
         <button type="submit" data-i18n="settings.save">Save settings</button>
         <p class="quiet" id="settings-status" role="status"></p>
       </form>
+      <section class="card settings" aria-labelledby="share-title">
+        <h2 id="share-title" data-i18n="settings.shareTitle">Share with your community</h2>
+        <p class="quiet" data-i18n="settings.shareIntro">This link opens Tageswort with your calendar and language. It doesn't include your prayer progress or plans.</p>
+        <input type="url" readonly data-share-link aria-labelledby="share-title">
+        <button class="secondary" type="button" data-share-copy data-i18n="settings.copy">Copy link</button>
+        <p class="quiet" role="status" data-share-status></p>
+      </section>
       <section class="card settings" id="account" aria-labelledby="account-title" hidden>
         <h2 id="account-title" data-i18n="account.title">Use Tageswort on your other devices</h2>
         <div data-account-content></div>

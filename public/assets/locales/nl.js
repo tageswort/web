@@ -90,6 +90,12 @@ export default {
     "settings.device": "Zoals op dit apparaat",
     "settings.light": "Licht",
     "settings.dark": "Donker",
+    "settings.calendarHint": "Het land waar u naar de mis gaat. Feesten en lezingen volgen zijn kalender.",
+    "settings.languageHint": "Voor gebeden en teksten. Die kan verschillen van de taal van uw kalender.",
+    "settings.shareTitle": "Delen met uw gemeenschap",
+    "settings.shareIntro": "Deze link opent Tageswort met uw kalender en taal. Uw gebedsvoortgang en ontwerpen zitten er niet in.",
+    "settings.copy": "Link kopiëren",
+    "settings.copied": "Link gekopieerd.",
     "settings.save": "Instellingen bewaren",
     "settings.saved": "Bewaard in deze browser.",
     "settings.visit": "Toegepast voor dit bezoek. Browseropslag is niet beschikbaar.",
@@ -258,6 +264,7 @@ export default {
       needs: [
         ["Voor wie ziek is, rouwt of alleen is: dat zij praktische hulp en nabijheid ontvangen.", "Noemt mensen in nood en de zorg die de gemeenschap kan bieden."],
         ["Voor mensen zonder zekerheid van voedsel of onderdak: dat in hun nood wordt voorzien en hun waardigheid wordt geëerbiedigd.", "Geeft ruimte aan een bepaalde nood en aan wie daarop antwoordt."],
+        ["Voor migranten, vluchtelingen en allen die ver van huis leven: dat zij gastvrijheid en een geloofsgemeenschap vinden.", "Gedenkt mensen ver van hun vaderland, ook in onze eigen gemeenschap."],
       ],
       community: [
         ["Voor onze parochie: dat nieuwkomers welkom zijn en dat wij onze naasten opmerken en dienen.", "Brengt het gebed dicht bij het leven en de taken van de parochie."],

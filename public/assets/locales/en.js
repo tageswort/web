@@ -77,6 +77,12 @@ export default {
     "settings.device": "Follow this device",
     "settings.light": "Light",
     "settings.dark": "Dark",
+    "settings.calendarHint": "The country where you go to Mass. Feast days and readings follow its calendar.",
+    "settings.languageHint": "For prayers and texts. It can differ from the language of your calendar.",
+    "settings.shareTitle": "Share with your community",
+    "settings.shareIntro": "This link opens Tageswort with your calendar and language. It doesn't include your prayer progress or plans.",
+    "settings.copy": "Copy link",
+    "settings.copied": "Link copied.",
     "settings.save": "Save settings",
     "settings.saved": "Saved in this browser.",
     "settings.visit": "Applied for this visit. Browser storage is unavailable.",
@@ -269,6 +275,7 @@ export default {
       needs: [
         ["For people who are sick, grieving or alone, that they may receive practical help and companionship.", "Names people in need and the care the community can offer."],
         ["For people without secure food or housing, that their immediate needs may be met and their dignity respected.", "Makes room for a particular need and the people who respond to it."],
+        ["For migrants, refugees, and all who live far from home, that they may find welcome and a community of faith.", "Remembers people far from their homeland, including members of our own community."],
       ],
       community: [
         ["For our parish, that newcomers may find a welcome and that we may notice and serve our neighbours.", "Brings the prayer close to the parish’s own life and responsibilities."],

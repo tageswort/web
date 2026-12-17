@@ -1,5 +1,5 @@
-import { formatCitation } from "./citations.js?v=6";
-import { locale } from "./i18n.js?v=6";
+import { formatCitation } from "./citations.js?v=7";
+import { locale } from "./i18n.js?v=7";
 
 // Each locale explains these passages in the same order.
 const reflectionPassages = {

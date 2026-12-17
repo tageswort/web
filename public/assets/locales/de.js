@@ -90,6 +90,12 @@ export default {
     "settings.device": "Wie auf diesem Gerät",
     "settings.light": "Hell",
     "settings.dark": "Dunkel",
+    "settings.calendarHint": "Das Land, in dem Sie die Messe feiern. Feste und Lesungen richten sich nach seinem Kalender.",
+    "settings.languageHint": "Für Gebete und Texte. Sie kann von der Sprache Ihres Kalenders abweichen.",
+    "settings.shareTitle": "Mit Ihrer Gemeinde teilen",
+    "settings.shareIntro": "Dieser Link öffnet Tageswort mit Ihrem Kalender und Ihrer Sprache. Ihr Gebetsfortschritt und Ihre Entwürfe sind nicht enthalten.",
+    "settings.copy": "Link kopieren",
+    "settings.copied": "Link kopiert.",
     "settings.save": "Einstellungen speichern",
     "settings.saved": "In diesem Browser gespeichert.",
     "settings.visit": "Gilt für diesen Besuch. Der Browserspeicher ist nicht verfügbar.",
@@ -260,6 +266,7 @@ export default {
       needs: [
         ["Für Kranke, Trauernde und Einsame: dass sie tatkräftige Hilfe und Gemeinschaft erfahren.", "Nennt Menschen in Not und die Zuwendung, die eine Gemeinde geben kann."],
         ["Für Menschen ohne gesicherte Nahrung oder Wohnung: dass ihre Not gelindert und ihre Würde geachtet wird.", "Gibt Raum für eine bestimmte Not und für alle, die helfen."],
+        ["Für Migrantinnen und Migranten, Geflüchtete und alle, die fern ihrer Heimat leben: dass sie Aufnahme und eine Gemeinschaft im Glauben finden.", "Denkt an Menschen fern ihrer Heimat, auch in der eigenen Gemeinde."],
       ],
       community: [
         ["Für unsere Pfarrgemeinde: dass neue Menschen bei uns willkommen sind und wir unsere Nächsten wahrnehmen und ihnen dienen.", "Holt das Gebet in das Leben und die Verantwortung der Gemeinde."],

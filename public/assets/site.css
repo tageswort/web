@@ -133,6 +133,7 @@ button:disabled { opacity: 0.48; cursor: default; }
 .beads span.current { outline: 1px solid var(--accent); outline-offset: 2px; }
 .settings { margin-top: 1.25rem; display: grid; gap: 1rem; justify-items: start; }
 .settings p { margin: 0; }
+.settings [data-share-link] { width: 100%; }
 .settings p:empty { display: none; }
 .plan-actions { margin-bottom: 0.8rem; }
 .plan-actions p:empty { display: none; }

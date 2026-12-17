@@ -1,4 +1,4 @@
-import { language, t } from "./i18n.js?v=6";
+import { language, t } from "./i18n.js?v=7";
 
 const universalis = (calendar) => ({ online: `https://universalis.com/${calendar}/mass.htm`, publisher: "Universalis" });
 const schott = { online: "https://schott.erzabtei-beuron.de/", publisher: "Schott" };
@@ -21,6 +21,7 @@ export const profiles = {
   fr: { country: "FR", ...aelf, zones: ["Europe/Paris"] },
   "gb-england-wales": { country: "GB", label: "calendar.englandWales", ...universalis("europe.england"), zones: ["Europe/London"] },
   ie: { country: "IE", online: "https://www.catholicbishops.ie/readings/", publisher: "Irish Catholic Bishops’ Conference", zones: ["Europe/Dublin"] },
+  id: { country: "ID", online: "https://www.imankatolik.or.id/kalender.html", publisher: "Iman Katolik", zones: ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"] },
   it: { country: "IT", online: "https://www.chiesacattolica.it/liturgia-del-giorno/", publisher: "CEI", zones: ["Europe/Rome"] },
   mx: { country: "MX", online: "https://www.vaticannews.va/es/evangelio-de-hoy.html", publisher: "Vatican News", zones: america("Mexico_City Monterrey Merida Cancun Chihuahua Ciudad_Juarez Hermosillo Mazatlan Tijuana Matamoros Ojinaga Bahia_Banderas") },
   nl: { country: "NL", online: "https://rkliturgie.nl/", publisher: "Nationale Raad voor Liturgie", zones: ["Europe/Amsterdam"] },

@@ -4,6 +4,7 @@ import { test } from "node:test";
 import de from "../public/assets/locales/de.js";
 import es from "../public/assets/locales/es.js";
 import fr from "../public/assets/locales/fr.js";
+import id from "../public/assets/locales/id.js";
 import it from "../public/assets/locales/it.js";
 import nl from "../public/assets/locales/nl.js";
 import pt from "../public/assets/locales/pt.js";
@@ -29,6 +30,8 @@ test("citations follow the conventions of each language", () => {
     [es, "Song of Songs 2:8-14", "Cantar de los Cantares 2, 8-14"],
     [es, "Psalm 42:2, 3; Psalm 43:3, 4", "Salmo 42 (41), 2.3; Salmo 43 (42), 3.4"],
     [pt, "Psalm 42:3, 5; 43:3, 4", "Salmo 41 (42),3.5; 42 (43),3.4"],
+    [id, "Psalm 72:1-2, 7-8, 10-11", "Mazmur 72:1-2.7-8.10-11"],
+    [id, "Isaiah 8:23-9:3", "Yesaya 8:23 – 9:3"],
   ];
   for (const [locale, citation, expected] of cases) assert.equal(formatCitation(citation, locale), expected);
 });
@@ -58,6 +61,10 @@ test("the suggested calendar follows the reader's location", () => {
   assert.equal(suggestProfile("Asia/Tokyo", ["pt-BR", "en-US"]), "br");
   assert.equal(suggestProfile("Europe/Zurich", ["de-CH", "de"]), "de");
   assert.equal(suggestProfile("Asia/Tokyo", ["ja-JP"]), "nz");
+  assert.equal(suggestProfile("Asia/Jakarta", ["en-US"]), "id");
+  // Indonesians abroad follow the calendar where they go to Mass.
+  assert.equal(suggestProfile("Pacific/Auckland", ["id-ID"]), "nz");
+  assert.equal(suggestProfile("Europe/Berlin", ["id-ID"]), "de");
 });
 
 test("calendar time zones are valid and belong to one country", () => {
@@ -85,9 +92,9 @@ function checkReadings(readings) {
     assert.notEqual(readingLabel(label, english), label.replaceAll("_", " "), `no label for ${label}`);
     if (typeof value === "object") checkReadings(value);
     else for (const citation of value.split("|").map((part) => part.trim())) {
-      for (const locale of [de, es, fr, it, nl, pt]) {
+      for (const locale of [de, es, fr, id, it, nl, pt]) {
         const text = formatCitation(citation, locale);
-        assert.doesNotMatch(text, /:/, `${locale.code}: ${citation}`);
+        if (locale.citation.separator !== ":") assert.doesNotMatch(text, /:/, `${locale.code}: ${citation}`);
         assert.ok(Object.values(locale.books).some((book) => text.replace("Cf. ", "").startsWith(book)), `${locale.code}: ${citation}`);
       }
     }

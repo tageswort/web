@@ -1,7 +1,7 @@
-import { formatCitation, readingLabel } from "./citations.js?v=6";
-import { formatDate, language, t } from "./i18n.js?v=6";
-import { intentionParts, liturgySuggestions, musicParts } from "./liturgy-suggestions.js?v=6";
-import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=6";
+import { formatCitation, readingLabel } from "./citations.js?v=7";
+import { formatDate, language, t } from "./i18n.js?v=7";
+import { intentionParts, liturgySuggestions, musicParts } from "./liturgy-suggestions.js?v=7";
+import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=7";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 
@@ -49,7 +49,7 @@ function editField(label, entry, save, { options, multiline = false } = {}) {
   });
   caption.append(input);
   group.append(caption);
-  if (options) {
+  if (options?.length) {
     group.append(suggestMore(label, options, (value, reason) => {
       input.value = value;
       entry.text = value;
@@ -100,8 +100,8 @@ function makeContext({ profileId, calendar, day, event, sourceURL }) {
   };
 }
 
-function draftEntry(saved, options = [[""]]) {
-  const [text, reason] = options[0];
+function draftEntry(saved, options = []) {
+  const [text, reason] = options[0] ?? [""];
   if (typeof saved?.text !== "string") return { text, reason };
   const match = options.find(([value]) => value === saved.text);
   return { text: saved.text, reason: match?.[1] };

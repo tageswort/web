@@ -32,6 +32,13 @@ BEGIN
         AND (SELECT count(*) FROM public.user_documents WHERE user_id = NEW.user_id) >= 500 THEN
         RAISE EXCEPTION 'An account can hold 500 documents';
     END IF;
+    -- A few accounts must not be able to fill the database for everyone.
+    IF octet_length(NEW.value::text) + (
+        SELECT coalesce(sum(octet_length(value::text)), 0) FROM public.user_documents
+        WHERE user_id = NEW.user_id AND key <> NEW.key
+    ) > 1048576 THEN
+        RAISE EXCEPTION 'An account can hold 1 MB of documents';
+    END IF;
     RETURN NEW;
 END;
 $$;
@@ -47,3 +54,14 @@ LANGUAGE sql SECURITY DEFINER SET search_path = '' AS $$
 $$;
 REVOKE ALL ON FUNCTION public.delete_account() FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.delete_account() TO authenticated;
+
+-- New Supabase projects can include rls_auto_enable(), an event trigger that
+-- switches on row level security for new tables. It shouldn't be callable over
+-- the API. Postgres grants EXECUTE to PUBLIC by default, so revoke it there too.
+DO $$
+BEGIN
+    IF to_regprocedure('public.rls_auto_enable()') IS NOT NULL THEN
+        REVOKE EXECUTE ON FUNCTION public.rls_auto_enable() FROM PUBLIC, anon, authenticated;
+    END IF;
+END;
+$$;

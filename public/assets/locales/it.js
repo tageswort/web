@@ -90,6 +90,12 @@ export default {
     "settings.device": "Come su questo dispositivo",
     "settings.light": "Chiaro",
     "settings.dark": "Scuro",
+    "settings.calendarHint": "Il paese in cui vai a Messa. Feste e letture seguono il suo calendario.",
+    "settings.languageHint": "Per preghiere e testi. Può essere diversa dalla lingua del tuo calendario.",
+    "settings.shareTitle": "Condividi con la tua comunità",
+    "settings.shareIntro": "Questo link apre Tageswort con il tuo calendario e la tua lingua. Non include i tuoi progressi né le tue bozze.",
+    "settings.copy": "Copia link",
+    "settings.copied": "Link copiato.",
     "settings.save": "Salva impostazioni",
     "settings.saved": "Salvato in questo browser.",
     "settings.visit": "Applicato per questa visita. La memoria del browser non è disponibile.",
@@ -258,6 +264,7 @@ export default {
       needs: [
         ["Per chi è malato, in lutto o solo, perché riceva un aiuto concreto e la vicinanza degli altri.", "Nomina chi è nel bisogno e la cura che la comunità può offrire."],
         ["Per chi non ha cibo o casa sicuri, perché trovi risposta ai bisogni urgenti e rispetto per la propria dignità.", "Lascia spazio a un bisogno particolare e a chi vi risponde."],
+        ["Per i migranti, i rifugiati e quanti vivono lontano da casa, perché trovino accoglienza e una comunità di fede.", "Ricorda chi vive lontano dalla propria terra, anche nella nostra comunità."],
       ],
       community: [
         ["Per la nostra parrocchia, perché chi arriva si senta accolto e noi sappiamo vedere e servire il prossimo.", "Avvicina la preghiera alla vita e alle responsabilità della parrocchia."],
