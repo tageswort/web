@@ -1,0 +1,50 @@
+import { readLocal, settingsKey } from "./storage.js?v=5";
+import english from "./locales/en.js?v=5";
+
+export const languages = {
+  de: "Deutsch",
+  en: "English",
+  es: "Español",
+  fr: "Français",
+  it: "Italiano",
+  nl: "Nederlands",
+  pt: "Português",
+};
+
+/** Picks the first supported language: the URL, the saved setting, then the browser. */
+export function chooseLanguage(requested, saved, preferred) {
+  const choices = [requested, saved, ...preferred.map((tag) => tag.split("-")[0].toLowerCase())];
+  return choices.find((code) => Object.hasOwn(languages, code ?? "")) ?? "en";
+}
+
+const browserLanguages = globalThis.navigator?.languages ?? [];
+
+const requested = new URLSearchParams(globalThis.location?.search).get("lang");
+const chosen = chooseLanguage(requested, readLocal(settingsKey, {}).language, browserLanguages);
+export const locale = chosen === "en" ? english
+  : await import(`./locales/${chosen}.js?v=5`).then((module) => module.default, () => english);
+export const language = locale.code;
+
+const dateLocale = browserLanguages.find((tag) => tag.split("-")[0].toLowerCase() === language)
+  ?? (language === "en" ? "en-NZ" : language);
+const dateFormat = new Intl.DateTimeFormat(dateLocale, { dateStyle: "long", timeZone: "UTC" });
+
+export function t(key, values = {}) {
+  const text = locale.ui[key] ?? english.ui[key] ?? key;
+  return text.replace(/\{(\w+)\}/g, (placeholder, name) => values[name] ?? placeholder);
+}
+
+export function formatDate(date) {
+  return dateFormat.format(new Date(`${date}T00:00:00Z`));
+}
+
+/** Replaces the English page text. Elements name their text with data-i18n. */
+export function translatePage() {
+  document.documentElement.lang = language;
+  if (locale === english) return;
+  for (const element of document.querySelectorAll("[data-i18n]")) element.textContent = t(element.dataset.i18n);
+  for (const element of document.querySelectorAll("[data-i18n-label]")) {
+    element.setAttribute("aria-label", t(element.dataset.i18nLabel));
+  }
+  for (const element of document.querySelectorAll("[data-english-only]")) element.remove();
+}

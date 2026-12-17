@@ -1,42 +1,8 @@
-const settingsKey = "tageswort.settings";
+import { chooseLanguage, language, languages, t } from "./i18n.js?v=5";
+import { browserProfile, profileLabel, profiles } from "./profiles.js?v=5";
+import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=5";
+
 let visitSettings;
-
-export const profiles = {
-  nz: { label: "New Zealand", online: "https://universalis.com/nz/mass.htm", publisher: "Universalis New Zealand" },
-  de: { label: "Germany", online: "https://schott.erzabtei-beuron.de/", publisher: "Schott" },
-  us: { label: "United States", online: "https://bible.usccb.org/daily-bible-reading", publisher: "USCCB" },
-  "us-ascension-thursday": { label: "United States · Thursday Ascension", online: "https://bible.usccb.org/daily-bible-reading", publisher: "USCCB" },
-};
-
-export function readLocal(key, fallback) {
-  try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-export function writeLocal(key, value) {
-  try {
-    localStorage.setItem(key, JSON.stringify(value));
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function browserProfile() {
-  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  if (["Pacific/Auckland", "Pacific/Chatham"].includes(zone)) return "nz";
-  if (["Europe/Berlin", "Europe/Busingen"].includes(zone)) return "de";
-  try {
-    const region = new Intl.Locale(navigator.language).region?.toLowerCase();
-    if (Object.hasOwn(profiles, region)) return region;
-  } catch {
-    // Use the site's default if the browser has no usable locale.
-  }
-  return "nz";
-}
 
 export function settings() {
   if (visitSettings) return visitSettings;
@@ -44,28 +10,60 @@ export function settings() {
   return {
     profile: Object.hasOwn(profiles, saved.profile) ? saved.profile : browserProfile(),
     appearance: ["system", "light", "dark"].includes(saved.appearance) ? saved.appearance : "system",
+    language: Object.hasOwn(languages, saved.language ?? "") ? saved.language : "system",
   };
 }
 
 export function populateProfiles(select, profile) {
-  select.replaceChildren(...Object.entries(profiles).map(([value, item]) =>
-    new Option(item.label, value, false, value === profile)));
+  const options = Object.keys(profiles).map((id) => new Option(profileLabel(id), id, false, id === profile));
+  select.replaceChildren(...options.sort((a, b) => a.text.localeCompare(b.text, language)));
 }
 
 export function initSettings(onChange) {
   const form = document.getElementById("preferences");
-  const saved = settings();
-  populateProfiles(form.elements.profile, saved.profile);
-  form.elements.appearance.value = saved.appearance;
-  document.documentElement.dataset.appearance = saved.appearance;
+  const { profile: profileField, appearance: appearanceField, language: languageField } = form.elements;
+  for (const [code, name] of Object.entries(languages)) {
+    const option = new Option(name, code);
+    option.lang = code;
+    languageField.add(option);
+  }
+  function show(current) {
+    populateProfiles(profileField, current.profile);
+    appearanceField.value = current.appearance;
+    languageField.value = current.language;
+    document.documentElement.dataset.appearance = current.appearance;
+  }
+  show(settings());
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const next = { profile: form.elements.profile.value, appearance: form.elements.appearance.value };
+    const next = { profile: profileField.value, appearance: appearanceField.value, language: languageField.value };
     visitSettings = next;
     const didSave = writeLocal(settingsKey, next);
-    document.documentElement.dataset.appearance = next.appearance;
+    show(next);
     onChange(next);
-    document.getElementById("settings-status").textContent = didSave
-      ? "Saved in this browser." : "Applied for this visit. Browser storage is unavailable.";
+    document.getElementById("settings-status").textContent = t(didSave ? "settings.saved" : "settings.visit");
+    openInLanguage(next.language, didSave);
   });
+  onStorageChange(({ key, source }) => {
+    if (key !== settingsKey || source === "user") return;
+    visitSettings = undefined;
+    const next = settings();
+    show(next);
+    onChange(next);
+    openInLanguage(next.language, true);
+  });
+}
+
+/** Text is translated while the page loads, so another language needs a fresh page. */
+function openInLanguage(choice, saved) {
+  const next = chooseLanguage(null, choice, navigator.languages);
+  const url = new URL(location.href);
+  url.searchParams.delete("lang");
+  if (!saved && choice !== "system") url.searchParams.set("lang", next);
+  const isCurrent = url.href === location.href;
+  if (next === language) {
+    if (!isCurrent) history.replaceState(null, "", url);
+  } else if (isCurrent) location.reload();
+  else location.replace(url);
 }

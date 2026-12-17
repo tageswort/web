@@ -1,0 +1,95 @@
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { test } from "node:test";
+import de from "../public/assets/locales/de.js";
+import es from "../public/assets/locales/es.js";
+import fr from "../public/assets/locales/fr.js";
+import it from "../public/assets/locales/it.js";
+import nl from "../public/assets/locales/nl.js";
+import pt from "../public/assets/locales/pt.js";
+import english from "../public/assets/locales/en.js";
+import { formatCitation, readingLabel, vulgatePsalm } from "../public/assets/citations.js";
+import { chooseLanguage } from "../public/assets/i18n.js";
+import { profiles, suggestProfile } from "../public/assets/profiles.js";
+
+test("citations follow the conventions of each language", () => {
+  const cases = [
+    [english, "Isaiah 63:16b-17, 19b; 64:2b-7", "Isaiah 63:16b-17, 19b; 64:2b-7"],
+    [de, "Isaiah 63:16b-17, 19b; 64:2b-7", "Jesaja 63,16b-17.19b; 64,2b-7"],
+    [de, "Isaiah 8:23-9:3", "Jesaja 8,23 – 9,3"],
+    [de, "Cf. John 1:7; Luke 1:17", "Cf. Johannes 1,7; Lukas 1,17"],
+    [de, "Psalm 72:1-2, 7-8", "Psalm 72,1-2.7-8"],
+    [de, "Psalm 16:1-2a and 5, 7-8", "Psalm 16,1-2a.5.7-8"],
+    [de, "Jude 17, 20b-25", "Judas 17.20b-25"],
+    [de, "Matthew 6:1–6, 16–18", "Matthäus 6,1–6.16–18"],
+    [fr, "Psalm 72:1-2, 7-8", "Psaume 71 (72), 1-2.7-8"],
+    [fr, "Psalm 2", "Psaume 2"],
+    [it, "1 Corinthians 5:6b-8", "1 Corinzi 5, 6b-8"],
+    [nl, "Psalm 85:8", "Psalm 85 (84), 8"],
+    [es, "Song of Songs 2:8-14", "Cantar de los Cantares 2, 8-14"],
+    [es, "Psalm 42:2, 3; Psalm 43:3, 4", "Salmo 42 (41), 2.3; Salmo 43 (42), 3.4"],
+    [pt, "Psalm 42:3, 5; 43:3, 4", "Salmo 41 (42),3.5; 42 (43),3.4"],
+  ];
+  for (const [locale, citation, expected] of cases) assert.equal(formatCitation(citation, locale), expected);
+});
+
+test("psalms convert to the Vulgate numbering", () => {
+  const pairs = [[8, 8], [9, 9], [10, 9], [11, 10], [113, 112], [114, 113], [115, 113], [117, 116], [146, 145], [148, 148], [150, 150]];
+  for (const [hebrew, vulgate] of pairs) assert.equal(vulgatePsalm(hebrew), vulgate, `Psalm ${hebrew}`);
+  assert.deepEqual([vulgatePsalm(116, 1), vulgatePsalm(116, 10), vulgatePsalm(147, 1), vulgatePsalm(147, 12)], [114, 115, 146, 147]);
+});
+
+test("the Easter Vigil psalms are numbered", () => {
+  assert.equal(readingLabel("responsorial_psalm_3", de), "Antwortpsalm 3");
+  assert.equal(readingLabel("responsorial_psalm_epistle", de), "Psalm nach der Epistel");
+});
+
+test("the language follows the link, the setting, and then the browser", () => {
+  assert.equal(chooseLanguage("fr", "de", ["es-MX"]), "fr");
+  assert.equal(chooseLanguage(null, "de", ["es-MX"]), "de");
+  assert.equal(chooseLanguage(null, "system", ["pl-PL", "es-MX", "en"]), "es");
+  assert.equal(chooseLanguage("xx", undefined, ["pl-PL"]), "en");
+});
+
+test("the suggested calendar follows the reader's location", () => {
+  assert.equal(suggestProfile("Australia/Sydney", ["en-US"]), "au");
+  assert.equal(suggestProfile("Europe/London", ["en-GB"]), "gb-england-wales");
+  assert.equal(suggestProfile("America/New_York", ["en-US"]), "us");
+  assert.equal(suggestProfile("Asia/Tokyo", ["pt-BR", "en-US"]), "br");
+  assert.equal(suggestProfile("Europe/Zurich", ["de-CH", "de"]), "de");
+  assert.equal(suggestProfile("Asia/Tokyo", ["ja-JP"]), "nz");
+});
+
+test("calendar time zones are valid and belong to one country", () => {
+  const zones = Object.values(profiles).flatMap((profile) => profile.zones ?? []);
+  assert.equal(new Set(zones).size, zones.length);
+  for (const timeZone of zones) assert.doesNotThrow(() => new Intl.DateTimeFormat("en", { timeZone }), timeZone);
+});
+
+for (const year of [2026, 2027]) {
+  const calendars = new URL(`../public/api/calendar/${year}/`, import.meta.url);
+  const skip = !existsSync(calendars) && "export the calendar first";
+  test(`every exported ${year} calendar can be shown in every language`, { skip }, () => {
+    const exported = readdirSync(calendars).filter((name) => name.endsWith(".json")).map((name) => name.replace(".json", ""));
+    assert.deepEqual(exported.sort(), Object.keys(profiles).sort());
+    for (const id of exported) {
+      const { country, days } = JSON.parse(readFileSync(new URL(`${id}.json`, calendars)));
+      assert.equal(country, profiles[id].country);
+      for (const { events } of days) for (const { readings } of events) checkReadings(readings ?? {});
+    }
+  });
+}
+
+function checkReadings(readings) {
+  for (const [label, value] of Object.entries(readings)) {
+    assert.notEqual(readingLabel(label, english), label.replaceAll("_", " "), `no label for ${label}`);
+    if (typeof value === "object") checkReadings(value);
+    else for (const citation of value.split("|").map((part) => part.trim())) {
+      for (const locale of [de, es, fr, it, nl, pt]) {
+        const text = formatCitation(citation, locale);
+        assert.doesNotMatch(text, /:/, `${locale.code}: ${citation}`);
+        assert.ok(Object.values(locale.books).some((book) => text.replace("Cf. ", "").startsWith(book)), `${locale.code}: ${citation}`);
+      }
+    }
+  }
+}

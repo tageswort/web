@@ -5,28 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Tageswort</title>
-  <link rel="stylesheet" href="/assets/site.css?v=4">
-  <script type="module" src="/assets/site.js?v=4"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=5">
+  <script type="module" src="/assets/site.js?v=5"></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="#home">Tageswort</a>
-      <nav aria-label="Main">
-        <a href="#liturgy">Liturgy Helper</a>
-        <a href="#readings">Daily Readings</a>
-        <a href="#novena">Novena</a>
-        <a href="#rosary">Rosary</a>
-        <a href="#settings">Settings</a>
+      <nav aria-label="Main" data-i18n-label="nav.main">
+        <a href="#liturgy" data-i18n="nav.liturgy">Liturgy Helper</a>
+        <a href="#readings" data-i18n="nav.readings">Daily Readings</a>
+        <a href="#novena" data-i18n="nav.novena">Novena</a>
+        <a href="#rosary" data-i18n="nav.rosary">Rosary</a>
+        <a href="#settings" data-i18n="nav.settings">Settings</a>
       </nav>
     </div>
   </header>
 
   <main id="main" tabindex="-1">
     <section id="home" class="view home">
-      <h1 tabindex="-1">Daily Scripture reflections</h1>
-      <figure class="verse-card card">
+      <h1 tabindex="-1" data-i18n="home.title">Daily Scripture reflections</h1>
+      <figure class="verse-card card" lang="en">
         <blockquote>
           <p id="verse-text">Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope in the power of the Holy Spirit.</p>
         </blockquote>
@@ -34,51 +34,52 @@
           <strong id="verse-reference">Romans 15:13</strong>
           <span class="quiet" id="verse-translation">World English Bible (Catholic)</span>
         </figcaption>
+        <p class="quiet" id="verse-why" hidden></p>
       </figure>
       <article class="card week-celebration" data-week-celebration aria-live="polite" hidden>
-        <p class="meta">Sunday celebration · <time></time></p>
+        <p class="meta"><span data-i18n="celebration.label">Sunday celebration</span> · <time></time></p>
         <h2></h2>
-        <p class="actions"><a href="#liturgy">View in Liturgy Helper</a></p>
+        <p class="actions"><a href="#liturgy" data-i18n="celebration.view">View in Liturgy Helper</a></p>
       </article>
     </section>
 
     <section id="liturgy" class="view" hidden>
-      <h1 tabindex="-1">Liturgy Helper</h1>
-      <p class="intro">Prepare a Sunday Mass plan with the appointed readings, music, and prayer intentions.</p>
+      <h1 tabindex="-1" data-i18n="nav.liturgy">Liturgy Helper</h1>
+      <p class="intro" data-i18n="liturgy.intro">Prepare a Sunday Mass plan with the appointed readings, music, and prayer intentions.</p>
       <div class="calendar-controls" data-calendar-controls>
-        <label>Calendar <select data-profile></select></label>
-        <label>Service date <input type="date" data-date></label>
-        <button class="secondary" type="button" data-sunday>Next Sunday</button>
+        <label><span data-i18n="field.calendar">Calendar</span> <select data-profile></select></label>
+        <label><span data-i18n="field.serviceDate">Service date</span> <input type="date" data-date></label>
+        <button class="secondary" type="button" data-sunday data-i18n="liturgy.nextSunday">Next Sunday</button>
       </div>
       <article class="card week-celebration" data-week-celebration aria-live="polite" hidden>
-        <p class="meta">Sunday celebration · <time></time></p>
+        <p class="meta"><span data-i18n="celebration.label">Sunday celebration</span> · <time></time></p>
         <h2></h2>
       </article>
       <div class="plan-actions">
-        <button type="button" data-generate-liturgy disabled>Generate full liturgy</button>
+        <button type="button" data-generate-liturgy data-i18n="liturgy.generate" disabled>Generate full liturgy</button>
         <p class="quiet" data-liturgy-plan-status aria-live="polite"></p>
       </div>
       <div class="stack" data-calendar-result aria-live="polite"></div>
       <div class="stack" data-plan></div>
       <div class="stack mass-plan" data-liturgy-draft></div>
-      <p class="quiet">Planning suggestions can support a homily, prayer, or group discussion. Follow your church’s lectionary for proclaimed readings.</p>
+      <p class="quiet" data-i18n="liturgy.note">Planning suggestions can support a homily, prayer, or group discussion. Follow your church’s lectionary for proclaimed readings.</p>
     </section>
 
     <section id="readings" class="view" hidden>
-      <h1 tabindex="-1">Daily Readings</h1>
-      <p class="intro">Find Mass reading references for your calendar and date.</p>
+      <h1 tabindex="-1" data-i18n="nav.readings">Daily Readings</h1>
+      <p class="intro" data-i18n="readings.intro">Find Mass reading references for your calendar and date.</p>
       <div class="calendar-controls" data-calendar-controls>
-        <label>Calendar <select data-profile></select></label>
-        <label>Date <input type="date" data-date></label>
-        <button class="secondary" type="button" data-today>Today</button>
+        <label><span data-i18n="field.calendar">Calendar</span> <select data-profile></select></label>
+        <label><span data-i18n="field.date">Date</span> <input type="date" data-date></label>
+        <button class="secondary" type="button" data-today data-i18n="readings.today">Today</button>
       </div>
       <div class="stack" data-calendar-result aria-live="polite"></div>
     </section>
 
     <section id="novena" class="view" hidden>
-      <h1 tabindex="-1">Novena for Hope</h1>
-      <p class="intro">A short Scripture reflection and prayer for each of nine days.</p>
-      <div class="day-buttons" id="novena-days" role="group" aria-label="Novena days"></div>
+      <h1 tabindex="-1" data-i18n="novena.title">Novena for Hope</h1>
+      <p class="intro" data-i18n="novena.intro">A short Scripture reflection and prayer for each of nine days.</p>
+      <div class="day-buttons" id="novena-days" role="group" aria-label="Novena days" data-i18n-label="novena.days"></div>
       <article class="card prayer-card" aria-live="polite">
         <p class="meta" id="novena-step"></p>
         <h2 id="novena-title"></h2>
@@ -86,25 +87,25 @@
         <p class="prayer" id="novena-prayer"></p>
         <div class="actions">
           <button type="button" id="novena-complete"></button>
-          <button class="secondary" type="button" id="novena-reset" hidden>Start again</button>
+          <button class="secondary" type="button" id="novena-reset" data-i18n="novena.reset" hidden>Start again</button>
         </div>
         <p class="quiet" id="novena-progress"></p>
       </article>
     </section>
 
     <section id="rosary" class="view" hidden>
-      <h1 tabindex="-1">Rosary <span class="alternate-name" lang="de">Rosenkranz</span></h1>
-      <p class="intro">Pray one bead at a time. Choose a mystery or use the one suggested for today.</p>
+      <h1 tabindex="-1"><span data-i18n="rosary.title">Rosary</span> <span class="alternate-name" lang="de" data-english-only>Rosenkranz</span></h1>
+      <p class="intro" data-i18n="rosary.intro">Pray one bead at a time. Choose a mystery or use the one suggested for today.</p>
       <div class="calendar-controls">
-        <label>Mysteries
+        <label><span data-i18n="rosary.mysteries">Mysteries</span>
           <select id="rosary-mysteries">
-            <option value="joyful">Joyful</option>
-            <option value="sorrowful">Sorrowful</option>
-            <option value="glorious">Glorious</option>
-            <option value="luminous">Luminous</option>
+            <option value="joyful" data-i18n="rosary.joyful">Joyful</option>
+            <option value="sorrowful" data-i18n="rosary.sorrowful">Sorrowful</option>
+            <option value="glorious" data-i18n="rosary.glorious">Glorious</option>
+            <option value="luminous" data-i18n="rosary.luminous">Luminous</option>
           </select>
         </label>
-        <button class="secondary" type="button" id="rosary-today">Today’s mysteries</button>
+        <button class="secondary" type="button" id="rosary-today" data-i18n="rosary.today">Today’s mysteries</button>
       </div>
       <article class="card prayer-card" aria-live="polite">
         <p class="meta" id="rosary-step"></p>
@@ -113,29 +114,39 @@
         <div id="rosary-beads" class="beads" aria-hidden="true" hidden></div>
         <p class="prayer" id="rosary-prayer"></p>
         <div class="actions">
-          <button class="secondary" type="button" id="rosary-back">Back</button>
-          <button type="button" id="rosary-next">Next prayer</button>
-          <button class="secondary" type="button" id="rosary-reset">Start again</button>
+          <button class="secondary" type="button" id="rosary-back" data-i18n="rosary.back">Back</button>
+          <button type="button" id="rosary-next" data-i18n="rosary.next">Next prayer</button>
+          <button class="secondary" type="button" id="rosary-reset" data-i18n="rosary.reset">Start again</button>
         </div>
       </article>
-      <p class="quiet"><a href="https://www.usccb.org/how-to-pray-the-rosary">How to pray the Rosary</a> · <a href="https://www.vatican.va/special/rosary/documents/misteri_en.html">The mysteries</a></p>
+      <p class="quiet" id="rosary-links"></p>
     </section>
 
     <section id="settings" class="view" hidden>
-      <h1 tabindex="-1">Settings</h1>
-      <p class="intro">Preferences and prayer progress are saved in this browser.</p>
+      <h1 tabindex="-1" data-i18n="nav.settings">Settings</h1>
+      <p class="intro" data-i18n="settings.intro">Preferences and prayer progress are saved in this browser.</p>
       <form class="card settings" id="preferences">
-        <label>Default calendar <select name="profile" data-profile></select></label>
-        <label>Appearance
-          <select name="appearance">
-            <option value="system">Follow this device</option>
-            <option value="light">Light</option>
-            <option value="dark">Dark</option>
+        <label><span data-i18n="settings.calendar">Default calendar</span> <select name="profile" data-profile></select></label>
+        <label><span data-i18n="settings.language">Language</span>
+          <select name="language">
+            <option value="system" data-i18n="settings.device">Follow this device</option>
           </select>
         </label>
-        <button type="submit">Save settings</button>
+        <label><span data-i18n="settings.appearance">Appearance</span>
+          <select name="appearance">
+            <option value="system" data-i18n="settings.device">Follow this device</option>
+            <option value="light" data-i18n="settings.light">Light</option>
+            <option value="dark" data-i18n="settings.dark">Dark</option>
+          </select>
+        </label>
+        <button type="submit" data-i18n="settings.save">Save settings</button>
         <p class="quiet" id="settings-status" role="status"></p>
       </form>
+      <section class="card settings" id="account" aria-labelledby="account-title" hidden>
+        <h2 id="account-title" data-i18n="account.title">Use Tageswort on your other devices</h2>
+        <div data-account-content></div>
+        <p class="quiet" role="status" data-account-status></p>
+      </section>
     </section>
   </main>
 </body>
