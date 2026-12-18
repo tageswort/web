@@ -81,7 +81,8 @@ h2 { font-size: clamp(1.45rem, 4vw, 2rem); }
 h3 { font-size: 1.2rem; }
 p { margin: 0.6rem 0 0; }
 .intro { max-width: 55ch; color: var(--muted); margin-top: 0.9rem; }
-.home { margin: clamp(0rem, 8vh, 5rem) auto 0; max-width: 34rem; }
+.home { margin: clamp(0rem, 4vh, 2.5rem) auto 0; max-width: 38rem; }
+.home h1 { font-size: clamp(2rem, 6vw, 3.1rem); }
 .card {
   margin: 0;
   padding: clamp(1.1rem, 4vw, 1.75rem);
@@ -114,6 +115,12 @@ select, input, textarea, button {
 button { cursor: pointer; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 button.secondary { color: var(--ink); background: transparent; border-color: var(--line); }
 button:disabled { opacity: 0.48; cursor: default; }
+a.button { display: inline-flex; align-items: center; min-height: 2.65rem; padding: 0.45rem 1rem; border: 1px solid var(--accent); border-radius: 0.35rem; background: var(--accent); color: var(--accent-ink); text-decoration: none; }
+a.button.secondary { border-color: var(--line); background: transparent; color: var(--ink); }
+.home .actions { margin: 1.3rem 0 1rem; }
+.home .actions + .quiet { margin: 0 0 1.6rem; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+.beta { padding: 0.15rem 0.6rem; border: 1px solid var(--accent); border-radius: 1rem; color: var(--accent); font-size: 0.85rem; }
 .stack { display: grid; gap: 0.8rem; }
 .stack + .stack:not(:empty) { margin-top: 1.25rem; }
 .readings { margin: 0.8rem 0; }

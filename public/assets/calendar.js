@@ -1,10 +1,10 @@
-import { bibleEditions, loadPassage } from "./bible-text.js?v=17";
-import { formatAlternatives, formatCitation, readingLabel } from "./citations.js?v=17";
-import { formatDate, language, t } from "./i18n.js?v=17";
-import { initLiturgyPlan } from "./liturgy-plan.js?v=17";
-import { populateProfiles, settings } from "./preferences.js?v=17";
-import { profileLabel, profiles } from "./profiles.js?v=17";
-import { loadBibleIndex } from "./references.js?v=17";
+import { bibleEditions, loadPassage } from "./bible-text.js?v=18";
+import { formatAlternatives, formatCitation, readingLabel } from "./citations.js?v=18";
+import { formatDate, language, t } from "./i18n.js?v=18";
+import { initLiturgyPlan } from "./liturgy-plan.js?v=18";
+import { populateProfiles, settings } from "./preferences.js?v=18";
+import { profileLabel, profiles } from "./profiles.js?v=18";
+import { loadBibleIndex } from "./references.js?v=18";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -52,7 +52,7 @@ export function dateKey(date = new Date()) {
     .map((part, index) => String(part).padStart(index === 0 ? 4 : 2, "0")).join("-");
 }
 
-function sundayFrom(key, strict = false) {
+export function sundayFrom(key, strict = false) {
   const date = new Date(`${key}T00:00:00Z`);
   const offset = (7 - date.getUTCDay()) % 7;
   date.setUTCDate(date.getUTCDate() + (strict && offset === 0 ? 7 : offset));

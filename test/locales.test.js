@@ -85,3 +85,12 @@ test("every asset is requested with one version", () => {
   assert.equal(versions.size, 1, [...versions].join(", "));
   assert.ok(!versions.has(undefined));
 });
+
+test("the home page counts the languages and countries it names", async () => {
+  const { profiles } = await import("../public/assets/profiles.js");
+  const countries = new Set(Object.values(profiles).map((profile) => profile.country)).size;
+  const html = readFileSync(new URL("../public/index.html", import.meta.url), "utf8");
+  const previews = [...html.matchAll(/<meta (?:name="description"|property="og:description") content="([^"]+)"/g)].map((match) => match[1]);
+  assert.equal(previews.length, 2);
+  for (const text of [...locales.map((locale) => locale.ui["home.intro"]), ...previews]) assert.deepEqual(text.match(/\d+/g).map(Number), [codes.length, countries], text);
+});

@@ -1,14 +1,14 @@
-import { initAccount } from "./account.js?v=17";
-import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=17";
-import { formatCitation } from "./citations.js?v=17";
-import { feedbackHref } from "./feedback.js?v=17";
-import { initNovena, initRosary } from "./devotions.js?v=17";
-import { language, t, translatePage } from "./i18n.js?v=17";
-import { lectionaryReference, loadNumbering } from "./numbering.js?v=17";
-import { initSettings, settings } from "./preferences.js?v=17";
-import { profileLabel } from "./profiles.js?v=17";
-import { initSaveNotice } from "./save-notice.js?v=17";
-import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=17";
+import { initAccount } from "./account.js?v=18";
+import { addressDate, dateKey, initCalendar, initUpcomingSunday, sundayFrom } from "./calendar.js?v=18";
+import { formatCitation } from "./citations.js?v=18";
+import { feedbackHref } from "./feedback.js?v=18";
+import { initNovena, initRosary } from "./devotions.js?v=18";
+import { language, t, translatePage } from "./i18n.js?v=18";
+import { lectionaryReference, loadNumbering } from "./numbering.js?v=18";
+import { initSettings, settings } from "./preferences.js?v=18";
+import { profileLabel } from "./profiles.js?v=18";
+import { initSaveNotice } from "./save-notice.js?v=18";
+import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=18";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
 // The two views with a date, by the name of their section.
@@ -114,13 +114,18 @@ function displayView(focus) {
   }
   if (selected === "novena") novena.show(detail);
   const heading = view.querySelector("h1");
-  document.title = selected === "home" ? "Tageswort" : `${heading.textContent} · Tageswort`;
+  document.title = selected === "home" ? `Tageswort · ${heading.textContent}` : `${heading.textContent} · Tageswort`;
   if (focus) {
     window.scrollTo(0, 0);
     heading.focus({ preventScroll: true });
   }
 }
 
+document.querySelector("[data-more-feedback]").href = feedbackHref({ topic: t("home.more") });
+document.querySelector("[data-beta-feedback]").href = feedbackHref({ topic: t("nav.liturgy") });
+// These open the coming Sunday and today, also after someone looked at another date.
+document.querySelector("[data-open-sunday]").addEventListener("click", () => calendars.get("liturgy")?.open(sundayFrom(dateKey())));
+document.querySelector("[data-open-today]").addEventListener("click", () => calendars.get("readings")?.open(dateKey()));
 homeCelebration?.querySelector("a").addEventListener("click", () => {
   calendars.get("liturgy")?.open(homeCelebration.querySelector("time").dateTime);
 });

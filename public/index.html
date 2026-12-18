@@ -4,13 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <title>Tageswort</title>
+  <title>Tageswort · Prepare Sunday Mass together</title>
+  <meta name="description" content="Plan a Catholic Sunday Mass with the day’s readings, song suggestions, and prayers. Free, in 8 languages, with the calendars of 18 countries.">
+  <!-- The preview of a shared link. It has no og:url, because that would drop the language and calendar of a community link. -->
+  <meta property="og:site_name" content="Tageswort">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prepare Sunday Mass together">
+  <meta property="og:description" content="The day’s readings, song suggestions, and prayers for your parish team. Free, in 8 languages, with the calendars of 18 countries. An independent project.">
+  <meta property="og:image" content="https://tageswort.com/icons/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tageswort: Prepare Sunday Mass together">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/icons/favicon-48.png" sizes="48x48">
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/site.css?v=17">
-  <script type="module" src="/assets/site.js?v=17"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=18">
+  <script type="module" src="/assets/site.js?v=18"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -29,7 +40,18 @@
 
   <main id="main" tabindex="-1">
     <section id="home" class="view home">
-      <h1 tabindex="-1" data-i18n="home.title">Daily Scripture reflections</h1>
+      <h1 tabindex="-1" data-i18n="home.title">Prepare Sunday Mass together</h1>
+      <p class="intro"><span data-i18n="home.intro">Plan a Mass with the day’s readings, song suggestions, and prayers. Free, in 8 languages, for parishes and communities in 18 countries.</span> <a href="mailto:feedback@tageswort.com" data-more-feedback data-i18n="home.more">More on request</a></p>
+      <p class="actions">
+        <a class="button" href="#liturgy" data-open-sunday data-i18n="home.plan">Plan this Sunday</a>
+        <a class="button secondary" href="#readings" data-open-today data-i18n="home.today">Today’s readings</a>
+      </p>
+      <p class="quiet" data-i18n="home.independent">An independent project, not an official Church resource. Suggestions are a starting point for your team.</p>
+      <article class="card week-celebration" data-week-celebration aria-live="polite" hidden>
+        <p class="meta"><span data-i18n="celebration.label">Sunday celebration</span> · <time></time></p>
+        <h2></h2>
+        <p class="actions"><a href="#liturgy" data-i18n="celebration.view">View in Liturgy Helper</a></p>
+      </article>
       <figure class="verse-card card" lang="en">
         <p class="meta" id="verse-label" data-i18n="verse.featured">Featured verse</p>
         <blockquote>
@@ -43,16 +65,12 @@
         <p class="quiet" id="verse-why" hidden></p>
         <p class="quiet"><a class="feedback-link" id="verse-feedback" href="mailto:feedback@tageswort.com" data-i18n="feedback.report">Report a problem</a></p>
       </figure>
-      <article class="card week-celebration" data-week-celebration aria-live="polite" hidden>
-        <p class="meta"><span data-i18n="celebration.label">Sunday celebration</span> · <time></time></p>
-        <h2></h2>
-        <p class="actions"><a href="#liturgy" data-i18n="celebration.view">View in Liturgy Helper</a></p>
-      </article>
     </section>
 
     <section id="liturgy" class="view" hidden>
-      <h1 tabindex="-1" data-i18n="nav.liturgy">Liturgy Helper</h1>
+      <div class="title-row"><h1 tabindex="-1" data-i18n="nav.liturgy">Liturgy Helper</h1> <span class="beta" data-i18n="liturgy.beta">Beta</span></div>
       <p class="intro" data-i18n="liturgy.intro">Prepare a Sunday Mass plan with the appointed readings, music, and prayer intentions.</p>
+      <p class="quiet"><span data-i18n="liturgy.betaNote">The Liturgy Helper is new.</span> <a href="mailto:feedback@tageswort.com" data-beta-feedback data-i18n="liturgy.betaLink">Tell us what’s missing</a></p>
       <div class="calendar-controls" data-calendar-controls>
         <label><span data-i18n="field.serviceDate">Service date</span> <input type="date" data-date></label>
         <button class="secondary" type="button" data-sunday data-i18n="liturgy.nextSunday">Next Sunday</button>
