@@ -55,8 +55,10 @@ def cache_control(path, query, status):
         return "public, max-age=3600"
     if path.endswith(".json"):
         return DATA
-    # Pages always come fresh, so a release and a sign-in show the current page.
-    return "no-cache"
+    # Pages always come fresh, so a release and a sign-in show the current page. They
+    # also reach the reader unchanged: no scripts injected on the way, which the page's
+    # content security policy would refuse anyway.
+    return "no-cache, no-transform"
 
 
 class Handler(SimpleHTTPRequestHandler):

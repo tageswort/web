@@ -40,7 +40,7 @@ test("pages carry a strict content security policy", async () => {
   for (const name of ["strict-transport-security", "x-content-type-options", "x-frame-options", "referrer-policy", "permissions-policy"]) {
     assert.ok(response.headers.get(name), name);
   }
-  assert.equal(response.headers.get("cache-control"), "no-cache");
+  assert.equal(response.headers.get("cache-control"), "no-cache, no-transform");
   assert.doesNotMatch(response.headers.get("server"), /Python/);
 });
 
@@ -57,7 +57,7 @@ test("data files may be kept for ten minutes, pages not at all", async () => {
     assert.equal(response.status, 200, path);
     assert.equal(response.headers.get("cache-control"), "public, max-age=600", path);
   }
-  assert.equal((await fetch(`${base}/`)).headers.get("cache-control"), "no-cache");
+  assert.equal((await fetch(`${base}/`)).headers.get("cache-control"), "no-cache, no-transform");
 });
 
 test("directories, hidden files and other folders stay private", async () => {
