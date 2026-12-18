@@ -215,6 +215,7 @@ export default {
     "plan.start": "Inizio della Messa",
     "plan.minutes": "minuti",
     "plan.ends": "Termina verso le {time}",
+    "plan.response": "Risposta dell’assemblea",
     "plan.faithfulHint": "L’ordine consueto. Cambiate, togliete o aggiungete ciò che serve alla vostra comunità.",
     "plan.addIntention": "Aggiungi un’intenzione",
     "plan.furtherIntention": "Altra intenzione",
@@ -353,6 +354,8 @@ export default {
       EASTER: "Per la Chiesa, perché la speranza di Cristo risorto ci dia il coraggio di portare la pace agli altri.",
       ORDINARY_TIME: "Per la Chiesa, perché ascoltiamo la Parola con cuore aperto e la mettiamo in pratica ogni giorno.",
     },
+    // What people usually answer after each intention. Parishes differ, so a plan can change it.
+    response: "Ascoltaci, o Signore.",
     churchReason: "Unisce l’intenzione per la Chiesa al tempo liturgico di questa domenica.",
     intentions: {
       church: [["Per la Chiesa e i suoi ministri, perché annuncino il Vangelo con pazienza e ascoltino con attenzione.", "Mette al centro l’annuncio e l’ascolto della Parola."]],

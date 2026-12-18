@@ -215,6 +215,7 @@ export default {
     "plan.start": "Beginn der Messe",
     "plan.minutes": "Minuten",
     "plan.ends": "Ende gegen {time}",
+    "plan.response": "Antwort der Gemeinde",
     "plan.faithfulHint": "Die übliche Reihenfolge. Ändern, streichen oder ergänzen Sie, was Ihre Gemeinde braucht.",
     "plan.addIntention": "Fürbitte hinzufügen",
     "plan.furtherIntention": "Weitere Fürbitte",
@@ -353,6 +354,8 @@ export default {
       EASTER: "Für die Kirche: dass die Hoffnung des auferstandenen Christus uns Mut gibt, anderen Frieden zu bringen.",
       ORDINARY_TIME: "Für die Kirche: dass wir das Wort mit offenem Herzen hören und im Alltag danach leben.",
     },
+    // What people usually answer after each intention. Parishes differ, so a plan can change it.
+    response: "Wir bitten dich, erhöre uns.",
     churchReason: "Verbindet die Bitte für die Kirche mit der Zeit im Kirchenjahr.",
     intentions: {
       church: [["Für die Kirche und alle, die in ihr einen Dienst tun: dass sie das Evangelium geduldig verkünden und aufmerksam zuhören.", "Richtet den Blick auf Verkündigung und Zuhören in der Kirche."]],

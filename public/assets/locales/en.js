@@ -202,6 +202,7 @@ export default {
     "plan.start": "Mass begins at",
     "plan.minutes": "minutes",
     "plan.ends": "Ends at about {time}",
+    "plan.response": "People’s response",
     "plan.faithfulHint": "The usual order. Change, leave out, or add whatever your community needs.",
     "plan.addIntention": "Add an intention",
     "plan.furtherIntention": "Another intention",
@@ -361,6 +362,8 @@ export default {
       EASTER: "For the Church, that the hope of the risen Christ may give us courage to bring peace to others.",
       ORDINARY_TIME: "For the Church, that we may hear the Word with open hearts and put it into practice in our daily lives.",
     },
+    // What people usually answer after each intention. Parishes differ, so a plan can change it.
+    response: "Lord, hear our prayer.",
     churchReason: "Links the Church’s intention with the season of this Sunday’s celebration.",
     intentions: {
       church: [["For the Church and its ministers, that they may proclaim the Gospel with patience and listen with care.", "Focuses on the Church’s ministry of sharing and listening to the Word."]],

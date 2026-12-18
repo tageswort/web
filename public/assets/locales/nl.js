@@ -215,6 +215,7 @@ export default {
     "plan.start": "Begin van de mis",
     "plan.minutes": "minuten",
     "plan.ends": "Eindigt rond {time}",
+    "plan.response": "Antwoord van allen",
     "plan.faithfulHint": "De gebruikelijke volgorde. Wijzig, schrap of voeg toe wat uw gemeenschap nodig heeft.",
     "plan.addIntention": "Voorbede toevoegen",
     "plan.furtherIntention": "Nog een voorbede",
@@ -353,6 +354,8 @@ export default {
       EASTER: "Voor de Kerk: dat de hoop van de verrezen Christus ons moed geeft om anderen vrede te brengen.",
       ORDINARY_TIME: "Voor de Kerk: dat wij het Woord met een open hart horen en er elke dag naar leven.",
     },
+    // What people usually answer after each intention. Parishes differ, so a plan can change it.
+    response: "Heer, onze God, wij bidden U, verhoor ons.",
     churchReason: "Verbindt de voorbede voor de Kerk met de tijd van het liturgisch jaar.",
     intentions: {
       church: [["Voor de Kerk en haar bedienaren: dat zij het evangelie geduldig verkondigen en aandachtig luisteren.", "Richt zich op het verkondigen en beluisteren van het Woord."]],

@@ -1,21 +1,21 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=27";
-import { formatCitation, readingLabel } from "./citations.js?v=27";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=27";
-import { icon } from "./icons.js?v=27";
-import { feedbackLink } from "./feedback.js?v=27";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=27";
-import { newsIntentions, validSource } from "./intentions.js?v=27";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=27";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=27";
-import { songIndex, songProblems } from "./plan-check.js?v=27";
-import { planOutline } from "./plan-outline.js?v=27";
-import { settings } from "./preferences.js?v=27";
-import { readingText } from "./reading-text.js?v=27";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=27";
-import { songLabel, songLanguages } from "./repertoire.js?v=27";
-import { loadRepertoire, readingThemes } from "./songs.js?v=27";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=27";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=27";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=28";
+import { formatCitation, readingLabel } from "./citations.js?v=28";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=28";
+import { icon } from "./icons.js?v=28";
+import { feedbackLink } from "./feedback.js?v=28";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=28";
+import { newsIntentions, validSource } from "./intentions.js?v=28";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=28";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=28";
+import { songIndex, songProblems } from "./plan-check.js?v=28";
+import { planOutline } from "./plan-outline.js?v=28";
+import { settings } from "./preferences.js?v=28";
+import { readingText } from "./reading-text.js?v=28";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=28";
+import { songLabel, songLanguages } from "./repertoire.js?v=28";
+import { loadRepertoire, readingThemes } from "./songs.js?v=28";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=28";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=28";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -293,6 +293,7 @@ function makeDraft(context, saved) {
     reflection: draftEntry(saved?.reflection, suggestions.reflection),
     music: draftMusic(musicFor(songLanguage), saved?.music),
     intentions: Object.fromEntries(intentionParts.map((key) => [key, draftEntry(saved?.intentions?.[key], suggestions.intentions[key])])),
+    response: draftEntry(saved?.response, [[locale.plan.response]]),
     omittedIntentions: validOmitted(saved?.omittedIntentions, intentionParts),
     furtherIntentions: validFurther(saved?.furtherIntentions),
     additions,
@@ -358,7 +359,7 @@ function planForSharing(plan) {
     [t("plan.before"), added("before")],
     [part("introductory"), [music("entrance"), t("plan.introductoryParts"), ...added("introductory")]],
     [part("word"), [plan.themes?.length && `${t("plan.themes")} — ${themeNames(plan.themes).join(", ")}`, ...lectionary, t("plan.wordParts"), plan.reflection.text.trim() && `${t("plan.reflection")} — ${plan.reflection.text.trim()}`, ...added("word")]],
-    [part("faithful"), [...intents, ...added("faithful")]],
+    [part("faithful"), [plan.response.text.trim() && `${t("plan.response")} — ${plan.response.text.trim()}`, ...intents, ...added("faithful")]],
     [part("eucharist"), [music("gifts"), t("plan.eucharistParts"), music("communion"), t("plan.afterCommunion"), ...added("eucharist")]],
     [part("concluding"), [t("plan.concludingParts"), music("closing"), ...added("concluding")]],
     [t("plan.after"), added("after")],
@@ -716,7 +717,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
       readingFields(readings, draft, save), parts("wordParts"),
       edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true })),
     section(t("plan.faithful"), node("p", [t("plan.faithfulHint"), context.news && t("plan.newsHint")].filter(Boolean).join(" "), "quiet"),
-      ...usualIntentions, ...furtherIntentions, intentionActions),
+      edit("response", null, t("plan.response"), { multiline: true, limit: 200 }), ...usualIntentions, ...furtherIntentions, intentionActions),
     section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),
     section(t("plan.concluding"), parts("concludingParts"), music("closing")),
   ];

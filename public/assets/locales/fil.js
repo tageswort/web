@@ -205,6 +205,7 @@ export default {
     "plan.start": "Simula ng Misa",
     "plan.minutes": "minuto",
     "plan.ends": "Matatapos nang mga {time}",
+    "plan.response": "Tugon ng bayan",
     "plan.faithfulHint": "Ito ang karaniwang ayos. Baguhin, alisin, o dagdagan ayon sa pangangailangan ng inyong pamayanan.",
     "plan.addIntention": "Magdagdag ng panalangin",
     "plan.furtherIntention": "Isa pang panalangin",
@@ -343,6 +344,8 @@ export default {
       EASTER: "Para sa Simbahan. Nawa’y bigyan tayo ng muling nabuhay na si Kristo ng lakas ng loob na maghatid ng kapayapaan.",
       ORDINARY_TIME: "Para sa Simbahan. Nawa’y pakinggan natin nang buong puso ang Salita ng Diyos at isabuhay ito araw-araw.",
     },
+    // What people usually answer after each intention. Parishes differ, so a plan can change it.
+    response: "Panginoon, dinggin mo ang aming panalangin.",
     churchReason: "Iniuugnay ang panalangin para sa Simbahan sa panahong liturhiko ng Linggong ito.",
     intentions: {
       church: [["Para sa mga naglilingkod sa Simbahan. Nawa’y buong tiyaga nilang ipahayag ang Mabuting Balita at buong malasakit na makinig sa kapwa.", "Nakatuon sa paglilingkod ng Simbahan sa pagpapahayag at pakikinig sa Salita."]],

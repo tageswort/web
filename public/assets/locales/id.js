@@ -204,6 +204,7 @@ export default {
     "plan.start": "Misa dimulai pukul",
     "plan.minutes": "menit",
     "plan.ends": "Selesai sekitar pukul {time}",
+    "plan.response": "Jawaban umat",
     "plan.faithfulHint": "Urutan yang lazim. Ubah, hapus, atau tambahkan sesuai kebutuhan komunitas Anda.",
     "plan.addIntention": "Tambah ujud",
     "plan.furtherIntention": "Ujud lain",
@@ -342,6 +343,8 @@ export default {
       EASTER: "Bagi Gereja, semoga pengharapan Kristus yang bangkit memberi kita keberanian untuk membawa damai kepada sesama.",
       ORDINARY_TIME: "Bagi Gereja, semoga kita mendengarkan Sabda dengan hati terbuka dan melaksanakannya dalam hidup sehari-hari.",
     },
+    // What people usually answer after each intention. Parishes differ, so a plan can change it.
+    response: "Kabulkanlah doa kami, ya Tuhan.",
     churchReason: "Menghubungkan doa bagi Gereja dengan masa liturgi hari Minggu ini.",
     intentions: {
       church: [["Bagi Gereja dan para pelayannya, semoga mereka mewartakan Injil dengan sabar dan mendengarkan dengan penuh perhatian.", "Menekankan pewartaan dan pendengaran Sabda."]],
