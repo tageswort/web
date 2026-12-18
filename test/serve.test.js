@@ -12,7 +12,8 @@ let server;
 let log = "";
 
 before(async () => {
-  for (const folder of ["api/reflections", "assets", ".git"]) mkdirSync(join(site, folder), { recursive: true });
+  for (const folder of ["api/reflections", "assets", ".git", "bible/web-catholic/JHN"]) mkdirSync(join(site, folder), { recursive: true });
+  writeFileSync(join(site, "bible/web-catholic/JHN/3.json"), JSON.stringify({ 16: "For God so loved the world" }));
   writeFileSync(join(site, "index.html"), "<!doctype html><title>Tageswort</title>");
   writeFileSync(join(site, "assets/site.js"), "export {};");
   mkdirSync(join(site, "novenas"), { recursive: true });
@@ -58,6 +59,7 @@ test("data files may be kept for ten minutes, pages not at all", async () => {
     assert.equal(response.headers.get("cache-control"), "public, max-age=600", path);
   }
   assert.equal((await fetch(`${base}/`)).headers.get("cache-control"), "no-cache, no-transform");
+  assert.equal((await fetch(`${base}/bible/web-catholic/JHN/3.json`)).headers.get("cache-control"), "public, max-age=86400", "Bible texts change only when rebuilt");
 });
 
 test("directories, hidden files and other folders stay private", async () => {

@@ -49,7 +49,7 @@ def cache_control(path, query, status):
     if path.startswith("/assets/") and "v" in parse_qs(query):
         # Every release raises ?v=, so a versioned asset never changes.
         return f"public, max-age={YEAR}, immutable"
-    if path.startswith(("/assets/", "/icons/", "/api/calendar/")):
+    if path.startswith(("/assets/", "/icons/", "/api/calendar/", "/bible/")):
         return "public, max-age=86400"
     if path.startswith("/api/reflections/"):
         return "public, max-age=3600"

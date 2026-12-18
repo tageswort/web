@@ -154,6 +154,10 @@ button:disabled { opacity: 0.48; cursor: default; }
 /* Novena prayers come in paragraphs, such as one for each Hail Mary. */
 #novena-prayer, #novena-ending { white-space: pre-line; }
 #novena-groups h2 { margin: 1.5rem 0 0.75rem; font-size: 1.3rem; }
+.reading-text { margin-top: 0.4rem; }
+.reading-text summary { cursor: pointer; color: var(--accent); }
+.reading-verses { margin: 0.6rem 0; line-height: 1.7; }
+.reading-verses sup { color: var(--muted); font-size: 0.7em; margin-right: 0.1em; }
 .plan-check { display: grid; gap: 0.6rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0.5rem; background: var(--paper); }
 .plan-check h4, .plan-check ul, .plan-check p { margin: 0; }
 .plan-check ul { padding-left: 1.2rem; }

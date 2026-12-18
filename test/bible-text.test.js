@@ -1,0 +1,85 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { test } from "node:test";
+import { citationSpans, editionChoices, selectVerses } from "../public/assets/bible-text.js";
+import { hebrewPsalm, lectionaryNumber, mapping, verseText } from "../tools/bible-texts.mjs";
+
+const index = JSON.parse(readFileSync(new URL("../public/data/bible-index.json", import.meta.url)));
+const codes = Object.fromEntries(index.books.map((book) => [book.name, book.id]));
+const spans = (citation) => citationSpans(citation, codes)?.map(({ book, chapter, from, to }) => `${book} ${chapter}:${from}-${to === Infinity ? "end" : to}`);
+
+test("citations become the verses they name", () => {
+  assert.deepEqual(spans("Isaiah 8:23-9:3"), ["ISA 8:23-end", "ISA 9:1-3"]);
+  assert.deepEqual(spans("Psalm 51:3-4, 12-13, 14 and 17"), ["PSA 51:3-4", "PSA 51:12-13", "PSA 51:14-14", "PSA 51:17-17"]);
+  assert.deepEqual(spans("1 Corinthians 5:6b-8"), ["1CO 5:6-8"]);
+  assert.deepEqual(spans("Jude 17, 20b-25"), ["JUD 1:17-17", "JUD 1:20-25"]);
+  assert.deepEqual(spans("Psalm 42:2, 3; Psalm 43:3, 4"), ["PSA 42:2-2", "PSA 42:3-3", "PSA 43:3-3", "PSA 43:4-4"]);
+  assert.deepEqual(spans("John 3:16-18; 4:5"), ["JHN 3:16-18", "JHN 4:5-5"]);
+  assert.deepEqual(spans("Psalm 110:1b-e, 2"), ["PSA 110:1-1", "PSA 110:2-2"]);
+  assert.deepEqual(spans("Psalm 23"), ["PSA 23:1-end"]);
+  assert.equal(spans("Esther C:12, 14-16"), undefined, "lettered chapters stay references");
+});
+
+test("verses are taken only when every one is there", () => {
+  const chapters = new Map([["PSA 23", { 1: "a", 2: "b", 3: "c" }], ["ISA 8", { 22: "x", 23: "y" }], ["ISA 9", { 1: "z", 2: "w" }]]);
+  assert.deepEqual(selectVerses(citationSpans("Psalm 23:2-3", codes), chapters).map((verse) => verse.text), ["b", "c"]);
+  assert.deepEqual(selectVerses(citationSpans("Isaiah 8:23-9:2", codes), chapters).map((verse) => `${verse.chapter}:${verse.verse}`), ["8:23", "9:1", "9:2"]);
+  assert.equal(selectVerses(citationSpans("Psalm 23:2-6", codes), chapters), null, "a missing verse means no text rather than part of it");
+  // A whole psalm doesn't need a numbered title.
+  assert.equal(selectVerses(citationSpans("Psalm 23", codes), new Map([["PSA 23", { 2: "b" }]])).length, 1);
+});
+
+test("each language offers its own translations first", () => {
+  assert.deepEqual(editionChoices("en"), { choices: ["web-catholic", "douay-rheims", "vulgate"], preferred: "web-catholic" });
+  assert.deepEqual(editionChoices("id"), { choices: ["web-catholic", "douay-rheims", "vulgate"], preferred: "none" });
+});
+
+test("the build renumbers verses as the lectionary does", () => {
+  const english = mapping({ "MAL 4:1-6": "MAL 3:19-24", "PSA 51:1-19": "PSA 51:3-21", "PSA 51:0": "PSA 51:2" });
+  assert.deepEqual(english("MAL", 4, 2), ["MAL", 3, 20]);
+  assert.deepEqual(english("PSA", 51, 1), ["PSA", 51, 3]);
+  assert.deepEqual(english("JHN", 3, 16), ["JHN", 3, 16]);
+  assert.deepEqual(hebrewPsalm(50, 3), [51, 3]);
+  assert.deepEqual(hebrewPsalm(9, 22), [10, 1]);
+  assert.deepEqual(hebrewPsalm(115, 1), [116, 10]);
+  assert.deepEqual(hebrewPsalm(147, 1), [147, 12]);
+  assert.deepEqual(lectionaryNumber("S3Y", 1, 29), ["DAN", 3, 52]);
+  assert.deepEqual(lectionaryNumber("DAN", 3, 28), ["DAN", 3, 95]);
+  assert.deepEqual(lectionaryNumber("SUS", 1, 1), ["DAN", 13, 1]);
+  assert.equal(verseText(["[Miserere ", { text: "mei,", poem: 1 }, { noteId: 3 }, " Deus]"]), "Miserere mei, Deus");
+});
+
+// With the texts built, every reading of the bundled calendars must be found in the default English translation.
+const built = new URL("../public/bible/web-catholic/JHN/3.json", import.meta.url);
+test("every reading of the calendars has its text in the World English Bible", { skip: !existsSync(built) && "public/bible isn't built" }, () => {
+  const folder = new URL("../public/api/calendar/", import.meta.url);
+  const citations = new Set();
+  const walk = (value) => {
+    if (Array.isArray(value)) value.forEach(walk);
+    else if (value && typeof value === "object") {
+      for (const [key, inner] of Object.entries(value)) {
+        if (key !== "readings") walk(inner);
+        else for (const reading of Object.values(inner ?? {})) {
+          for (const text of typeof reading === "string" ? [reading] : Object.values(reading ?? {})) {
+            if (typeof text === "string") text.split("|").forEach((part) => citations.add(part.trim()));
+          }
+        }
+      }
+    }
+  };
+  for (const year of readdirSync(folder)) {
+    for (const file of readdirSync(new URL(`${year}/`, folder)).filter((name) => name.endsWith(".json"))) walk(JSON.parse(readFileSync(new URL(`${year}/${file}`, folder))));
+  }
+  const missing = [];
+  for (const citation of citations) {
+    const found = citationSpans(citation, codes);
+    if (!found) continue;
+    const chapters = new Map(found.map(({ book, chapter }) => {
+      const file = new URL(`../public/bible/web-catholic/${book}/${chapter}.json`, import.meta.url);
+      return [`${book} ${chapter}`, existsSync(file) ? JSON.parse(readFileSync(file)) : null];
+    }));
+    if (!selectVerses(found, chapters)) missing.push(citation);
+  }
+  assert.ok(citations.size > 1500);
+  assert.deepEqual(missing, []);
+});

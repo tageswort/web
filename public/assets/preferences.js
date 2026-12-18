@@ -1,7 +1,8 @@
-import { chooseLanguage, language, languages, t } from "./i18n.js?v=14";
-import { browserProfile, profileLabel, profiles } from "./profiles.js?v=14";
-import { hostedLists } from "./songs.js?v=14";
-import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=14";
+import { bibleEditions, editionChoices } from "./bible-text.js?v=15";
+import { chooseLanguage, language, languages, t } from "./i18n.js?v=15";
+import { browserProfile, profileLabel, profiles } from "./profiles.js?v=15";
+import { hostedLists } from "./songs.js?v=15";
+import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=15";
 
 let visitSettings;
 
@@ -30,6 +31,8 @@ export function settings() {
     appearance: ["system", "light", "dark"].includes(saved.appearance) ? saved.appearance : "system",
     language: Object.hasOwn(languages, saved.language ?? "") ? saved.language : "system",
     repertoire: linked("repertoire") ?? (typeof saved.repertoire === "string" ? saved.repertoire : "default"),
+    // The Bible text for the readings: a translation in the reader's language if there is one.
+    bible: saved.bible === "none" || Object.hasOwn(bibleEditions, saved.bible ?? "") ? saved.bible : editionChoices(language).preferred,
   };
 }
 
@@ -40,7 +43,14 @@ export function populateProfiles(select, profile) {
 
 export function initSettings(onChange) {
   const form = document.getElementById("preferences");
-  const { profile: profileField, appearance: appearanceField, language: languageField, repertoire: songsField } = form.elements;
+  const { profile: profileField, appearance: appearanceField, language: languageField, repertoire: songsField, bible: bibleField } = form.elements;
+  const languageNames = new Intl.DisplayNames([language], { type: "language" });
+  bibleField.append(new Option(t("settings.bibleNone"), "none"), ...editionChoices(language).choices.map((id) => {
+    const edition = bibleEditions[id];
+    // A translation in another language says which.
+    const other = edition.language === language ? "" : ` · ${languageNames.of(edition.language).replace(/^./, (letter) => letter.toLocaleUpperCase(language))}`;
+    return new Option(edition.name + other, id);
+  }));
   for (const [code, name] of Object.entries(languages)) {
     const option = new Option(name, code);
     option.lang = code;
@@ -49,6 +59,7 @@ export function initSettings(onChange) {
   function show(current) {
     populateProfiles(profileField, current.profile);
     appearanceField.value = current.appearance;
+    bibleField.value = current.bible;
     languageField.value = current.language;
     document.documentElement.dataset.appearance = current.appearance;
     const shared = new URL("/", location.origin);
@@ -75,7 +86,7 @@ export function initSettings(onChange) {
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const next = { profile: profileField.value, appearance: appearanceField.value, language: languageField.value, repertoire: songsField.value };
+    const next = { profile: profileField.value, appearance: appearanceField.value, language: languageField.value, repertoire: songsField.value, bible: bibleField.value };
     visitSettings = next;
     const didSave = writeLocal(settingsKey, next);
     show(next);

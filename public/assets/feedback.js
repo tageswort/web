@@ -3,7 +3,7 @@
  * Tageswort that already says what it is about, so nothing is sent unless the reader
  * sends it. A database can replace this later without changing the links.
  */
-import { formatDate, language, languages, t } from "./i18n.js?v=14";
+import { formatDate, language, languages, t } from "./i18n.js?v=15";
 
 export const feedbackAddress = "feedback@tageswort.com";
 

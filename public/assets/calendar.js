@@ -1,8 +1,10 @@
-import { formatAlternatives, readingLabel } from "./citations.js?v=14";
-import { formatDate, language, t } from "./i18n.js?v=14";
-import { initLiturgyPlan } from "./liturgy-plan.js?v=14";
-import { populateProfiles, settings } from "./preferences.js?v=14";
-import { profileLabel, profiles } from "./profiles.js?v=14";
+import { bibleEditions, loadPassage } from "./bible-text.js?v=15";
+import { formatAlternatives, formatCitation, readingLabel } from "./citations.js?v=15";
+import { formatDate, language, t } from "./i18n.js?v=15";
+import { initLiturgyPlan } from "./liturgy-plan.js?v=15";
+import { populateProfiles, settings } from "./preferences.js?v=15";
+import { profileLabel, profiles } from "./profiles.js?v=15";
+import { loadBibleIndex } from "./references.js?v=15";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -112,12 +114,62 @@ function onlineReadings(profileId, date) {
   return link(t("readings.at", { publisher: profile.publisher }), profile.online);
 }
 
+let bookCodes;
+function codes() {
+  bookCodes ??= loadBibleIndex().then((index) => (index ? Object.fromEntries(index.books.map((book) => [book.name, book.id])) : null));
+  return bookCodes;
+}
+
+/** "Read the text" under a reading, loaded when opened, in the translation chosen in Settings. */
+function readingText(citation) {
+  const edition = settings().bible;
+  if (!Object.hasOwn(bibleEditions, edition)) return null;
+  const box = element("details", "", "reading-text");
+  box.append(element("summary", t("readings.text")));
+  let loaded = false;
+  box.addEventListener("toggle", async () => {
+    if (!box.open || loaded) return;
+    loaded = true;
+    const status = element("p", t("readings.loading"), "quiet");
+    box.append(status);
+    const books = await codes();
+    const alternatives = citation.split("|").map((part) => part.trim());
+    const blocks = [];
+    for (const alternative of alternatives) {
+      if (alternatives.length > 1) blocks.push(element("h4", formatCitation(alternative)));
+      const verses = books && await loadPassage(edition, alternative, books);
+      if (!verses) {
+        blocks.push(element("p", t("readings.textMissing"), "quiet"));
+        continue;
+      }
+      const text = element("p", "", "reading-verses");
+      text.lang = bibleEditions[edition].language;
+      let previous;
+      for (const verse of verses) {
+        // A reading that continues into the next chapter shows where it does, and skipped verses show as a gap.
+        const newChapter = previous && verse.chapter !== previous.chapter;
+        if (previous && !newChapter && verse.verse !== previous.verse + 1) text.append("… ");
+        text.append(element("sup", newChapter ? `${verse.chapter}:${verse.verse}` : String(verse.verse)), ` ${verse.text} `);
+        previous = verse;
+      }
+      blocks.push(text);
+    }
+    const info = bibleEditions[edition];
+    blocks.push(element("p", t(info.vulgate ? "readings.textSourceVulgate" : "readings.textSource", { edition: info.name, license: t("readings.publicDomain") }), "quiet"));
+    status.replaceWith(...blocks);
+  });
+  return box;
+}
+
 function appendCitations(parent, readings) {
   const list = element("dl", "", "readings");
   for (const [label, citation] of Object.entries(readings)) {
     if (typeof citation !== "string") continue;
     const row = element("div");
-    row.append(element("dt", readingLabel(label)), element("dd", formatAlternatives(citation)));
+    const cited = element("dd", formatAlternatives(citation));
+    const text = readingText(citation);
+    if (text) cited.append(text);
+    row.append(element("dt", readingLabel(label)), cited);
     list.append(row);
   }
   if (list.childElementCount) parent.append(list);
