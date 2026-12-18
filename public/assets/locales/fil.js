@@ -68,8 +68,6 @@ export default {
     "scope.national": "Batayang kalendaryo ng bansa",
     "calendar.englandWales": "Inglatera at Wales",
     "calendar.thursdayAscension": "Pag-akyat ng Panginoon sa araw ng Huwebes",
-    "novena.title": "Nobena para sa Pag-asa",
-    "novena.intro": "Maikling pagninilay sa Salita ng Diyos at panalangin para sa bawat isa sa siyam na araw.",
     "novena.days": "Mga araw ng nobena",
     "novena.step": "Araw {day} ng {total}",
     "novena.day": "Araw {day}",
@@ -315,17 +313,6 @@ export default {
     queen: ["Aba Po Santa Mariang Hari", "Aba po Santa Mariang Hari, Ina ng Awa. Ikaw ang kabuhayan at katamisan. Aba, pinananaligan ka namin. Ikaw nga ang tinatawag namin, pinapanaw na taong anak ni Eva. Ikaw rin ang pinagbubuntuhang-hininga namin ng aming pagtangis dito sa lupang bayang kahapis-hapis. Ay aba, pintakasi ka namin, ilingon mo sa amin ang mga mata mong maawain, at saka kung matapos yaring pagpanaw sa amin, ipakita mo sa amin ang iyong anak na si Hesus. Santa Maria, Ina ng Diyos, maawain, maalam at matamis na Birhen."],
     closing: ["Pangwakas na Panalangin", "O Diyos, ang iyong bugtong na Anak, sa pamamagitan ng kanyang buhay, pagkamatay, at muling pagkabuhay, ay nagkamit para sa amin ng gantimpala ng buhay na walang hanggan. Ipagkaloob mo, hinihiling namin, na sa pagninilay sa mga misteryong ito ng kabanal-banalang Rosaryo ng Mahal na Birheng Maria, matularan namin ang nilalaman ng mga ito at makamtan ang ipinangangako ng mga ito. Sa pamamagitan ni Kristong aming Panginoon. Amen."],
   },
-  novena: [
-    ["Muling pagsisimula", "Panginoon, tulungan mo akong mapansin ang maliliit na simulang inilalagay mo sa harap ko ngayon. Bigyan mo ako ng lakas ng loob na humakbang nang may katapatan. Amen."],
-    ["Pagtitiwala sa dilim", "Hesus, manatili ka sa tabi ko kapag mahirap makita ang daan. Turuan mo akong kumapit sa iyong liwanag. Amen."],
-    ["Pagtutulungan sa pasanin", "Panginoon, buksan mo ang aking mga mata sa taong labis ang dinadala. Bigyan mo ako ng panahon at kagandahang-loob na tumulong. Amen."],
-    ["Matiyagang paghihintay", "Diyos ng pag-asa, panatilihin mong matatag ang aking puso habang ako’y naghihintay. Tulungan mo akong maging mabuti sa mga kasama ko sa ngayon. Amen."],
-    ["Pagtanggap ng kapahingahan", "Hesus, dala ko sa iyo ang lahat ng nagpapagod sa akin. Hayaan mo akong magpahinga sa iyong pagkalinga at tumanggap ng kalinga ng iba. Amen."],
-    ["Pasasalamat", "Panginoon, tulungan mo akong tanggapin ang araw na ito nang may pasasalamat. Ipakita mo sa akin ang isang biyayang maaaring hindi ko napansin. Amen."],
-    ["Paggawa ng kapayapaan", "Diyos ng kapayapaan, bigyan mo ako ng kababaang-loob na makinig at ng lakas ng loob na ayusin ang kaya kong ayusin. Amen."],
-    ["Paggawa ng mabuti", "Panginoon, palakasin mo ako sa kabutihang nasimulan ko. Bigyan mo ako ng tiyaga kapag mabagal ang gawain at walang nakakakita nito. Amen."],
-    ["Pagbabahagi ng pag-asa", "Diyos ng pag-asa, makarating nawa sa iba ngayon ang kagalakan at kapayapaang ibinibigay mo sa akin, sa pamamagitan ng aking salita at gawa. Amen."],
-  ],
   plan: {
     reflections: {
       ADVENT: ["Ang larawan ng paghahanda ng daan ay tumutulong sa parokya na pagnilayan kung paano bibigyan ng lugar si Kristo.", "Iniuugnay ni Pablo ang pag-asang mula sa Kasulatan sa pagtitiyaga at pagkakaisa ng pamayanan."],

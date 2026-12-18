@@ -1,7 +1,6 @@
 export const settingsKey = "tageswort.settings";
 export const novenaPrefix = "tageswort.novena.";
 /** The progress of the first novena, which keeps its key from before there were several. */
-export const novenaKey = `${novenaPrefix}hope`;
 export const rosaryKey = "tageswort.rosary";
 export const planPrefix = "tageswort.liturgy-plan.v1.";
 const modifiedKey = "tageswort.modified";

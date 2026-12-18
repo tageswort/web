@@ -1,14 +1,11 @@
-import { dateKey } from "./calendar.js?v=30";
-import { formatCitation } from "./citations.js?v=30";
-import { language, locale, t } from "./i18n.js?v=30";
-import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=30";
-import { settings } from "./preferences.js?v=30";
-import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=30";
+import { dateKey } from "./calendar.js?v=31";
+import { language, locale, t } from "./i18n.js?v=31";
+import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=31";
+import { settings } from "./preferences.js?v=31";
+import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=31";
 
-const { mysteries, novena: days, prayers } = locale;
+const { mysteries, prayers } = locale;
 const byId = (id) => document.getElementById(id);
-
-const novenaReferences = ["Isaiah 43:19", "John 1:5", "Galatians 6:2", "Romans 12:12", "Matthew 11:28", "Psalm 118:24", "Matthew 5:9", "Galatians 6:9", "Romans 15:13"];
 
 const dateFormat = new Intl.DateTimeFormat(language, { day: "numeric", month: "long", timeZone: "UTC" });
 
@@ -17,16 +14,6 @@ function element(tag, text = "", className = "") {
   node.textContent = text;
   if (className) node.className = className;
   return node;
-}
-
-// The novena written for Tageswort, whose texts are part of each language.
-const hope = { id: "hope", rule: null, popular: null, own: true };
-
-function hopeTexts() {
-  return {
-    id: "hope", name: t("novena.title"), about: t("novena.intro"), closing: [],
-    days: days.map(([title, text], day) => ({ title, text, reference: formatCitation(novenaReferences[day]) })),
-  };
 }
 
 function progressOf(id, length = 9) {
@@ -75,7 +62,7 @@ export function initNovena() {
 
   async function showList() {
     const today = Date.parse(`${dateKey()}T00:00:00Z`);
-    const entries = orderNovenas([...catalog, hope], { language, calendar: settings().profile, today });
+    const entries = orderNovenas(catalog, { language, calendar: settings().profile, today });
     const groups = [[t("novena.popular"), entries.filter((entry) => entry.popular)], [t("novena.more"), entries.filter((entry) => !entry.popular)]];
     const content = [];
     for (const [title, items] of groups) {
@@ -83,7 +70,7 @@ export function initNovena() {
       const group = element("ul", "", "novena-list");
       for (const { novena, status } of items) {
         const item = element("li");
-        const link = element("a", novena.own ? t("novena.title") : novena.names?.[language] ?? novena.names?.en ?? novena.id);
+        const link = element("a", novena.names?.[language] ?? novena.names?.en ?? novena.id);
         link.href = `#novena/${novena.id}`;
         const facts = [whenText(status)];
         const count = progressOf(novena.id).size;
@@ -158,8 +145,8 @@ export function initNovena() {
     const request = ++version;
     if (!catalog.length) catalog = await loadCatalog();
     if (request !== version) return;
-    const entry = id === "hope" ? hope : catalog.find((novena) => novena.id === id);
-    const texts = entry && (entry.own ? hopeTexts() : await loadNovena(entry, language));
+    const entry = catalog.find((novena) => novena.id === id);
+    const texts = entry && await loadNovena(entry, language);
     if (request !== version) return;
     shownId = texts ? id : undefined;
     list.hidden = Boolean(texts);

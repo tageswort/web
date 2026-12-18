@@ -78,8 +78,6 @@ export default {
     "scope.national": "Calendario nacional de base",
     "calendar.englandWales": "Inglaterra y Gales",
     "calendar.thursdayAscension": "Ascensión en jueves",
-    "novena.title": "Novena por la esperanza",
-    "novena.intro": "Una breve reflexión bíblica y una oración para cada uno de los nueve días.",
     "novena.days": "Días de la novena",
     "novena.step": "Día {day} de {total}",
     "novena.day": "Día {day}",
@@ -325,17 +323,6 @@ export default {
     queen: ["Salve", "Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra; Dios te salve. A ti llamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro, muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María!"],
     closing: ["Oración final", "Oh Dios, cuyo Hijo unigénito, con su vida, muerte y resurrección, nos alcanzó el premio de la vida eterna, concédenos que, al meditar estos misterios del santísimo Rosario de la bienaventurada Virgen María, imitemos lo que contienen y alcancemos lo que prometen. Por Jesucristo, nuestro Señor. Amén."],
   },
-  novena: [
-    ["Volver a empezar", "Señor, ayúdame a ver los pequeños comienzos que hoy pones ante mí. Dame valor para dar un paso de fe. Amén."],
-    ["Confiar en la oscuridad", "Jesús, quédate cerca cuando cueste ver el camino. Enséñame a aferrarme a tu luz. Amén."],
-    ["Compartir la carga", "Señor, abre mis ojos a alguien que lleva demasiado peso. Dame tiempo y generosidad para ayudar. Amén."],
-    ["Esperar con paciencia", "Dios de la esperanza, mantén firme mi corazón mientras espero. Ayúdame a seguir atento y amable. Amén."],
-    ["Acoger el descanso", "Jesús, te traigo todo lo que me ha cansado. Que descanse en tu cuidado y acepte el cuidado de los demás. Amén."],
-    ["Dar gracias", "Señor, ayúdame a recibir este día con gratitud. Que note un regalo que habría pasado por alto. Amén."],
-    ["Construir la paz", "Dios de la paz, dame humildad para escuchar y valor para reparar lo que pueda. Amén."],
-    ["Hacer el bien", "Señor, sostenme en el bien que he comenzado. Dame paciencia cuando el trabajo es lento y nadie lo ve. Amén."],
-    ["Transmitir esperanza", "Dios de la esperanza, que la alegría y la paz que me das lleguen hoy a otra persona por lo que digo y hago. Amén."],
-  ],
   plan: {
     reflections: {
       ADVENT: ["La imagen de preparar un camino ayuda a la parroquia a pensar de forma concreta cómo hacer sitio a Cristo.", "Pablo une la esperanza de las Escrituras con la paciencia y la unidad de la comunidad."],

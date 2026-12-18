@@ -65,8 +65,6 @@ export default {
     "scope.national": "National calendar baseline",
     "calendar.englandWales": "England and Wales",
     "calendar.thursdayAscension": "Thursday Ascension",
-    "novena.title": "Novena for Hope",
-    "novena.intro": "A short Scripture reflection and prayer for each of nine days.",
     "novena.days": "Novena days",
     "novena.step": "Day {day} of {total}",
     "novena.day": "Day {day}",
@@ -332,17 +330,6 @@ export default {
     queen: ["Hail, Holy Queen", "Hail, holy Queen, mother of mercy, our life, our sweetness, and our hope. To thee do we cry, poor banished children of Eve. To thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us. And after this, our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary."],
     closing: ["Closing prayer", "O God, whose only-begotten Son, by his life, death, and resurrection, has purchased for us the rewards of eternal life, grant, we beseech thee, that while meditating on these mysteries of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen."],
   },
-  novena: [
-    ["Beginning again", "Lord, help me notice the small beginnings you place before me today. Give me the courage to take one faithful step. Amen."],
-    ["Trusting in the dark", "Jesus, stay close when the way ahead is hard to see. Teach me to hold on to your light. Amen."],
-    ["Sharing the burden", "Lord, open my eyes to someone who is carrying too much. Give me the time and generosity to help. Amen."],
-    ["Waiting with patience", "God of hope, keep my heart steady while I wait. Help me stay present and kind in the meantime. Amen."],
-    ["Receiving rest", "Jesus, I bring you all that has made me weary. Let me rest in your care and receive the care of others. Amen."],
-    ["Giving thanks", "Lord, help me receive this day with gratitude. Let me notice a gift I might otherwise have passed by. Amen."],
-    ["Making peace", "God of peace, give me the humility to listen and the courage to repair what I can. Amen."],
-    ["Doing good", "Lord, sustain me in the good I have begun. Give me patience when the work is slow and no one sees it. Amen."],
-    ["Passing on hope", "God of hope, let the joy and peace you give me reach someone else today through what I say and do. Amen."],
-  ],
   plan: {
     // One reason for each passage in liturgy-suggestions.js, in the same order.
     reflections: {

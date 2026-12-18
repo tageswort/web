@@ -78,8 +78,6 @@ export default {
     "scope.national": "Calendario nazionale di base",
     "calendar.englandWales": "Inghilterra e Galles",
     "calendar.thursdayAscension": "Ascensione di giovedì",
-    "novena.title": "Novena per la speranza",
-    "novena.intro": "Una breve riflessione sulla Scrittura e una preghiera per ciascuno dei nove giorni.",
     "novena.days": "Giorni della novena",
     "novena.step": "Giorno {day} di {total}",
     "novena.day": "Giorno {day}",
@@ -325,17 +323,6 @@ export default {
     queen: ["Salve Regina", "Salve, Regina, madre di misericordia, vita, dolcezza e speranza nostra, salve. A te ricorriamo, esuli figli di Eva; a te sospiriamo, gementi e piangenti in questa valle di lacrime. Orsù dunque, avvocata nostra, rivolgi a noi gli occhi tuoi misericordiosi. E mostraci, dopo questo esilio, Gesù, il frutto benedetto del tuo seno. O clemente, o pia, o dolce Vergine Maria."],
     closing: ["Preghiera finale", "O Dio, il tuo unico Figlio ci ha procurato i beni della salvezza eterna con la sua vita, morte e risurrezione: a noi che, con il santo Rosario della beata Vergine Maria, abbiamo meditato questi misteri, concedi di imitare ciò che essi contengono e di ottenere ciò che essi promettono. Per Cristo nostro Signore. Amen."],
   },
-  novena: [
-    ["Ricominciare", "Signore, aiutami a vedere i piccoli inizi che oggi metti davanti a me. Dammi il coraggio di fare un passo nella fede. Amen."],
-    ["Fidarsi nel buio", "Gesù, resta vicino quando è difficile vedere la strada. Insegnami a tenermi stretto alla tua luce. Amen."],
-    ["Condividere il peso", "Signore, aprimi gli occhi su chi porta un peso troppo grande. Dammi il tempo e la generosità per aiutare. Amen."],
-    ["Attendere con pazienza", "Dio della speranza, tieni saldo il mio cuore mentre attendo. Aiutami a restare presente e gentile. Amen."],
-    ["Accogliere il riposo", "Gesù, ti porto tutto ciò che mi ha stancato. Fa’ che riposi nella tua cura e accolga quella degli altri. Amen."],
-    ["Rendere grazie", "Signore, aiutami ad accogliere questo giorno con gratitudine. Fa’ che io noti un dono che avrei potuto trascurare. Amen."],
-    ["Fare la pace", "Dio della pace, dammi l’umiltà di ascoltare e il coraggio di riparare ciò che posso. Amen."],
-    ["Fare il bene", "Signore, sostienimi nel bene che ho iniziato. Dammi pazienza quando il lavoro è lento e nessuno lo vede. Amen."],
-    ["Trasmettere speranza", "Dio della speranza, fa’ che la gioia e la pace che mi doni raggiungano oggi qualcuno attraverso ciò che dico e faccio. Amen."],
-  ],
   plan: {
     reflections: {
       ADVENT: ["L’immagine della strada da preparare aiuta la parrocchia a riflettere concretamente su come fare spazio a Cristo.", "Paolo unisce la speranza delle Scritture alla pazienza e all’unità della comunità."],

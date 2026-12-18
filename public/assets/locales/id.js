@@ -67,8 +67,6 @@ export default {
     "scope.national": "Kalender dasar nasional",
     "calendar.englandWales": "Inggris dan Wales",
     "calendar.thursdayAscension": "Kenaikan Tuhan pada hari Kamis",
-    "novena.title": "Novena Pengharapan",
-    "novena.intro": "Renungan singkat dari Kitab Suci dan doa untuk setiap hari dari sembilan hari.",
     "novena.days": "Hari-hari novena",
     "novena.step": "Hari {day} dari {total}",
     "novena.day": "Hari {day}",
@@ -314,17 +312,6 @@ export default {
     queen: ["Salam, ya Ratu", "Salam, ya Ratu, Bunda yang berbelas kasih, hidup, hiburan, dan harapan kami. Kepadamu kami berseru, kami anak Hawa yang terbuang. Kepadamu kami mengeluh dan mengesah dalam lembah duka ini. Ya Ibu, pengacara kami, limpahkanlah kepada kami belas kasihanmu. Dan Yesus, buah tubuhmu yang terpuji, tunjukkanlah kepada kami sesudah pembuangan ini. Ya Ratu yang berbelas kasih, ya Ibu yang setia, ya Perawan Maria yang manis."],
     closing: ["Doa Penutup", "Ya Allah, Putra-Mu yang tunggal telah memperoleh ganjaran keselamatan kekal bagi kami dengan hidup, wafat, dan kebangkitan-Nya. Kami mohon, semoga dengan merenungkan misteri-misteri Rosario suci Santa Perawan Maria ini, kami dapat meneladan isinya dan memperoleh apa yang dijanjikannya. Demi Kristus, Tuhan kami. Amin."],
   },
-  novena: [
-    ["Memulai lagi", "Tuhan, bantulah aku melihat awal-awal kecil yang Kauletakkan di hadapanku hari ini. Berilah aku keberanian untuk melangkah dengan setia. Amin."],
-    ["Percaya dalam kegelapan", "Yesus, tinggallah dekat padaku ketika jalan di depan sulit terlihat. Ajarlah aku berpegang pada terang-Mu. Amin."],
-    ["Menanggung beban bersama", "Tuhan, bukalah mataku bagi seseorang yang menanggung terlalu banyak. Berilah aku waktu dan kemurahan hati untuk menolong. Amin."],
-    ["Menanti dengan sabar", "Allah sumber pengharapan, teguhkanlah hatiku selama aku menanti. Bantulah aku tetap hadir dan ramah sementara itu. Amin."],
-    ["Menerima istirahat", "Yesus, aku membawa kepada-Mu segala yang membuatku lelah. Biarlah aku beristirahat dalam pemeliharaan-Mu dan menerima kepedulian sesama. Amin."],
-    ["Bersyukur", "Tuhan, bantulah aku menerima hari ini dengan syukur. Biarlah aku melihat satu anugerah yang mungkin terlewatkan. Amin."],
-    ["Membawa damai", "Allah sumber damai, berilah aku kerendahan hati untuk mendengarkan dan keberanian untuk memperbaiki apa yang dapat kuperbaiki. Amin."],
-    ["Berbuat baik", "Tuhan, kuatkanlah aku dalam kebaikan yang telah kumulai. Berilah aku kesabaran ketika pekerjaan berjalan lambat dan tak seorang pun melihatnya. Amin."],
-    ["Meneruskan pengharapan", "Allah sumber pengharapan, biarlah sukacita dan damai yang Kauberikan kepadaku menjangkau orang lain hari ini melalui perkataan dan perbuatanku. Amin."],
-  ],
   plan: {
     reflections: {
       ADVENT: ["Gambaran tentang jalan yang harus disiapkan membantu umat merenungkan secara nyata bagaimana memberi tempat bagi Kristus.", "Paulus menghubungkan pengharapan dari Kitab Suci dengan kesabaran dan kesatuan jemaat."],

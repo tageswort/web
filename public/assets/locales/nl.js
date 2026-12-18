@@ -78,8 +78,6 @@ export default {
     "scope.national": "Nationale basiskalender",
     "calendar.englandWales": "Engeland en Wales",
     "calendar.thursdayAscension": "Hemelvaart op donderdag",
-    "novena.title": "Noveen om hoop",
-    "novena.intro": "Een korte overweging bij de Schrift en een gebed voor elk van de negen dagen.",
     "novena.days": "Dagen van de noveen",
     "novena.step": "Dag {day} van {total}",
     "novena.day": "Dag {day}",
@@ -325,17 +323,6 @@ export default {
     queen: ["Wees gegroet, Koningin", "Wees gegroet, Koningin, moeder van barmhartigheid, ons leven, onze zoetheid en onze hoop, wees gegroet. Tot u roepen wij, ballingen, kinderen van Eva. Tot u zuchten wij, wenend en klagend in dit dal van tranen. Wees dan onze voorspreekster, sla uw barmhartige ogen op ons neer en toon ons, na deze ballingschap, Jezus, de gezegende vrucht van uw schoot. O goedertieren, o liefdevolle, o zoete Maagd Maria."],
     closing: ["Slotgebed", "God, uw eniggeboren Zoon heeft door zijn leven, zijn dood en zijn verrijzenis het eeuwig heil voor ons verworven. Wij overwegen deze geheimen van de heilige rozenkrans van de heilige Maagd Maria. Geef dat wij navolgen wat zij bevatten en verkrijgen wat zij beloven. Door Christus, onze Heer. Amen."],
   },
-  novena: [
-    ["Opnieuw beginnen", "Heer, help mij vandaag de kleine beginnen te zien die U mij geeft. Geef mij de moed voor één stap in geloof. Amen."],
-    ["Vertrouwen in het donker", "Jezus, blijf dichtbij als de weg moeilijk te zien is. Leer mij vast te houden aan uw licht. Amen."],
-    ["De last delen", "Heer, open mijn ogen voor iemand die te veel draagt. Geef mij de tijd en de gulheid om te helpen. Amen."],
-    ["Geduldig wachten", "God van hoop, houd mijn hart rustig terwijl ik wacht. Help mij intussen aandachtig en vriendelijk te blijven. Amen."],
-    ["Rust ontvangen", "Jezus, ik breng U alles wat mij moe heeft gemaakt. Laat mij rusten in uw zorg en de zorg van anderen aanvaarden. Amen."],
-    ["Danken", "Heer, help mij deze dag dankbaar te ontvangen. Laat mij een geschenk opmerken dat ik anders voorbij was gelopen. Amen."],
-    ["Vrede stichten", "God van vrede, geef mij de nederigheid om te luisteren en de moed om te herstellen wat ik kan. Amen."],
-    ["Goed doen", "Heer, steun mij in het goede dat ik begonnen ben. Geef mij geduld als het werk langzaam gaat en niemand het ziet. Amen."],
-    ["Hoop doorgeven", "God van hoop, laat de vreugde en vrede die U mij geeft vandaag iemand anders bereiken door wat ik zeg en doe. Amen."],
-  ],
   plan: {
     reflections: {
       ADVENT: ["Het beeld van de weg die bereid wordt, helpt de parochie concreet na te denken over ruimte voor Christus.", "Paulus verbindt de hoop uit de Schrift met geduld en eenheid in de gemeenschap."],

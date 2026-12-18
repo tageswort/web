@@ -78,8 +78,6 @@ export default {
     "scope.national": "Nationaler Grundkalender",
     "calendar.englandWales": "England und Wales",
     "calendar.thursdayAscension": "Himmelfahrt am Donnerstag",
-    "novena.title": "Novene um Hoffnung",
-    "novena.intro": "Ein kurzer Schriftimpuls und ein Gebet für jeden der neun Tage.",
     "novena.days": "Tage der Novene",
     "novena.step": "Tag {day} von {total}",
     "novena.day": "Tag {day}",
@@ -325,17 +323,6 @@ export default {
     queen: ["Sei gegrüßt, o Königin", "Sei gegrüßt, o Königin, Mutter der Barmherzigkeit, unser Leben, unsre Wonne und unsre Hoffnung, sei gegrüßt! Zu dir rufen wir verbannte Kinder Evas; zu dir seufzen wir trauernd und weinend in diesem Tal der Tränen. Wohlan denn, unsre Fürsprecherin, wende deine barmherzigen Augen uns zu, und nach diesem Elend zeige uns Jesus, die gebenedeite Frucht deines Leibes. O gütige, o milde, o süße Jungfrau Maria."],
     closing: ["Schlussgebet", "O Gott, dein eingeborener Sohn hat uns durch sein Leben, seinen Tod und seine Auferstehung den Lohn des ewigen Lebens erworben. Wir betrachten diese Geheimnisse im heiligen Rosenkranz der seligen Jungfrau Maria. Gib, dass wir nachahmen, was sie enthalten, und erlangen, was sie verheißen. Durch Christus, unseren Herrn. Amen."],
   },
-  novena: [
-    ["Neu beginnen", "Herr, lass mich heute die kleinen Anfänge sehen, die du mir schenkst. Gib mir den Mut zu einem Schritt im Glauben. Amen."],
-    ["Im Dunkeln vertrauen", "Jesus, bleib mir nahe, wenn der Weg schwer zu erkennen ist. Lehre mich, an deinem Licht festzuhalten. Amen."],
-    ["Die Last teilen", "Herr, öffne mir die Augen für einen Menschen, der zu viel trägt. Gib mir Zeit und ein weites Herz, um zu helfen. Amen."],
-    ["Geduldig warten", "Gott der Hoffnung, halte mein Herz ruhig, während ich warte. Hilf mir, bis dahin aufmerksam und freundlich zu bleiben. Amen."],
-    ["Ruhe annehmen", "Jesus, ich bringe dir alles, was mich müde gemacht hat. Lass mich in deiner Sorge ausruhen und die Hilfe anderer annehmen. Amen."],
-    ["Danken", "Herr, hilf mir, diesen Tag dankbar anzunehmen. Lass mich ein Geschenk entdecken, an dem ich sonst vorbeigegangen wäre. Amen."],
-    ["Frieden stiften", "Gott des Friedens, gib mir die Demut zuzuhören und den Mut, wiedergutzumachen, was ich kann. Amen."],
-    ["Gutes tun", "Herr, stärke mich in dem Guten, das ich begonnen habe. Gib mir Geduld, wenn es langsam vorangeht und niemand es sieht. Amen."],
-    ["Hoffnung weitergeben", "Gott der Hoffnung, lass die Freude und den Frieden, die du mir schenkst, heute durch meine Worte und Taten einen anderen Menschen erreichen. Amen."],
-  ],
   plan: {
     reflections: {
       ADVENT: ["Das Bild vom Weg, der bereitet wird, hilft der Gemeinde, konkret darüber nachzudenken, wie sie Christus Raum gibt.", "Paulus verbindet die Hoffnung aus der Schrift mit Geduld und Einheit in der Gemeinde."],

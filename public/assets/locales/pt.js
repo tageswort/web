@@ -78,8 +78,6 @@ export default {
     "scope.national": "Calendário nacional de base",
     "calendar.englandWales": "Inglaterra e País de Gales",
     "calendar.thursdayAscension": "Ascensão na quinta-feira",
-    "novena.title": "Novena pela esperança",
-    "novena.intro": "Uma breve reflexão bíblica e uma oração para cada um dos nove dias.",
     "novena.days": "Dias da novena",
     "novena.step": "Dia {day} de {total}",
     "novena.day": "Dia {day}",
@@ -325,17 +323,6 @@ export default {
     queen: ["Salve-Rainha", "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre. Ó clemente, ó piedosa, ó doce sempre Virgem Maria."],
     closing: ["Oração final", "Ó Deus, cujo Filho unigênito, por sua vida, morte e ressurreição, nos alcançou o prêmio da salvação eterna, concedei-nos que, meditando estes mistérios do santíssimo Rosário da bem-aventurada Virgem Maria, imitemos o que contêm e alcancemos o que prometem. Por Cristo, nosso Senhor. Amém."],
   },
-  novena: [
-    ["Recomeçar", "Senhor, ajuda-me a ver os pequenos começos que hoje colocas diante de mim. Dá-me coragem para dar um passo de fé. Amém."],
-    ["Confiar no escuro", "Jesus, fica perto quando for difícil ver o caminho. Ensina-me a permanecer na tua luz. Amém."],
-    ["Partilhar o peso", "Senhor, abre os meus olhos para alguém que carrega demais. Dá-me tempo e generosidade para ajudar. Amém."],
-    ["Esperar com paciência", "Deus da esperança, mantém firme o meu coração enquanto espero. Ajuda-me a continuar presente e bondoso. Amém."],
-    ["Acolher o descanso", "Jesus, trago-te tudo o que me cansou. Que eu descanse no teu cuidado e aceite o cuidado dos outros. Amém."],
-    ["Dar graças", "Senhor, ajuda-me a receber este dia com gratidão. Que eu perceba um dom que poderia ter deixado passar. Amém."],
-    ["Construir a paz", "Deus da paz, dá-me humildade para escutar e coragem para reparar o que eu puder. Amém."],
-    ["Fazer o bem", "Senhor, sustenta-me no bem que comecei. Dá-me paciência quando o trabalho é lento e ninguém o vê. Amém."],
-    ["Transmitir esperança", "Deus da esperança, que a alegria e a paz que me dás cheguem hoje a outra pessoa pelo que digo e faço. Amém."],
-  ],
   plan: {
     reflections: {
       ADVENT: ["A imagem do caminho a preparar ajuda a paróquia a pensar concretamente em como dar lugar a Cristo.", "Paulo une a esperança das Escrituras à paciência e à unidade da comunidade."],

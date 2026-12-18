@@ -1,14 +1,14 @@
-import { initAccount } from "./account.js?v=30";
-import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=30";
-import { formatCitation } from "./citations.js?v=30";
-import { feedbackHref } from "./feedback.js?v=30";
-import { initNovena, initRosary } from "./devotions.js?v=30";
-import { language, t, translatePage } from "./i18n.js?v=30";
-import { lectionaryReference, loadNumbering } from "./numbering.js?v=30";
-import { initSettings, settings } from "./preferences.js?v=30";
-import { profileLabel } from "./profiles.js?v=30";
-import { initSaveNotice } from "./save-notice.js?v=30";
-import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=30";
+import { initAccount } from "./account.js?v=31";
+import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=31";
+import { formatCitation } from "./citations.js?v=31";
+import { feedbackHref } from "./feedback.js?v=31";
+import { initNovena, initRosary } from "./devotions.js?v=31";
+import { language, t, translatePage } from "./i18n.js?v=31";
+import { lectionaryReference, loadNumbering } from "./numbering.js?v=31";
+import { initSettings, settings } from "./preferences.js?v=31";
+import { profileLabel } from "./profiles.js?v=31";
+import { initSaveNotice } from "./save-notice.js?v=31";
+import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=31";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
 // The two views with a date, by the name of their section.

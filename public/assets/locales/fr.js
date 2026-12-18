@@ -78,8 +78,6 @@ export default {
     "scope.national": "Calendrier national de base",
     "calendar.englandWales": "Angleterre et pays de Galles",
     "calendar.thursdayAscension": "Ascension le jeudi",
-    "novena.title": "Neuvaine pour l’espérance",
-    "novena.intro": "Une courte méditation de l’Écriture et une prière pour chacun des neuf jours.",
     "novena.days": "Jours de la neuvaine",
     "novena.step": "Jour {day} sur {total}",
     "novena.day": "Jour {day}",
@@ -325,17 +323,6 @@ export default {
     queen: ["Salut, ô Reine", "Salut, ô Reine, Mère de miséricorde, notre vie, notre douceur et notre espérance, salut ! Enfants d’Ève, exilés, nous crions vers vous ; vers vous nous soupirons, gémissant et pleurant dans cette vallée de larmes. Ô vous, notre avocate, tournez vers nous vos regards miséricordieux. Et après cet exil, montrez-nous Jésus, le fruit béni de vos entrailles. Ô clémente, ô miséricordieuse, ô douce Vierge Marie."],
     closing: ["Prière finale", "Ô Dieu, dont le Fils unique, par sa vie, sa mort et sa résurrection, nous a acquis les récompenses du salut éternel, fais qu’en méditant ces mystères du très saint Rosaire de la bienheureuse Vierge Marie, nous imitions ce qu’ils contiennent et obtenions ce qu’ils promettent. Par le Christ, notre Seigneur. Amen."],
   },
-  novena: [
-    ["Recommencer", "Seigneur, aide-moi à voir les petits commencements que tu places aujourd’hui devant moi. Donne-moi le courage de faire un pas dans la foi. Amen."],
-    ["Faire confiance dans la nuit", "Jésus, reste près de moi quand le chemin est difficile à voir. Apprends-moi à m’attacher à ta lumière. Amen."],
-    ["Partager le fardeau", "Seigneur, ouvre mes yeux sur une personne qui porte trop. Donne-moi le temps et la générosité de l’aider. Amen."],
-    ["Attendre avec patience", "Dieu de l’espérance, garde mon cœur en paix pendant que j’attends. Aide-moi à rester présent et bienveillant. Amen."],
-    ["Accueillir le repos", "Jésus, je t’apporte tout ce qui m’a fatigué. Que je me repose en toi et que j’accepte l’aide des autres. Amen."],
-    ["Rendre grâce", "Seigneur, aide-moi à recevoir ce jour avec gratitude. Que je remarque un don que j’aurais pu laisser passer. Amen."],
-    ["Faire la paix", "Dieu de paix, donne-moi l’humilité d’écouter et le courage de réparer ce que je peux. Amen."],
-    ["Faire le bien", "Seigneur, soutiens-moi dans le bien que j’ai commencé. Donne-moi la patience quand le travail est lent et que personne ne le voit. Amen."],
-    ["Transmettre l’espérance", "Dieu de l’espérance, que la joie et la paix que tu me donnes rejoignent aujourd’hui quelqu’un par mes paroles et mes actes. Amen."],
-  ],
   plan: {
     reflections: {
       ADVENT: ["L’image du chemin à préparer aide concrètement la paroisse à faire de la place au Christ.", "Paul relie l’espérance des Écritures à la patience et à l’unité de la communauté."],
