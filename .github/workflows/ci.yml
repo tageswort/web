@@ -13,6 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # The calendar files come from the verse repository, as in the README.
+      - uses: actions/checkout@v7
+        with:
+          repository: tageswort/verse
+          path: verse
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: verse/go.mod
+          cache-dependency-path: verse/go.mod
+      - name: Export the calendars
+        run: cd verse && go run ./cmd/calendar-export -out ../public/api/calendar
       - uses: actions/setup-node@v7
         with:
           node-version: lts/*
