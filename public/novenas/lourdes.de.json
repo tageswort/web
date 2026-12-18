@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "lourdes",
+  "language": "de",
+  "name": "Novene zu Unserer Lieben Frau von Lourdes",
+  "about": "1858 erschien Maria der heiligen Bernadette Soubirous achtzehnmal in der Grotte von Massabielle bei Lourdes und rief zu Gebet und Buße auf. Seitdem kommen Millionen Pilger, viele von ihnen krank, an die Quelle in der Grotte. Die Kirche gedenkt Unserer Lieben Frau von Lourdes am 11. Februar, dem Welttag der Kranken. Viele Mariengrotten in Indonesien und anderswo sind Lourdes nachgebildet.",
+  "goals": "Man betet sie für die Kranken, um Heilung an Leib und Seele und um Kraft im Leiden.",
+  "prayer": "Allzeit unbefleckte Jungfrau, Mutter der Barmherzigkeit, Heil der Kranken, Zuflucht der Sünder, Trösterin der Betrübten, du kennst meine Nöte, meine Sorgen und meine Leiden. Sieh mich barmherzig an.\n\nDurch deine Erscheinung in der Grotte von Lourdes hast du sie zu einem Ort der Gnade gemacht, an dem viele Leidende Heilung an Leib und Seele gefunden haben. Voll Vertrauen komme ich zu dir und bitte um deine mütterliche Fürsprache: … (nennen Sie Ihr Anliegen).\n\nAus Dank für deine Hilfe will ich mich bemühen, deine Tugenden nachzuahmen, damit ich einst an deiner Herrlichkeit teilhabe. Amen.\n\nUnsere Liebe Frau von Lourdes, bitte für uns. Heilige Bernadette, bitte für uns.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Die schöne Dame",
+      "text": "Danken Sie Gott, dass er den Armen und Kleinen nahekommt, wie er Bernadette nahekam."
+    },
+    {
+      "title": "Gebet",
+      "text": "Bitten Sie um die Gnade, voll Vertrauen zu beten, wie Maria es in Lourdes erbat."
+    },
+    {
+      "title": "Buße",
+      "text": "Bringen Sie ein kleines Opfer für die Menschen, die Gott fern sind."
+    },
+    {
+      "title": "Die Quelle",
+      "text": "Beten Sie für die Kranken, dass sie Heilung und Frieden finden."
+    },
+    {
+      "title": "Pflegende",
+      "text": "Beten Sie für Ärztinnen und Ärzte, Pflegende und alle, die Kranke begleiten."
+    },
+    {
+      "title": "Die Unbefleckte Empfängnis",
+      "text": "Danken Sie Gott für Maria, die ohne Sünde empfangen wurde."
+    },
+    {
+      "title": "Pilger",
+      "text": "Beten Sie für alle, die pilgern, und für alle, die nicht reisen können."
+    },
+    {
+      "title": "Leiden mit Christus",
+      "text": "Beten Sie um Kraft für alle, deren Krankheit nicht geheilt wird."
+    },
+    {
+      "title": "Dank",
+      "text": "Danken Sie Gott für die Gnaden, die Sie durch Maria empfangen haben."
+    }
+  ],
+  "source": "Überliefertes Gebet"
+}

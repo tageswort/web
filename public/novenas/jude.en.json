@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "jude",
+  "language": "en",
+  "name": "Novena to St. Jude",
+  "about": "St. Jude Thaddeus was one of the twelve apostles and a relative of Jesus; the Letter of Jude in the New Testament bears his name. Because his name was long confused with Judas Iscariot, few people prayed to him, and he became known as the patron of desperate and difficult cases. He is remembered together with St. Simon on 28 October.",
+  "goals": "People turn to him when they see no way out: serious illness, unemployment, debt, broken relationships, or a long wait for an answer.",
+  "prayer": "St. Jude, apostle and friend of Jesus, you followed the Lord faithfully and gave your life for the Gospel. The Church calls on you in difficult and desperate situations.\n\nI come to you because I need help: … (name your request). Pray for me, that I do not lose hope, and bring my request to Jesus, who can do all things.\n\nHelp me to trust in God’s love even when I do not understand his ways, and to praise him with you and all the saints. Amen.\n\nSt. Jude, pray for us.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Hope",
+      "text": "Ask for hope where you see no way forward."
+    },
+    {
+      "title": "Faithfulness",
+      "text": "Ask for the grace to stay faithful to Jesus, as St. Jude did."
+    },
+    {
+      "title": "The sick",
+      "text": "Pray for those who are seriously ill and for their families."
+    },
+    {
+      "title": "Work and money",
+      "text": "Pray for those without work and for those weighed down by debt."
+    },
+    {
+      "title": "Relationships",
+      "text": "Pray for broken friendships and marriages, and for reconciliation."
+    },
+    {
+      "title": "Patience",
+      "text": "Ask for patience while you wait for an answer."
+    },
+    {
+      "title": "Courage to witness",
+      "text": "Pray for Christians who suffer for their faith."
+    },
+    {
+      "title": "Trust",
+      "text": "Place in God’s hands what you cannot change."
+    },
+    {
+      "title": "Thanksgiving",
+      "text": "Thank God for every sign of his help, even small ones."
+    }
+  ],
+  "source": "Written for Tageswort"
+}

@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "lourdes",
+  "language": "en",
+  "name": "Novena to Our Lady of Lourdes",
+  "about": "In 1858 Mary appeared eighteen times to St. Bernadette Soubirous in the grotto of Massabielle near Lourdes, calling for prayer and penance. Since then millions of pilgrims, many of them sick, have come to the spring in the grotto. The Church remembers Our Lady of Lourdes on 11 February, which is also the World Day of the Sick. Many Marian grottoes in Indonesia and elsewhere are modelled on Lourdes.",
+  "goals": "People pray it for the sick, for healing of body and soul, and for strength in suffering.",
+  "prayer": "O ever Immaculate Virgin, Mother of mercy, health of the sick, refuge of sinners, comforter of the afflicted, you know my needs, my troubles, and my sufferings. Look on me with mercy.\n\nBy appearing in the grotto of Lourdes, you made it a place of grace, where many who suffer have found healing of body and soul. I come to you with great trust and ask for your motherly intercession: … (name your request).\n\nIn thanksgiving for your help, I will try to imitate your virtues, so that one day I may share your glory. Amen.\n\nOur Lady of Lourdes, pray for us. St. Bernadette, pray for us.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "The beautiful Lady",
+      "text": "Thank God for coming close to the poor and the little ones, as he did with Bernadette."
+    },
+    {
+      "title": "Prayer",
+      "text": "Ask for the grace to pray with trust, as Mary asked at Lourdes."
+    },
+    {
+      "title": "Penance",
+      "text": "Offer a small sacrifice for those who are far from God."
+    },
+    {
+      "title": "The spring",
+      "text": "Pray for the sick, that they may find healing and peace."
+    },
+    {
+      "title": "Carers",
+      "text": "Pray for doctors, nurses, and all who care for the sick."
+    },
+    {
+      "title": "The Immaculate Conception",
+      "text": "Thank God for Mary, conceived without sin."
+    },
+    {
+      "title": "Pilgrims",
+      "text": "Pray for all who are on pilgrimage and for those who cannot travel."
+    },
+    {
+      "title": "Suffering with Christ",
+      "text": "Pray for strength for those whose illness will not be healed."
+    },
+    {
+      "title": "Thanksgiving",
+      "text": "Thank God for the graces received through Mary."
+    }
+  ],
+  "source": "Traditional prayer"
+}

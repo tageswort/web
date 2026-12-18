@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "immaculate-conception",
+  "language": "de",
+  "name": "Novene zur Unbefleckten Empfängnis",
+  "about": "Am 8. Dezember feiert die Kirche, dass Maria vom ersten Augenblick ihres Lebens an vor jeder Sünde bewahrt wurde, um die Mutter Gottes zu werden. Papst Pius IX. verkündete dieses Dogma 1854; vier Jahre später nannte Maria sich in Lourdes „die Unbefleckte Empfängnis“. Die Novene wird vom 29. November bis zum 7. Dezember gebetet.",
+  "goals": "Man betet sie um ein reines Herz, um den Schutz Marias und für die eigenen Anliegen, im Vertrauen auf ihre Fürsprache.",
+  "prayer": "Unbefleckte Jungfrau Maria, ohne Sünde empfangen, du wurdest vor jedem Schatten der Sünde bewahrt, weil du erwählt warst, die Mutter Gottes und auch unsere Mutter, unsere Zuflucht und Fürsprecherin zu sein. Voll Vertrauen auf deine Fürsprache bitten wir dich: Sieh gütig auf die Anliegen dieser Novene und erwirke uns die Gnaden, um die wir bitten, besonders … (nennen Sie Ihr Anliegen).\n\nDu weißt, Mutter, wie oft wir das Herz deines Sohnes betrübt haben. Hilf uns, zu ihm umzukehren, als seine Jünger zu leben und in Glaube, Hoffnung und Liebe zu wachsen. Amen.\n\nO Maria, ohne Sünde empfangen, bitte für uns, die wir zu dir unsere Zuflucht nehmen.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Von Gott erwählt",
+      "text": "Danken Sie Gott, der Maria von Anfang an zur Mutter seines Sohnes erwählt hat."
+    },
+    {
+      "title": "Voll der Gnade",
+      "text": "Bitten Sie um die Gnade, in Ihrem eigenen Leben Ja zu Gott zu sagen."
+    },
+    {
+      "title": "Ein reines Herz",
+      "text": "Beten Sie um ein reines Herz, das Gott in allen Dingen sieht."
+    },
+    {
+      "title": "Glaube",
+      "text": "Beten Sie um einen Glauben wie den Marias, die glaubte, dass Gottes Wort sich erfüllt."
+    },
+    {
+      "title": "Demut",
+      "text": "Bitten Sie Maria, Sie Demut und Vertrauen zu lehren."
+    },
+    {
+      "title": "Mutter der Kirche",
+      "text": "Beten Sie für die Kirche und für alle, die sich auf Weihnachten vorbereiten."
+    },
+    {
+      "title": "Zuflucht der Sünder",
+      "text": "Bringen Sie Maria die Menschen, die sich verirrt haben, und Ihre eigenen Schwächen."
+    },
+    {
+      "title": "Hoffnung",
+      "text": "Beten Sie für alle, die im Dunkel auf das Licht Christi warten."
+    },
+    {
+      "title": "Maria, unsere Mutter",
+      "text": "Vertrauen Sie sich und die Menschen, die Sie lieben, der Sorge Marias an."
+    }
+  ],
+  "source": "Überliefertes Novenengebet"
+}

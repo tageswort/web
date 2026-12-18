@@ -1,5 +1,7 @@
 export const settingsKey = "tageswort.settings";
-export const novenaKey = "tageswort.novena.hope";
+export const novenaPrefix = "tageswort.novena.";
+/** The progress of the first novena, which keeps its key from before there were several. */
+export const novenaKey = `${novenaPrefix}hope`;
 export const rosaryKey = "tageswort.rosary";
 export const planPrefix = "tageswort.liturgy-plan.v1.";
 const modifiedKey = "tageswort.modified";
@@ -7,7 +9,7 @@ const listeners = new Set();
 
 /** Documents that follow the reader to other devices when they sign in. */
 export function isSynced(key) {
-  return key === settingsKey || key === novenaKey || key === rosaryKey || key.startsWith(planPrefix);
+  return key === settingsKey || key.startsWith(novenaPrefix) || key === rosaryKey || key.startsWith(planPrefix);
 }
 
 export function readLocal(key, fallback) {

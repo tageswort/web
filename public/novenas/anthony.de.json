@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "anthony",
+  "language": "de",
+  "name": "Novene zum heiligen Antonius von Padua",
+  "about": "Der heilige Antonius von Padua (1195–1231), Franziskanerpriester und Kirchenlehrer, war als großer Prediger und Freund der Armen bekannt. Er gehört zu den beliebtesten Heiligen der Welt und wird besonders angerufen, um Verlorenes wiederzufinden. Sein Fest ist am 13. Juni; viele ehren ihn auch an dreizehn Dienstagen.",
+  "goals": "Man betet zu ihm, um Verlorenes zu finden, für die Armen und Hungernden, um einen guten Ehepartner, für Reisende und in vielen alltäglichen Anliegen.",
+  "prayer": "Heiliger Antonius, du gütigster aller Heiligen, deine Liebe zu Gott und deine Güte zu seinen Geschöpfen machten dich würdig, schon auf Erden Wunder zu wirken. Wunder folgten deinem Wort, das du immer bereit warst, für Menschen in Not und Sorge zu sprechen.\n\nIm Vertrauen darauf bitte ich dich, mir zu erwirken: … (nennen Sie Ihr Anliegen). Die Erhörung meines Gebetes mag ein Wunder erfordern; doch du bist der Heilige der Wunder.\n\nGütiger und liebevoller heiliger Antonius, dessen Herz immer voll Mitgefühl war, bring meine Bitte zum Jesuskind, das du so gern in deinen Armen hieltest, und mein Herz wird dir immer dankbar sein. Amen.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Liebe zu Gott",
+      "text": "Bitten Sie um ein Herz, das Gott über alles liebt."
+    },
+    {
+      "title": "Das Wort Gottes",
+      "text": "Beten Sie für alle, die predigen und das Evangelium weitergeben."
+    },
+    {
+      "title": "Die Armen",
+      "text": "Beten Sie für die Armen und Hungernden und teilen Sie etwas mit einem Menschen in Not."
+    },
+    {
+      "title": "Was verloren ist",
+      "text": "Bringen Sie dem heiligen Antonius, was Sie verloren haben, auch Glauben, Hoffnung oder Frieden."
+    },
+    {
+      "title": "Familien",
+      "text": "Beten Sie für die Familien und für alle, die einen Ehepartner suchen."
+    },
+    {
+      "title": "Reisende",
+      "text": "Beten Sie für alle, die unterwegs sind, und für alle, die fern der Heimat leben."
+    },
+    {
+      "title": "Demut",
+      "text": "Bitten Sie um die Demut, die der heilige Antonius als Jünger des heiligen Franziskus lernte."
+    },
+    {
+      "title": "Die Kranken",
+      "text": "Beten Sie für die Kranken und für alle, die sie pflegen."
+    },
+    {
+      "title": "Dank",
+      "text": "Danken Sie Gott für die Hilfe, die Sie durch den heiligen Antonius erfahren haben."
+    }
+  ],
+  "source": "Überliefertes Gebet"
+}

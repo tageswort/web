@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "jude",
+  "language": "de",
+  "name": "Novene zum heiligen Judas Thaddäus",
+  "about": "Der heilige Judas Thaddäus war einer der zwölf Apostel und ein Verwandter Jesu; der Judasbrief im Neuen Testament trägt seinen Namen. Weil sein Name lange mit Judas Iskariot verwechselt wurde, beteten nur wenige zu ihm, und er wurde zum Patron in schwierigen und aussichtslosen Anliegen. Sein Gedenktag ist mit dem heiligen Simon am 28. Oktober.",
+  "goals": "Man wendet sich an ihn, wenn man keinen Ausweg mehr sieht: bei schwerer Krankheit, Arbeitslosigkeit, Schulden, zerbrochenen Beziehungen oder langem Warten auf eine Antwort.",
+  "prayer": "Heiliger Judas, Apostel und Freund Jesu, du bist dem Herrn treu gefolgt und hast dein Leben für das Evangelium hingegeben. Die Kirche ruft dich in schwierigen und aussichtslosen Lagen an.\n\nIch komme zu dir, weil ich Hilfe brauche: … (nennen Sie Ihr Anliegen). Bitte für mich, dass ich die Hoffnung nicht verliere, und bring mein Anliegen zu Jesus, der alles vermag.\n\nHilf mir, auf Gottes Liebe zu vertrauen, auch wenn ich seine Wege nicht verstehe, und ihn mit dir und allen Heiligen zu loben. Amen.\n\nHeiliger Judas, bitte für uns.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Hoffnung",
+      "text": "Bitten Sie um Hoffnung, wo Sie keinen Weg mehr sehen."
+    },
+    {
+      "title": "Treue",
+      "text": "Bitten Sie um die Gnade, Jesus treu zu bleiben wie der heilige Judas."
+    },
+    {
+      "title": "Die Kranken",
+      "text": "Beten Sie für die Schwerkranken und ihre Familien."
+    },
+    {
+      "title": "Arbeit und Geld",
+      "text": "Beten Sie für alle, die keine Arbeit haben, und für alle, die unter Schulden leiden."
+    },
+    {
+      "title": "Beziehungen",
+      "text": "Beten Sie für zerbrochene Freundschaften und Ehen und um Versöhnung."
+    },
+    {
+      "title": "Geduld",
+      "text": "Bitten Sie um Geduld, während Sie auf eine Antwort warten."
+    },
+    {
+      "title": "Mut zum Zeugnis",
+      "text": "Beten Sie für die Christen, die um ihres Glaubens willen leiden."
+    },
+    {
+      "title": "Vertrauen",
+      "text": "Legen Sie in Gottes Hände, was Sie nicht ändern können."
+    },
+    {
+      "title": "Dank",
+      "text": "Danken Sie Gott für jedes Zeichen seiner Hilfe, auch für kleine."
+    }
+  ],
+  "source": "Für Tageswort geschrieben"
+}

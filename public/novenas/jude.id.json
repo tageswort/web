@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "jude",
+  "language": "id",
+  "name": "Novena Santo Yudas Tadeus",
+  "about": "Santo Yudas Tadeus adalah salah satu dari dua belas rasul dan kerabat Yesus; Surat Yudas dalam Perjanjian Baru memakai namanya. Karena namanya lama tertukar dengan Yudas Iskariot, sedikit orang berdoa kepadanya, dan ia dikenal sebagai pelindung perkara-perkara yang sulit dan tanpa harapan. Ia diperingati bersama Santo Simon pada 28 Oktober.",
+  "goals": "Umat datang kepadanya ketika tidak melihat jalan keluar: sakit berat, pengangguran, utang, hubungan yang retak, atau penantian panjang akan jawaban.",
+  "prayer": "Santo Yudas, rasul dan sahabat Yesus, engkau mengikuti Tuhan dengan setia dan menyerahkan hidupmu demi Injil. Gereja menyerukan namamu dalam keadaan yang sulit dan tanpa harapan.\n\nAku datang kepadamu karena aku membutuhkan pertolongan: … (sebutkan ujud Anda). Doakanlah aku, agar aku tidak kehilangan harapan, dan sampaikanlah permohonanku kepada Yesus, yang sanggup melakukan segala sesuatu.\n\nBantulah aku percaya akan kasih Allah, juga ketika aku tidak memahami jalan-jalan-Nya, dan memuji Dia bersamamu dan semua orang kudus. Amin.\n\nSanto Yudas, doakanlah kami.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Harapan",
+      "text": "Mohonlah harapan di tempat Anda tidak melihat jalan ke depan."
+    },
+    {
+      "title": "Kesetiaan",
+      "text": "Mohonlah rahmat untuk tetap setia kepada Yesus, seperti Santo Yudas."
+    },
+    {
+      "title": "Orang sakit",
+      "text": "Doakanlah mereka yang sakit berat dan keluarganya."
+    },
+    {
+      "title": "Pekerjaan dan keuangan",
+      "text": "Doakanlah mereka yang tidak mempunyai pekerjaan dan mereka yang terbebani utang."
+    },
+    {
+      "title": "Hubungan",
+      "text": "Doakanlah persahabatan dan perkawinan yang retak, serta perdamaian."
+    },
+    {
+      "title": "Kesabaran",
+      "text": "Mohonlah kesabaran selama Anda menanti jawaban."
+    },
+    {
+      "title": "Keberanian bersaksi",
+      "text": "Doakanlah umat Kristen yang menderita karena imannya."
+    },
+    {
+      "title": "Kepercayaan",
+      "text": "Serahkanlah ke dalam tangan Allah apa yang tidak dapat Anda ubah."
+    },
+    {
+      "title": "Ucapan syukur",
+      "text": "Bersyukurlah kepada Allah atas setiap tanda pertolongan-Nya, juga yang kecil."
+    }
+  ],
+  "source": "Ditulis untuk Tageswort"
+}

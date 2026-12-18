@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "rita",
+  "language": "en",
+  "name": "Novena to St. Rita of Cascia",
+  "about": "St. Rita of Cascia (1381–1457) was a wife and mother in Italy who endured a difficult marriage, forgave the men who killed her husband, and later entered an Augustinian convent. She bore a wound on her forehead in union with the thorns of Christ. She is called the saint of impossible causes; her feast is on 22 May.",
+  "goals": "People pray to her in situations that seem impossible, for difficult marriages and family conflicts, for reconciliation, and for patience in suffering.",
+  "prayer": "St. Rita, faithful wife, loving mother, and bride of Christ, you knew suffering, conflict, and loss, and in all of it you trusted in God and forgave from your heart.\n\nI bring you a request that seems impossible to me: … (name your request). Pray for me, that God may help me according to his will and give me patience and peace while I wait.\n\nTeach me to forgive as you forgave, and to bear my cross with love, as you bore the thorn of Christ. Amen.\n\nSt. Rita, pray for us.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "The impossible",
+      "text": "Bring to God what seems impossible to you."
+    },
+    {
+      "title": "Marriage",
+      "text": "Pray for married couples, especially those in difficulty."
+    },
+    {
+      "title": "Mothers",
+      "text": "Pray for mothers, and for children who worry their parents."
+    },
+    {
+      "title": "Forgiveness",
+      "text": "Ask for the grace to forgive someone who has hurt you."
+    },
+    {
+      "title": "Peace in families",
+      "text": "Pray for families divided by conflict."
+    },
+    {
+      "title": "Widows and widowers",
+      "text": "Pray for widows and widowers and for all who grieve."
+    },
+    {
+      "title": "Patience in suffering",
+      "text": "Pray for those who suffer for a long time without relief."
+    },
+    {
+      "title": "Following Christ",
+      "text": "Ask for the grace to love Jesus more than anything."
+    },
+    {
+      "title": "Thanksgiving",
+      "text": "Thank God for the answers he gives, also when they differ from what you asked."
+    }
+  ],
+  "source": "Written for Tageswort"
+}

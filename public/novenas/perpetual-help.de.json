@@ -1,0 +1,52 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "perpetual-help",
+  "language": "de",
+  "name": "Novene zur Mutter von der Immerwährenden Hilfe",
+  "about": "Die Ikone der Mutter von der Immerwährenden Hilfe, im byzantinischen Stil gemalt, wird seit dem 15. Jahrhundert in Rom verehrt. 1866 vertraute Papst Pius IX. sie den Redemptoristen an, die die Verehrung weltweit verbreiteten, besonders durch wöchentliche Novenenandachten. Viele Gemeinden in Indonesien und auf den Philippinen beten sie jede Woche, oft mittwochs; ihr Fest ist am 27. Juni.",
+  "goals": "Man wendet sich in jeder Not an Maria: bei Krankheit, Sorgen in der Familie, Arbeit, Prüfungen, Auswanderung und auf Reisen. Die wöchentliche Andacht dankt auch für erhörte Gebete.",
+  "prayer": "Mutter von der Immerwährenden Hilfe, zu deinen Füßen kniet ein armer Sünder, der zu dir kommt und dir vertraut. Mutter der Barmherzigkeit, erbarme dich meiner. Alle nennen dich die Zuflucht und Hoffnung der Sünder; sei auch meine Zuflucht und meine Hoffnung. Hilf mir um der Liebe Jesu Christi willen und reiche mir deine Hand, denn ich vertraue mich dir an.\n\nIch danke Gott, der mir in seiner Barmherzigkeit dieses Vertrauen zu dir geschenkt hat. Erbitte mir die Vergebung meiner Sünden, die Liebe zu Jesus und die Gnade, um die ich dich jetzt bitte: … (nennen Sie Ihr Anliegen).\n\nMutter von der Immerwährenden Hilfe, lass mich deinen mächtigen Namen immer anrufen, den Schutz der Lebenden und die Hoffnung der Sterbenden. Hilf mir in jeder Not und vor allem in der Stunde meines Todes. Amen.",
+  "closing": [
+    "mary"
+  ],
+  "ending": "Mutter von der Immerwährenden Hilfe, bitte für uns.",
+  "days": [
+    {
+      "title": "Eine Mutter, die immer nahe ist",
+      "text": "Danken Sie Maria für ihre Hilfe, auch wo Sie sie nicht bemerkt haben."
+    },
+    {
+      "title": "In Krankheit",
+      "text": "Beten Sie für die Kranken und für alle, die sie pflegen."
+    },
+    {
+      "title": "Familien",
+      "text": "Beten Sie für Eltern, Kinder und Familien in Schwierigkeiten."
+    },
+    {
+      "title": "Arbeit und tägliches Brot",
+      "text": "Beten Sie für alle, die Arbeit suchen, und für alle, die fern der Heimat arbeiten."
+    },
+    {
+      "title": "Migranten und Reisende",
+      "text": "Beten Sie für alle, die fern ihrer Heimat leben, und für alle, die unterwegs sind."
+    },
+    {
+      "title": "Schüler und Studierende",
+      "text": "Beten Sie für Lernende und Lehrende und für alle, die vor Prüfungen stehen."
+    },
+    {
+      "title": "Umkehr",
+      "text": "Bitten Sie um die Gnade der Umkehr für sich und für andere."
+    },
+    {
+      "title": "Dank",
+      "text": "Danken Sie Gott für die Gebete, die er erhört hat."
+    },
+    {
+      "title": "Die Stunde des Todes",
+      "text": "Beten Sie für die Sterbenden und um einen guten Tod für sich und Ihre Lieben."
+    }
+  ],
+  "source": "Nach einem Gebet des heiligen Alfons Maria von Liguori"
+}

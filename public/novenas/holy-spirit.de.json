@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "holy-spirit",
+  "language": "de",
+  "name": "Pfingstnovene zum Heiligen Geist",
+  "about": "Die erste Novene der Kirche: Nach der Himmelfahrt Jesu verharrten die Apostel mit Maria neun Tage lang im Gebet, bis an Pfingsten der Heilige Geist kam (Apg 1,14; 2,1-4). Viele Gemeinden beten sie jedes Jahr vom Freitag nach Christi Himmelfahrt bis zum Vorabend von Pfingsten.",
+  "goals": "Man betet sie um die Gaben des Heiligen Geistes, um Klarheit in einer Entscheidung, vor der Firmung oder einer neuen Aufgabe und um die Erneuerung der Kirche.",
+  "prayer": "Komm, Heiliger Geist, erfülle die Herzen deiner Gläubigen und entzünde in ihnen das Feuer deiner Liebe. Sende aus deinen Geist, und alles wird neu geschaffen, und du wirst das Angesicht der Erde erneuern.\n\nLasset uns beten. Gott, du hast die Herzen deiner Gläubigen durch das Licht des Heiligen Geistes belehrt. Gib, dass wir in diesem Geist erkennen, was recht ist, und allezeit seinen Trost erfahren. Durch Christus, unseren Herrn. Amen.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Komm, Heiliger Geist",
+      "text": "Bitten Sie den Heiligen Geist, in Ihr Herz zu kommen und es für Gottes Wirken zu öffnen."
+    },
+    {
+      "title": "Weisheit",
+      "text": "Beten Sie um die Gabe der Weisheit, um Ihr Leben und die Welt mit Gottes Augen zu sehen."
+    },
+    {
+      "title": "Einsicht",
+      "text": "Beten Sie um die Gabe der Einsicht, um Gottes Wort und den Glauben tiefer zu verstehen."
+    },
+    {
+      "title": "Rat",
+      "text": "Beten Sie um die Gabe des Rates, um in anstehenden Entscheidungen das Richtige zu wählen."
+    },
+    {
+      "title": "Stärke",
+      "text": "Beten Sie um die Gabe der Stärke, um das Rechte zu tun, auch wenn es schwerfällt."
+    },
+    {
+      "title": "Erkenntnis",
+      "text": "Beten Sie um die Gabe der Erkenntnis, um alles Geschaffene als Geschenk zu sehen, das zu Gott führt."
+    },
+    {
+      "title": "Frömmigkeit",
+      "text": "Beten Sie um die Gabe der Frömmigkeit, um Gott zu lieben wie ein Kind seinen guten Vater und die Menschen als Geschwister."
+    },
+    {
+      "title": "Gottesfurcht",
+      "text": "Beten Sie um die Gabe der Gottesfurcht: tiefe Ehrfurcht und den Wunsch, nie von Gott getrennt zu sein."
+    },
+    {
+      "title": "Die Frucht des Geistes",
+      "text": "Beten Sie, dass Ihr Leben die Frucht des Geistes trägt: Liebe, Freude, Friede, Langmut, Freundlichkeit, Güte, Treue, Sanftmut und Selbstbeherrschung (Gal 5,22-23)."
+    }
+  ],
+  "source": "Überliefertes Gebet"
+}

@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "joseph",
+  "language": "id",
+  "name": "Novena Santo Yusuf",
+  "about": "Santo Yusuf, suami Maria dan bapa pemelihara Yesus, melindungi Keluarga Kudus dengan diam dan setia. Ia adalah pelindung Gereja semesta, keluarga, para pekerja, dan kematian yang bahagia. Paus Leo XIII menulis doa ini pada tahun 1889. Novena ini didoakan dari 10 sampai 18 Maret, menjelang Hari Raya Santo Yusuf pada 19 Maret.",
+  "goals": "Umat berdoa kepadanya bagi keluarga, untuk pekerjaan dan tempat tinggal, perlindungan dalam bahaya, bagi Gereja, dan untuk kematian yang damai.",
+  "prayer": "Kepadamu, ya Santo Yusuf yang terberkati, kami datang dalam kesesakan kami, dan setelah memohon bantuan mempelaimu yang tersuci, kami pun dengan penuh kepercayaan memohon perlindunganmu.\n\nDemi kasih yang mempersatukan engkau dengan Perawan Tak Bernoda, Bunda Allah, dan demi kasih kebapaan yang dengannya engkau memeluk Kanak-kanak Yesus, kami mohon dengan rendah hati: pandanglah dengan murah hati warisan yang diperoleh Yesus Kristus dengan darah-Nya, dan tolonglah kami dalam kebutuhan kami dengan kuasamu.\n\nYa penjaga Keluarga Kudus yang waspada, lindungilah anak-anak pilihan Yesus Kristus. Ya bapa yang penuh kasih, jauhkanlah dari kami segala kesesatan dan kebusukan. Ya pelindung kami yang perkasa, dampingilah kami dari surga dalam perjuangan melawan kuasa kegelapan. Seperti dahulu engkau menyelamatkan Kanak-kanak Yesus dari bahaya maut, demikian pula sekarang lindungilah Gereja Allah yang kudus dari tipu daya musuh dan dari segala kemalangan. Naungilah kami masing-masing dengan perlindunganmu yang tetap, agar dengan teladanmu dan dikuatkan oleh pertolonganmu, kami dapat hidup suci, wafat dengan suci, dan memperoleh kebahagiaan kekal di surga. Amin.\n\nSanto Yusuf, secara khusus aku menyerahkan kepadamu … (sebutkan ujud Anda).",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Suami Maria",
+      "text": "Doakanlah pasangan suami istri dan mereka yang sedang mempersiapkan perkawinan."
+    },
+    {
+      "title": "Bapa Yesus",
+      "text": "Doakanlah para ayah dan semua yang merawat anak-anak."
+    },
+    {
+      "title": "Sang pekerja",
+      "text": "Doakanlah para pekerja, mereka yang tidak mempunyai pekerjaan, dan upah yang adil."
+    },
+    {
+      "title": "Pelindung",
+      "text": "Doakanlah para pengungsi dan keluarga yang terancam bahaya, seperti Keluarga Kudus yang dulu mengungsi ke Mesir."
+    },
+    {
+      "title": "Pendengar yang hening",
+      "text": "Mohonlah rahmat untuk mendengarkan Allah dalam keheningan."
+    },
+    {
+      "title": "Kesetiaan",
+      "text": "Mohonlah kesetiaan untuk melakukan kehendak Allah dalam hidup sehari-hari."
+    },
+    {
+      "title": "Tempat tinggal",
+      "text": "Doakanlah semua yang sedang mencari tempat tinggal."
+    },
+    {
+      "title": "Pelindung Gereja",
+      "text": "Doakanlah Paus, para uskup, dan seluruh Gereja."
+    },
+    {
+      "title": "Kematian yang bahagia",
+      "text": "Doakanlah mereka yang menjelang ajal, agar mereka wafat dalam damai, didampingi Yesus dan Maria."
+    }
+  ],
+  "source": "Doa Paus Leo XIII (1889)"
+}

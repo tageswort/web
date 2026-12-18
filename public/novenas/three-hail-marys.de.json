@@ -1,0 +1,51 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "three-hail-marys",
+  "language": "de",
+  "name": "Novene der drei Ave Maria",
+  "about": "Nach der Überlieferung versprach Maria der heiligen Mechthild von Hackeborn (13. Jahrhundert) ihren Beistand in der Todesstunde für alle, die täglich drei Ave Maria beten und damit die Macht, Weisheit und Liebe ehren, die ihr die Heiligste Dreifaltigkeit geschenkt hat. Der heilige Alfons von Liguori verbreitete diese Andacht; in Indonesien wird sie oft als Novene gebetet, zu jeder Zeit im Jahr.",
+  "goals": "Man betet sie für ein besonderes Anliegen, um ein reines Herz, um Beharrlichkeit im Glauben und um einen guten Tod.",
+  "prayer": "Maria, meine Mutter, ich ehre die Macht, die Gott der Vater dir geschenkt hat. Erbitte mir Kraft gegen alles Böse.\nGegrüßet seist du, Maria …\n\nMaria, meine Mutter, ich ehre die Weisheit, die Gott der Sohn dir geschenkt hat. Erbitte mir Licht, Gottes Willen zu erkennen und zu tun.\nGegrüßet seist du, Maria …\n\nMaria, meine Mutter, ich ehre die Liebe, die Gott der Heilige Geist dir geschenkt hat. Erbitte mir ein Herz voll Liebe zu Gott und den Menschen.\nGegrüßet seist du, Maria …\n\nDurch deine reine und unbefleckte Empfängnis, o Maria, mache meinen Leib rein und meine Seele heilig. Mutter, besonders vertraue ich dir an: … (nennen Sie Ihr Anliegen). Amen.",
+  "closing": [
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Die Macht des Vaters",
+      "text": "Bitten Sie Maria um Kraft für das, was Sie heute belastet."
+    },
+    {
+      "title": "Die Weisheit des Sohnes",
+      "text": "Bitten Sie um Licht in einer Entscheidung oder einer Frage, die Sie bewegt."
+    },
+    {
+      "title": "Die Liebe des Heiligen Geistes",
+      "text": "Bitten Sie um ein Herz, das ohne Maß liebt."
+    },
+    {
+      "title": "Ein reines Herz",
+      "text": "Beten Sie um ein reines Herz und lautere Absichten."
+    },
+    {
+      "title": "Beharrlichkeit",
+      "text": "Beten Sie um Treue im Gebet und im Glauben."
+    },
+    {
+      "title": "Ihre Familie",
+      "text": "Vertrauen Sie Ihre Familie der Sorge Marias an."
+    },
+    {
+      "title": "Die Leidenden",
+      "text": "Beten Sie für die Kranken, die Armen und die Einsamen."
+    },
+    {
+      "title": "Ein guter Tod",
+      "text": "Beten Sie für die Sterbenden und um die Gnade eines heiligen Todes."
+    },
+    {
+      "title": "Dank",
+      "text": "Danken Sie Gott für alles, was Maria Ihnen erbeten hat."
+    }
+  ],
+  "source": "Überlieferte Andacht, in der Fassung von Tageswort"
+}

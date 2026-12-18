@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "rita",
+  "language": "id",
+  "name": "Novena Santa Rita dari Cascia",
+  "about": "Santa Rita dari Cascia (1381–1457) adalah seorang istri dan ibu di Italia yang menanggung perkawinan yang sulit, mengampuni para pembunuh suaminya, dan kemudian masuk biara Agustinian. Ia menanggung luka di dahinya dalam persatuan dengan duri mahkota Kristus. Ia disebut santa perkara-perkara yang mustahil; pestanya dirayakan pada 22 Mei.",
+  "goals": "Umat berdoa kepadanya dalam keadaan yang tampak mustahil, bagi perkawinan yang sulit dan konflik keluarga, untuk perdamaian, dan untuk kesabaran dalam penderitaan.",
+  "prayer": "Santa Rita, istri yang setia, ibu yang penuh kasih, dan mempelai Kristus, engkau mengenal penderitaan, pertikaian, dan kehilangan, dan dalam semuanya itu engkau percaya kepada Allah dan mengampuni dengan sepenuh hati.\n\nAku membawa kepadamu permohonan yang bagiku tampak mustahil: … (sebutkan ujud Anda). Doakanlah aku, agar Allah menolongku sesuai dengan kehendak-Nya dan memberiku kesabaran serta damai selama aku menanti.\n\nAjarilah aku mengampuni seperti engkau mengampuni, dan memikul salibku dengan kasih, seperti engkau memikul duri Kristus. Amin.\n\nSanta Rita, doakanlah kami.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Yang mustahil",
+      "text": "Bawalah kepada Allah apa yang tampak mustahil bagi Anda."
+    },
+    {
+      "title": "Perkawinan",
+      "text": "Doakanlah pasangan suami istri, terutama yang sedang dalam kesulitan."
+    },
+    {
+      "title": "Para ibu",
+      "text": "Doakanlah para ibu, dan anak-anak yang membuat orang tuanya khawatir."
+    },
+    {
+      "title": "Pengampunan",
+      "text": "Mohonlah rahmat untuk mengampuni seseorang yang telah menyakiti Anda."
+    },
+    {
+      "title": "Damai dalam keluarga",
+      "text": "Doakanlah keluarga-keluarga yang terpecah karena pertikaian."
+    },
+    {
+      "title": "Para janda dan duda",
+      "text": "Doakanlah para janda dan duda serta semua yang berduka."
+    },
+    {
+      "title": "Kesabaran dalam penderitaan",
+      "text": "Doakanlah mereka yang lama menderita tanpa kelegaan."
+    },
+    {
+      "title": "Mengikuti Kristus",
+      "text": "Mohonlah rahmat untuk mengasihi Yesus lebih dari segalanya."
+    },
+    {
+      "title": "Ucapan syukur",
+      "text": "Bersyukurlah kepada Allah atas jawaban-Nya, juga ketika berbeda dari yang Anda minta."
+    }
+  ],
+  "source": "Ditulis untuk Tageswort"
+}

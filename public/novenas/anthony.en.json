@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "anthony",
+  "language": "en",
+  "name": "Novena to St. Anthony of Padua",
+  "about": "St. Anthony of Padua (1195–1231), a Franciscan priest and Doctor of the Church, was known as a great preacher and a friend of the poor. He is one of the best-loved saints in the world and is invoked especially to find what has been lost. His feast is on 13 June; many also honor him on thirteen Tuesdays.",
+  "goals": "People pray to him to find lost things, for the poor and hungry, for a good husband or wife, for travellers, and for help in many everyday needs.",
+  "prayer": "O holy St. Anthony, gentlest of saints, your love for God and your kindness to his creatures made you worthy, while on earth, to work wonders. Miracles followed your word, which you were always ready to speak for those in trouble or worry.\n\nEncouraged by this, I ask you to obtain for me … (name your request). The answer to my prayer may need a miracle; even so, you are the saint of miracles.\n\nO gentle and loving St. Anthony, whose heart was always full of compassion, bring my request to the Infant Jesus, who loved to be held in your arms, and my heart will always be grateful to you. Amen.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Love of God",
+      "text": "Ask for a heart that loves God above all."
+    },
+    {
+      "title": "The word of God",
+      "text": "Pray for preachers and for all who share the Gospel."
+    },
+    {
+      "title": "The poor",
+      "text": "Pray for the poor and hungry, and share something with someone in need."
+    },
+    {
+      "title": "What is lost",
+      "text": "Bring to St. Anthony what you have lost, including faith, hope, or peace."
+    },
+    {
+      "title": "Families",
+      "text": "Pray for families and for those looking for a husband or wife."
+    },
+    {
+      "title": "Travellers",
+      "text": "Pray for all who travel and for those far from home."
+    },
+    {
+      "title": "Humility",
+      "text": "Ask for the humility St. Anthony learned as a follower of St. Francis."
+    },
+    {
+      "title": "The sick",
+      "text": "Pray for the sick and for those who care for them."
+    },
+    {
+      "title": "Thanksgiving",
+      "text": "Thank God for the help you have received through St. Anthony."
+    }
+  ],
+  "source": "Traditional prayer"
+}

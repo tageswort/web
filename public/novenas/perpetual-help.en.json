@@ -1,0 +1,52 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "perpetual-help",
+  "language": "en",
+  "name": "Novena to Our Lady of Perpetual Help",
+  "about": "The icon of Our Lady of Perpetual Help, painted in the Byzantine style, has been venerated in Rome since the 15th century. In 1866 Pope Pius IX entrusted it to the Redemptorists, who spread the devotion around the world, especially through weekly novena services. Many communities in Indonesia and the Philippines pray it every week, often on Wednesdays; its feast is on 27 June.",
+  "goals": "People turn to Mary in every kind of need: illness, family worries, work, exams, migration, and journeys. The weekly devotion also gives thanks for prayers answered.",
+  "prayer": "O Mother of Perpetual Help, here at your feet is a poor sinner who turns to you and trusts in you. Mother of mercy, have pity on me. Everyone calls you the refuge and hope of sinners; be my refuge and my hope. Help me, for the love of Jesus Christ, and hold out your hand to me, for I entrust myself to you.\n\nI thank God, who in his mercy has given me this trust in you. Obtain for me the forgiveness of my sins, the love of Jesus, and the grace I ask for now: … (name your request).\n\nO Mother of Perpetual Help, grant that I may always call on your powerful name, the protection of the living and the hope of the dying. Help me in every need, and above all at the hour of my death. Amen.",
+  "closing": [
+    "mary"
+  ],
+  "ending": "Our Lady of Perpetual Help, pray for us.",
+  "days": [
+    {
+      "title": "A mother always near",
+      "text": "Thank Mary for her help, even when you did not notice it."
+    },
+    {
+      "title": "In illness",
+      "text": "Pray for the sick and for those who care for them."
+    },
+    {
+      "title": "Families",
+      "text": "Pray for parents, children, and families in difficulty."
+    },
+    {
+      "title": "Work and daily bread",
+      "text": "Pray for those looking for work and for those who work far from home."
+    },
+    {
+      "title": "Migrants and travellers",
+      "text": "Pray for all who live far from their homeland and for all who are on the road."
+    },
+    {
+      "title": "Students",
+      "text": "Pray for students and teachers, and for all who are taking exams."
+    },
+    {
+      "title": "Conversion",
+      "text": "Ask for the grace of conversion for yourself and for others."
+    },
+    {
+      "title": "Thanksgiving",
+      "text": "Thank God for the prayers he has answered."
+    },
+    {
+      "title": "The hour of death",
+      "text": "Pray for the dying, and for a good death for yourself and those you love."
+    }
+  ],
+  "source": "After a prayer of St. Alphonsus Liguori"
+}

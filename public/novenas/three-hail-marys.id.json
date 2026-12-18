@@ -1,0 +1,51 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "three-hail-marys",
+  "language": "id",
+  "name": "Novena Tiga Salam Maria",
+  "about": "Menurut tradisi, Maria menjanjikan kepada Santa Mechtildis dari Hackeborn (abad ke-13) pertolongannya pada saat ajal bagi semua yang setiap hari mendoakan tiga kali Salam Maria, untuk menghormati kuasa, kebijaksanaan, dan kasih yang dianugerahkan Allah Tritunggal kepadanya. Santo Alfonsus de Liguori menyebarkan devosi ini secara luas; di Indonesia devosi ini sering didoakan sebagai novena, kapan saja sepanjang tahun.",
+  "goals": "Umat mendoakannya untuk ujud khusus, untuk kemurnian hati, ketekunan dalam iman, dan kematian yang baik.",
+  "prayer": "Maria, bundaku, aku menghormati kuasa yang dianugerahkan Allah Bapa kepadamu. Perolehkanlah bagiku kekuatan melawan segala yang jahat.\nSalam Maria …\n\nMaria, bundaku, aku menghormati kebijaksanaan yang dianugerahkan Allah Putra kepadamu. Perolehkanlah bagiku terang untuk mengenal dan melakukan kehendak Allah.\nSalam Maria …\n\nMaria, bundaku, aku menghormati kasih yang dianugerahkan Allah Roh Kudus kepadamu. Perolehkanlah bagiku hati yang penuh kasih kepada Allah dan sesama.\nSalam Maria …\n\nDemi kemurnian dan kesucianmu yang dikandung tanpa noda, ya Maria, murnikanlah tubuhku dan kuduskanlah jiwaku. Bunda, secara khusus aku menyerahkan kepadamu … (sebutkan ujud Anda). Amin.",
+  "closing": [
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Kuasa Bapa",
+      "text": "Mohonlah kekuatan dari Maria untuk apa yang membebani Anda hari ini."
+    },
+    {
+      "title": "Kebijaksanaan Putra",
+      "text": "Mohonlah terang dalam keputusan atau pertanyaan yang Anda bawa."
+    },
+    {
+      "title": "Kasih Roh Kudus",
+      "text": "Mohonlah hati yang mengasihi tanpa batas."
+    },
+    {
+      "title": "Kemurnian hati",
+      "text": "Doakanlah hati yang murni dan maksud yang tulus."
+    },
+    {
+      "title": "Ketekunan",
+      "text": "Doakanlah kesetiaan dalam doa dan iman."
+    },
+    {
+      "title": "Keluarga Anda",
+      "text": "Serahkanlah keluarga Anda ke dalam pemeliharaan Maria."
+    },
+    {
+      "title": "Mereka yang menderita",
+      "text": "Doakanlah orang sakit, orang miskin, dan mereka yang kesepian."
+    },
+    {
+      "title": "Kematian yang baik",
+      "text": "Doakanlah mereka yang menjelang ajal dan rahmat kematian yang kudus."
+    },
+    {
+      "title": "Ucapan syukur",
+      "text": "Bersyukurlah kepada Allah atas segala yang telah diperoleh Maria bagi Anda."
+    }
+  ],
+  "source": "Devosi tradisional, dalam rumusan Tageswort"
+}

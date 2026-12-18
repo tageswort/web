@@ -1,10 +1,10 @@
-import { initAccount } from "./account.js?v=12";
-import { dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=12";
-import { formatCitation } from "./citations.js?v=12";
-import { initNovena, initRosary } from "./devotions.js?v=12";
-import { language, translatePage } from "./i18n.js?v=12";
-import { initSettings, settings } from "./preferences.js?v=12";
-import { novenaKey, onStorageChange, rosaryKey } from "./storage.js?v=12";
+import { initAccount } from "./account.js?v=13";
+import { dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=13";
+import { formatCitation } from "./citations.js?v=13";
+import { initNovena, initRosary } from "./devotions.js?v=13";
+import { language, translatePage } from "./i18n.js?v=13";
+import { initSettings, settings } from "./preferences.js?v=13";
+import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=13";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
 const controls = [];
@@ -13,6 +13,7 @@ const reload = new Map();
 const homeCelebration = document.querySelector("#home [data-week-celebration]");
 const showUpcomingSunday = homeCelebration && initUpcomingSunday(homeCelebration);
 let selectService;
+let novena;
 let shownReflection;
 
 translatePage();
@@ -21,7 +22,9 @@ initSettings(({ profile }) => {
   if (!sections.get("home").hidden) showHome();
 });
 onStorageChange(({ key, source }) => {
-  if (source !== "user") reload.get(key)?.();
+  if (source === "user") return;
+  if (key.startsWith(novenaPrefix)) novena?.reload();
+  else reload.get(key)?.();
 });
 
 function showHome() {
@@ -57,7 +60,8 @@ function showVerse(data) {
 }
 
 function displayView(focus) {
-  const requested = location.hash.slice(1);
+  // A novena has its own address, such as #novena/anthony.
+  const [requested, detail] = location.hash.slice(1).split("/");
   const selected = sections.has(requested) ? requested : "home";
   const view = sections.get(selected);
   for (const section of sections.values()) section.hidden = section !== view;
@@ -72,10 +76,11 @@ function displayView(focus) {
       controls.push(selectService);
     }
     if (selected === "readings") controls.push(initCalendar(view, false));
-    if (selected === "novena") reload.set(novenaKey, initNovena());
+    if (selected === "novena") novena = initNovena();
     if (selected === "rosary") reload.set(rosaryKey, initRosary());
     initialized.add(selected);
   }
+  if (selected === "novena") novena.show(detail);
   const heading = view.querySelector("h1");
   document.title = selected === "home" ? "Tageswort" : `${heading.textContent} · Tageswort`;
   if (focus) {

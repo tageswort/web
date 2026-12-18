@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "joseph",
+  "language": "de",
+  "name": "Novene zum heiligen Josef",
+  "about": "Der heilige Josef, der Bräutigam Marias und Nährvater Jesu, beschützte die Heilige Familie in Stille und Treue. Er ist Patron der ganzen Kirche, der Familien, der Arbeiter und einer guten Sterbestunde. Papst Leo XIII. verfasste dieses Gebet 1889. Die Novene wird vom 10. bis 18. März gebetet, vor dem Hochfest des heiligen Josef am 19. März.",
+  "goals": "Man betet zu ihm für die Familie, um Arbeit und eine Wohnung, um Schutz in Gefahr, für die Kirche und um einen friedlichen Tod.",
+  "prayer": "Zu dir, heiliger Josef, nehmen wir in unserer Bedrängnis unsere Zuflucht, und nachdem wir die Hilfe deiner heiligsten Braut angerufen haben, erbitten wir voll Vertrauen auch deinen Schutz.\n\nUm der Liebe willen, die dich mit der unbefleckten Jungfrau und Gottesmutter verband, und um der väterlichen Liebe willen, mit der du das Jesuskind umarmt hast, bitten wir dich demütig: Sieh gnädig auf das Erbe, das Jesus Christus durch sein Blut erworben hat, und hilf uns in unseren Nöten mit deiner Macht.\n\nWachsamer Hüter der Heiligen Familie, beschütze die auserwählten Kinder Jesu Christi. Liebevoller Vater, halte von uns jeden Irrtum und jedes Verderben fern. Unser mächtiger Beschützer, steh uns vom Himmel her bei im Kampf mit den Mächten der Finsternis. Wie du einst das Jesuskind aus der Todesgefahr gerettet hast, so verteidige jetzt die heilige Kirche Gottes gegen die Nachstellungen des Feindes und gegen alles Unheil. Nimm jeden von uns unter deinen beständigen Schutz, damit wir nach deinem Beispiel und mit deiner Hilfe heilig leben, selig sterben und die ewige Seligkeit im Himmel erlangen. Amen.\n\nHeiliger Josef, besonders vertraue ich dir an: … (nennen Sie Ihr Anliegen).",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Bräutigam Marias",
+      "text": "Beten Sie für Ehepaare und für alle, die sich auf die Ehe vorbereiten."
+    },
+    {
+      "title": "Vater Jesu",
+      "text": "Beten Sie für die Väter und für alle, die für Kinder sorgen."
+    },
+    {
+      "title": "Der Arbeiter",
+      "text": "Beten Sie für die Arbeitenden, für die Arbeitslosen und um gerechten Lohn."
+    },
+    {
+      "title": "Beschützer",
+      "text": "Beten Sie für Geflüchtete und Familien in Gefahr, wie die Heilige Familie einst nach Ägypten floh."
+    },
+    {
+      "title": "Der stille Hörer",
+      "text": "Bitten Sie um die Gnade, in der Stille auf Gott zu hören."
+    },
+    {
+      "title": "Treue",
+      "text": "Bitten Sie um Treue, Gottes Willen im Alltag zu tun."
+    },
+    {
+      "title": "Ein Zuhause",
+      "text": "Beten Sie für alle, die eine Wohnung suchen."
+    },
+    {
+      "title": "Patron der Kirche",
+      "text": "Beten Sie für den Papst, die Bischöfe und die ganze Kirche."
+    },
+    {
+      "title": "Eine gute Sterbestunde",
+      "text": "Beten Sie für die Sterbenden, dass sie in Frieden sterben, mit Jesus und Maria an ihrer Seite."
+    }
+  ],
+  "source": "Gebet von Papst Leo XIII. (1889)"
+}

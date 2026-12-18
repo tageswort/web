@@ -1,0 +1,51 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "three-hail-marys",
+  "language": "en",
+  "name": "Three Hail Marys Novena",
+  "about": "According to tradition, Mary promised St. Mechtilde of Hackeborn (13th century) her help at the hour of death to all who pray three Hail Marys every day, honoring the power, wisdom, and love that the Holy Trinity gave her. St. Alphonsus Liguori spread the devotion widely; in Indonesia it is often prayed as a novena, at any time of the year.",
+  "goals": "People pray it for a particular request, for purity of heart, for perseverance in faith, and for a good death.",
+  "prayer": "Mary, my mother, I honor the power that God the Father has given you. Obtain for me strength against all evil.\nHail Mary …\n\nMary, my mother, I honor the wisdom that God the Son has given you. Obtain for me light to know and do the will of God.\nHail Mary …\n\nMary, my mother, I honor the love that God the Holy Spirit has given you. Obtain for me a heart full of love for God and for others.\nHail Mary …\n\nBy your pure and immaculate conception, O Mary, make my body pure and my soul holy. Mother, I entrust to you especially … (name your request). Amen.",
+  "closing": [
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "The power of the Father",
+      "text": "Ask Mary for strength in what weighs on you today."
+    },
+    {
+      "title": "The wisdom of the Son",
+      "text": "Ask for light in a decision or a question you carry."
+    },
+    {
+      "title": "The love of the Holy Spirit",
+      "text": "Ask for a heart that loves without measure."
+    },
+    {
+      "title": "Purity of heart",
+      "text": "Pray for a pure heart and pure intentions."
+    },
+    {
+      "title": "Perseverance",
+      "text": "Pray for faithfulness in prayer and in faith."
+    },
+    {
+      "title": "Your family",
+      "text": "Entrust your family to Mary’s care."
+    },
+    {
+      "title": "Those who suffer",
+      "text": "Pray for the sick, the poor, and the lonely."
+    },
+    {
+      "title": "A good death",
+      "text": "Pray for the dying and for the grace of a holy death."
+    },
+    {
+      "title": "Thanksgiving",
+      "text": "Thank God for all that Mary has obtained for you."
+    }
+  ],
+  "source": "Traditional devotion, in Tageswort’s wording"
+}

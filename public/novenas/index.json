@@ -1,0 +1,312 @@
+{
+  "format": "tageswort.novenas/1",
+  "comment": "Novenas in the order of the year. 'rule' gives the feast the novena leads to: a date (MM-DD) or days after Easter; the novena is prayed on the nine days before it. 'popular' lists the languages and calendars where it is often prayed, which come first. Texts are in <id>.<language>.json.",
+  "novenas": [
+    {
+      "id": "lourdes",
+      "rule": {
+        "feast": "02-11"
+      },
+      "popular": {
+        "languages": [
+          "fr",
+          "id",
+          "it",
+          "de"
+        ],
+        "calendars": []
+      },
+      "names": {
+        "en": "Novena to Our Lady of Lourdes",
+        "de": "Novene zu Unserer Lieben Frau von Lourdes",
+        "es": "Novena a Nuestra Señora de Lourdes",
+        "fr": "Neuvaine à Notre-Dame de Lourdes",
+        "id": "Novena Bunda Maria dari Lourdes",
+        "it": "Novena alla Madonna di Lourdes",
+        "nl": "Noveen tot Onze Lieve Vrouw van Lourdes",
+        "pt": "Novena a Nossa Senhora de Lourdes"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    },
+    {
+      "id": "joseph",
+      "rule": {
+        "feast": "03-19"
+      },
+      "popular": {
+        "languages": [
+          "it",
+          "de",
+          "es",
+          "en",
+          "id"
+        ],
+        "calendars": []
+      },
+      "names": {
+        "en": "Novena to St. Joseph",
+        "de": "Novene zum heiligen Josef",
+        "es": "Novena a San José",
+        "fr": "Neuvaine à saint Joseph",
+        "id": "Novena Santo Yusuf",
+        "it": "Novena a san Giuseppe",
+        "nl": "Noveen tot de heilige Jozef",
+        "pt": "Novena a São José"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    },
+    {
+      "id": "rita",
+      "rule": {
+        "feast": "05-22"
+      },
+      "popular": {
+        "languages": [
+          "it",
+          "es",
+          "pt"
+        ],
+        "calendars": [
+          "ph"
+        ]
+      },
+      "names": {
+        "en": "Novena to St. Rita of Cascia",
+        "de": "Novene zur heiligen Rita von Cascia",
+        "es": "Novena a Santa Rita de Casia",
+        "fr": "Neuvaine à sainte Rita de Cascia",
+        "id": "Novena Santa Rita dari Cascia",
+        "it": "Novena a santa Rita da Cascia",
+        "nl": "Noveen tot de heilige Rita van Cascia",
+        "pt": "Novena a Santa Rita de Cássia"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    },
+    {
+      "id": "holy-spirit",
+      "rule": {
+        "easter": 49
+      },
+      "popular": {
+        "languages": [
+          "de",
+          "id",
+          "nl",
+          "fr"
+        ],
+        "calendars": []
+      },
+      "names": {
+        "en": "Novena to the Holy Spirit",
+        "de": "Pfingstnovene zum Heiligen Geist",
+        "es": "Novena al Espíritu Santo",
+        "fr": "Neuvaine au Saint-Esprit",
+        "id": "Novena Roh Kudus",
+        "it": "Novena allo Spirito Santo",
+        "nl": "Noveen tot de Heilige Geest",
+        "pt": "Novena ao Espírito Santo"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    },
+    {
+      "id": "anthony",
+      "rule": {
+        "feast": "06-13"
+      },
+      "popular": {
+        "languages": [
+          "it",
+          "pt",
+          "es",
+          "en",
+          "de",
+          "id",
+          "nl"
+        ],
+        "calendars": []
+      },
+      "names": {
+        "en": "Novena to St. Anthony of Padua",
+        "de": "Novene zum heiligen Antonius von Padua",
+        "es": "Novena a San Antonio de Padua",
+        "fr": "Neuvaine à saint Antoine de Padoue",
+        "id": "Novena Santo Antonius dari Padua",
+        "it": "Novena a sant’Antonio di Padova",
+        "nl": "Noveen tot de heilige Antonius van Padua",
+        "pt": "Novena a Santo Antônio de Pádua"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    },
+    {
+      "id": "sacred-heart",
+      "rule": {
+        "easter": 68
+      },
+      "popular": {
+        "languages": [
+          "id",
+          "en",
+          "de",
+          "es",
+          "pt",
+          "fr",
+          "it"
+        ],
+        "calendars": []
+      },
+      "names": {
+        "en": "Novena to the Sacred Heart of Jesus",
+        "de": "Novene zum Heiligsten Herzen Jesu",
+        "es": "Novena al Sagrado Corazón de Jesús",
+        "fr": "Neuvaine au Sacré-Cœur de Jésus",
+        "id": "Novena Hati Kudus Yesus",
+        "it": "Novena al Sacro Cuore di Gesù",
+        "nl": "Noveen tot het Heilig Hart van Jezus",
+        "pt": "Novena ao Sagrado Coração de Jesus"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    },
+    {
+      "id": "perpetual-help",
+      "rule": {
+        "feast": "06-27"
+      },
+      "popular": {
+        "languages": [
+          "id"
+        ],
+        "calendars": [
+          "ph",
+          "ie"
+        ]
+      },
+      "names": {
+        "en": "Novena to Our Lady of Perpetual Help",
+        "de": "Novene zur Mutter von der Immerwährenden Hilfe",
+        "es": "Novena a Nuestra Señora del Perpetuo Socorro",
+        "fr": "Neuvaine à Notre-Dame du Perpétuel Secours",
+        "id": "Novena Bunda Penolong Abadi",
+        "it": "Novena alla Madonna del Perpetuo Soccorso",
+        "nl": "Noveen tot Onze Lieve Vrouw van Altijddurende Bijstand",
+        "pt": "Novena a Nossa Senhora do Perpétuo Socorro"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    },
+    {
+      "id": "jude",
+      "rule": {
+        "feast": "10-28"
+      },
+      "popular": {
+        "languages": [
+          "en",
+          "es",
+          "id"
+        ],
+        "calendars": []
+      },
+      "names": {
+        "en": "Novena to St. Jude",
+        "de": "Novene zum heiligen Judas Thaddäus",
+        "es": "Novena a San Judas Tadeo",
+        "fr": "Neuvaine à saint Jude",
+        "id": "Novena Santo Yudas Tadeus",
+        "it": "Novena a san Giuda Taddeo",
+        "nl": "Noveen tot de heilige Judas Thaddeüs",
+        "pt": "Novena a São Judas Tadeu"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    },
+    {
+      "id": "immaculate-conception",
+      "rule": {
+        "feast": "12-08"
+      },
+      "popular": {
+        "languages": [
+          "en",
+          "es",
+          "pt",
+          "it"
+        ],
+        "calendars": [
+          "ph",
+          "us",
+          "us-ascension-thursday"
+        ]
+      },
+      "names": {
+        "en": "Novena to the Immaculate Conception",
+        "de": "Novene zur Unbefleckten Empfängnis",
+        "es": "Novena a la Inmaculada Concepción",
+        "fr": "Neuvaine à l’Immaculée Conception",
+        "id": "Novena Maria Dikandung Tanpa Noda",
+        "it": "Novena all’Immacolata Concezione",
+        "nl": "Noveen tot de Onbevlekte Ontvangenis",
+        "pt": "Novena à Imaculada Conceição"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    },
+    {
+      "id": "three-hail-marys",
+      "rule": null,
+      "popular": {
+        "languages": [
+          "id"
+        ],
+        "calendars": []
+      },
+      "names": {
+        "en": "Three Hail Marys Novena",
+        "de": "Novene der drei Ave Maria",
+        "es": "Novena de las Tres Avemarías",
+        "fr": "Neuvaine des trois Je vous salue Marie",
+        "id": "Novena Tiga Salam Maria",
+        "it": "Novena delle tre Ave Maria",
+        "nl": "Noveen van de drie weesgegroetjes",
+        "pt": "Novena das Três Ave-Marias"
+      },
+      "languages": [
+        "de",
+        "en",
+        "id"
+      ]
+    }
+  ]
+}

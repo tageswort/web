@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "joseph",
+  "language": "en",
+  "name": "Novena to St. Joseph",
+  "about": "St. Joseph, the husband of Mary and the foster father of Jesus, protected the Holy Family in silence and faithfulness. He is the patron of the universal Church, of families, of workers, and of a happy death. Pope Leo XIII wrote this prayer in 1889. The novena is prayed from 10 to 18 March, before the Solemnity of St. Joseph on 19 March.",
+  "goals": "People pray to him for their families, for work and a home, for protection in danger, for the Church, and for a peaceful death.",
+  "prayer": "To you, O blessed Joseph, we come in our trials, and having asked the help of your most holy spouse, we confidently ask your protection also.\n\nThrough the love that bound you to the Immaculate Virgin Mother of God, and through the fatherly love with which you embraced the Child Jesus, we humbly beg you to look kindly on the inheritance that Jesus Christ won by his blood, and to help us in our needs by your power.\n\nO most watchful guardian of the Holy Family, defend the chosen children of Jesus Christ. O most loving father, keep from us every error and corruption. O our most mighty protector, be with us from heaven in our struggle with the powers of darkness. As once you rescued the Child Jesus from deadly danger, so now defend God’s holy Church from the snares of the enemy and from all adversity. Shield each of us by your constant protection, so that, following your example and strengthened by your help, we may live a holy life, die a holy death, and obtain eternal happiness in heaven. Amen.\n\nSt. Joseph, I entrust to you especially … (name your request).",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Husband of Mary",
+      "text": "Pray for married couples and for those preparing for marriage."
+    },
+    {
+      "title": "Father of Jesus",
+      "text": "Pray for fathers and for all who care for children."
+    },
+    {
+      "title": "The worker",
+      "text": "Pray for workers, for those without work, and for fair wages."
+    },
+    {
+      "title": "Protector",
+      "text": "Pray for refugees and for families in danger, as the Holy Family once fled to Egypt."
+    },
+    {
+      "title": "The silent listener",
+      "text": "Ask for the grace to listen to God in silence."
+    },
+    {
+      "title": "Faithfulness",
+      "text": "Ask for the faithfulness to do God’s will in daily life."
+    },
+    {
+      "title": "A home",
+      "text": "Pray for all who are looking for a home."
+    },
+    {
+      "title": "Patron of the Church",
+      "text": "Pray for the Pope, the bishops, and the whole Church."
+    },
+    {
+      "title": "A happy death",
+      "text": "Pray for the dying, that they may die in peace with Jesus and Mary near."
+    }
+  ],
+  "source": "Prayer of Pope Leo XIII (1889)"
+}

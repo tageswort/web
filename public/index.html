@@ -9,8 +9,8 @@
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/site.css?v=12">
-  <script type="module" src="/assets/site.js?v=12"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=13">
+  <script type="module" src="/assets/site.js?v=13"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -81,20 +81,36 @@
     </section>
 
     <section id="novena" class="view" hidden>
-      <h1 tabindex="-1" data-i18n="novena.title">Novena for Hope</h1>
-      <p class="intro" data-i18n="novena.intro">A short Scripture reflection and prayer for each of nine days.</p>
-      <div class="day-buttons" id="novena-days" role="group" aria-label="Novena days" data-i18n-label="novena.days"></div>
-      <article class="card prayer-card" aria-live="polite">
-        <p class="meta" id="novena-step"></p>
-        <h2 id="novena-title"></h2>
-        <p class="quiet" id="novena-reference"></p>
-        <p class="prayer" id="novena-prayer"></p>
-        <div class="actions">
-          <button type="button" id="novena-complete"></button>
-          <button class="secondary" type="button" id="novena-reset" data-i18n="novena.reset" hidden>Start again</button>
-        </div>
-        <p class="quiet" id="novena-progress"></p>
-      </article>
+      <h1 tabindex="-1" data-i18n="novena.listTitle">Novenas</h1>
+      <div data-novena-list>
+        <p class="intro" data-i18n="novena.listIntro">Nine days of prayer for a particular intention. Choose a novena; Tageswort keeps your progress in this browser and in your account.</p>
+        <div class="stack" id="novena-groups"></div>
+      </div>
+      <div class="stack" data-novena-detail hidden>
+        <p><a href="#novena" data-i18n="novena.all">All novenas</a></p>
+        <p class="quiet" id="novena-when"></p>
+        <details class="plan-suggestions">
+          <summary data-i18n="novena.about">About this novena</summary>
+          <p id="novena-about"></p>
+          <p id="novena-goals"></p>
+          <p class="quiet" id="novena-source"></p>
+        </details>
+        <p class="quiet" id="novena-english" data-i18n="novena.english" hidden>This novena isn’t translated yet, so it is shown in English.</p>
+        <div class="day-buttons" id="novena-days" role="group" aria-label="Novena days" data-i18n-label="novena.days"></div>
+        <article class="card prayer-card" aria-live="polite">
+          <p class="meta" id="novena-step"></p>
+          <h2 id="novena-title"></h2>
+          <p class="quiet" id="novena-reference"></p>
+          <p class="prayer" id="novena-text"></p>
+          <div id="novena-prayer-box"><h3 data-i18n="novena.prayer">Prayer for each day</h3><p class="prayer" id="novena-prayer"></p></div>
+          <div id="novena-closing" hidden><h3 data-i18n="novena.then">Then pray</h3><div id="novena-closing-list"></div><p class="prayer" id="novena-ending"></p></div>
+          <div class="actions">
+            <button type="button" id="novena-complete"></button>
+            <button class="secondary" type="button" id="novena-reset" data-i18n="novena.reset" hidden>Start again</button>
+          </div>
+          <p class="quiet" id="novena-progress"></p>
+        </article>
+      </div>
     </section>
 
     <section id="rosary" class="view" hidden>

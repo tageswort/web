@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "holy-spirit",
+  "language": "en",
+  "name": "Novena to the Holy Spirit",
+  "about": "The first novena of the Church: after the Ascension, the apostles prayed together with Mary for nine days until the Holy Spirit came at Pentecost (Acts 1:14; 2:1-4). Many parishes pray it every year from the Friday after the Ascension to the eve of Pentecost.",
+  "goals": "People pray it for the gifts of the Holy Spirit, for guidance in a decision, before Confirmation or a new task, and for the renewal of the Church.",
+  "prayer": "Come, Holy Spirit, fill the hearts of your faithful and kindle in them the fire of your love. Send forth your Spirit, and they shall be created, and you shall renew the face of the earth.\n\nLet us pray. O God, who instructed the hearts of the faithful by the light of the Holy Spirit, grant that by the same Spirit we may be truly wise and ever rejoice in his consolation. Through Christ our Lord. Amen.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Come, Holy Spirit",
+      "text": "Ask the Holy Spirit to come into your heart and open it to God’s work in you."
+    },
+    {
+      "title": "Wisdom",
+      "text": "Pray for the gift of wisdom, to see your life and the world as God sees them."
+    },
+    {
+      "title": "Understanding",
+      "text": "Pray for the gift of understanding, to grasp more deeply the word of God and the truths of faith."
+    },
+    {
+      "title": "Counsel",
+      "text": "Pray for the gift of counsel, to choose rightly in the decisions before you."
+    },
+    {
+      "title": "Fortitude",
+      "text": "Pray for the gift of fortitude, to do what is right even when it is hard."
+    },
+    {
+      "title": "Knowledge",
+      "text": "Pray for the gift of knowledge, to see all created things as gifts that lead to God."
+    },
+    {
+      "title": "Piety",
+      "text": "Pray for the gift of piety, to love God as a child loves a good father, and others as brothers and sisters."
+    },
+    {
+      "title": "Fear of the Lord",
+      "text": "Pray for the gift of the fear of the Lord: deep reverence and the wish never to be separated from God."
+    },
+    {
+      "title": "The fruit of the Spirit",
+      "text": "Pray that your life may bear the fruit of the Spirit: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness, and self-control (Galatians 5:22-23)."
+    }
+  ],
+  "source": "Traditional prayer"
+}

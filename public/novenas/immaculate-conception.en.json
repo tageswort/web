@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "immaculate-conception",
+  "language": "en",
+  "name": "Novena to the Immaculate Conception",
+  "about": "On 8 December the Church celebrates that Mary was preserved from all sin from the first moment of her life, to become the Mother of God. Pope Pius IX proclaimed this dogma in 1854; four years later, at Lourdes, Mary called herself “the Immaculate Conception”. The novena is prayed from 29 November to 7 December.",
+  "goals": "People pray it for purity of heart, for Mary’s protection, and for their own requests, trusting in her intercession.",
+  "prayer": "Immaculate Virgin Mary, conceived without sin, you were preserved from every shadow of sin because you were chosen to be the Mother of God and also our mother, our refuge, and our advocate. Full of trust in your intercession, we ask you to look kindly on the intentions of this novena and to obtain for us the graces we ask for, especially … (name your request).\n\nYou know, Mother, how often we have saddened the Heart of your Son. Help us to turn back to him, to live as his disciples, and to grow in faith, hope, and love. Amen.\n\nO Mary, conceived without sin, pray for us who have recourse to you.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Chosen by God",
+      "text": "Thank God, who chose Mary from the beginning to be the Mother of his Son."
+    },
+    {
+      "title": "Full of grace",
+      "text": "Ask for the grace to say yes to God in your own life."
+    },
+    {
+      "title": "Purity of heart",
+      "text": "Pray for a pure heart that sees God in all things."
+    },
+    {
+      "title": "Faith",
+      "text": "Pray for a faith like Mary’s, who believed that God’s word would be fulfilled."
+    },
+    {
+      "title": "Humility",
+      "text": "Ask Mary to teach you humility and trust."
+    },
+    {
+      "title": "Mother of the Church",
+      "text": "Pray for the Church and for all who are preparing for Christmas."
+    },
+    {
+      "title": "Refuge of sinners",
+      "text": "Bring to Mary those who have lost their way, and your own failings."
+    },
+    {
+      "title": "Hope",
+      "text": "Pray for all who wait in darkness for the light of Christ."
+    },
+    {
+      "title": "Mary, our mother",
+      "text": "Entrust yourself and those you love to Mary’s care."
+    }
+  ],
+  "source": "Traditional novena prayer"
+}

@@ -1,0 +1,52 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "sacred-heart",
+  "language": "de",
+  "name": "Novene zum Heiligsten Herzen Jesu",
+  "about": "Die Verehrung des Herzens Jesu wuchs aus den Visionen der heiligen Margareta Maria Alacoque im 17. Jahrhundert. Diese ihr zugeschriebene Novene betete der heilige Pater Pio jeden Tag für alle, die ihn um sein Gebet baten. Man betet sie vor allem in den neun Tagen vor dem Hochfest des Heiligsten Herzens Jesu und in jeder Not.",
+  "goals": "Man betet sie mit einem besonderen Anliegen, um Vertrauen in Gottes Liebe, für die Familie und in Zeiten von Krankheit oder Sorge.",
+  "prayer": "Mein Jesus, du hast gesagt: „Amen, ich sage euch: Bittet, dann wird euch gegeben; sucht, dann werdet ihr finden; klopft an, dann wird euch geöffnet.“ Sieh, ich klopfe an, ich suche und bitte um die Gnade … (nennen Sie Ihr Anliegen).\nVater unser, Gegrüßet seist du, Maria, Ehre sei dem Vater. Heiligstes Herz Jesu, auf dich vertraue ich.\n\nMein Jesus, du hast gesagt: „Amen, ich sage euch: Was ihr vom Vater in meinem Namen erbittet, das wird er euch geben.“ Sieh, in deinem Namen bitte ich den Vater um die Gnade …\nVater unser, Gegrüßet seist du, Maria, Ehre sei dem Vater. Heiligstes Herz Jesu, auf dich vertraue ich.\n\nMein Jesus, du hast gesagt: „Amen, ich sage euch: Himmel und Erde werden vergehen, aber meine Worte werden nicht vergehen.“ Im Vertrauen auf dein Wort bitte ich jetzt um die Gnade …\nVater unser, Gegrüßet seist du, Maria, Ehre sei dem Vater. Heiligstes Herz Jesu, auf dich vertraue ich.\n\nHeiligstes Herz Jesu, dem es unmöglich ist, mit den Leidenden kein Mitleid zu haben, erbarme dich unser armen Sünder und gewähre uns die Gnade, um die wir dich bitten, durch das schmerzhafte und unbefleckte Herz Mariens, deiner und unserer gütigen Mutter.",
+  "closing": [
+    "queen"
+  ],
+  "ending": "Heiliger Josef, Nährvater Jesu, bitte für uns.",
+  "days": [
+    {
+      "title": "Vertrauen",
+      "text": "Bringen Sie Ihr Anliegen zum Herzen Jesu und legen Sie es in seine Hände."
+    },
+    {
+      "title": "Liebe",
+      "text": "Danken Sie Jesus für seine Liebe, die nichts zurückhielt."
+    },
+    {
+      "title": "Barmherzigkeit",
+      "text": "Bitten Sie um Vergebung Ihrer Sünden und um die Gnade, anderen zu vergeben."
+    },
+    {
+      "title": "Familien",
+      "text": "Beten Sie um Frieden und Liebe in Ihrer Familie und in den Familien, die Sie kennen."
+    },
+    {
+      "title": "Die Leidenden",
+      "text": "Beten Sie für die Kranken, die Einsamen und alle, die schwere Lasten tragen."
+    },
+    {
+      "title": "Die Fernstehenden",
+      "text": "Beten Sie für alle, die Gott fern sind, dass sie seine Liebe erfahren."
+    },
+    {
+      "title": "Priester",
+      "text": "Beten Sie für die Priester, dass ihr Herz dem Herzen Jesu gleiche."
+    },
+    {
+      "title": "Liebe als Antwort",
+      "text": "Schenken Sie Ihren Tag als kleines Zeichen der Liebe zurück, als Antwort auf die Liebe Jesu."
+    },
+    {
+      "title": "Weihe",
+      "text": "Vertrauen Sie sich, Ihre Familie und Ihr Zuhause dem Herzen Jesu an."
+    }
+  ],
+  "source": "Der heiligen Margareta Maria Alacoque zugeschriebenes Gebet, das der heilige Pater Pio täglich betete"
+}

@@ -1,0 +1,53 @@
+{
+  "format": "tageswort.novena/1",
+  "id": "lourdes",
+  "language": "id",
+  "name": "Novena Bunda Maria dari Lourdes",
+  "about": "Pada tahun 1858 Maria menampakkan diri delapan belas kali kepada Santa Bernadette Soubirous di gua Massabielle dekat Lourdes, dan mengajak orang untuk berdoa dan bertobat. Sejak itu jutaan peziarah, banyak di antaranya orang sakit, datang ke mata air di gua itu. Gereja memperingati Santa Perawan Maria dari Lourdes pada 11 Februari, yang juga menjadi Hari Orang Sakit Sedunia. Banyak gua Maria di Indonesia dan di tempat lain dibangun menyerupai gua Lourdes.",
+  "goals": "Umat mendoakannya bagi orang sakit, untuk kesembuhan jiwa dan raga, dan untuk kekuatan dalam penderitaan.",
+  "prayer": "Ya Perawan yang senantiasa tak bernoda, Bunda yang penuh belas kasih, kesehatan orang sakit, tempat perlindungan orang berdosa, penghibur orang yang berduka, engkau mengetahui kebutuhanku, kesusahanku, dan penderitaanku. Pandanglah aku dengan belas kasih.\n\nDengan menampakkan diri di gua Lourdes, engkau menjadikannya tempat rahmat, tempat banyak orang yang menderita menemukan kesembuhan jiwa dan raga. Aku datang kepadamu dengan penuh kepercayaan dan memohon perantaraanmu sebagai bunda: … (sebutkan ujud Anda).\n\nSebagai ungkapan syukur atas pertolonganmu, aku akan berusaha meneladan kebajikan-kebajikanmu, agar kelak aku boleh ikut serta dalam kemuliaanmu. Amin.\n\nSanta Perawan Maria dari Lourdes, doakanlah kami. Santa Bernadette, doakanlah kami.",
+  "closing": [
+    "father",
+    "mary",
+    "glory"
+  ],
+  "days": [
+    {
+      "title": "Bunda yang cantik",
+      "text": "Bersyukurlah kepada Allah yang mendekati orang kecil dan sederhana, seperti Ia mendekati Bernadette."
+    },
+    {
+      "title": "Doa",
+      "text": "Mohonlah rahmat untuk berdoa dengan penuh kepercayaan, seperti yang diminta Maria di Lourdes."
+    },
+    {
+      "title": "Tobat",
+      "text": "Persembahkanlah sebuah pengorbanan kecil bagi mereka yang jauh dari Allah."
+    },
+    {
+      "title": "Mata air",
+      "text": "Doakanlah orang sakit, agar mereka menemukan kesembuhan dan damai."
+    },
+    {
+      "title": "Para perawat",
+      "text": "Doakanlah para dokter, perawat, dan semua yang merawat orang sakit."
+    },
+    {
+      "title": "Yang Dikandung Tanpa Noda",
+      "text": "Bersyukurlah kepada Allah atas Maria yang dikandung tanpa dosa."
+    },
+    {
+      "title": "Para peziarah",
+      "text": "Doakanlah semua yang sedang berziarah dan mereka yang tidak dapat bepergian."
+    },
+    {
+      "title": "Menderita bersama Kristus",
+      "text": "Doakanlah kekuatan bagi mereka yang penyakitnya tidak akan sembuh."
+    },
+    {
+      "title": "Ucapan syukur",
+      "text": "Bersyukurlah kepada Allah atas rahmat yang diterima melalui Maria."
+    }
+  ],
+  "source": "Doa tradisional"
+}
