@@ -1,17 +1,18 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=22";
-import { formatCitation, readingLabel } from "./citations.js?v=22";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=22";
-import { feedbackLink } from "./feedback.js?v=22";
-import { newsIntentions, validSource } from "./intentions.js?v=22";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=22";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=22";
-import { songIndex, songProblems } from "./plan-check.js?v=22";
-import { settings } from "./preferences.js?v=22";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=22";
-import { songLabel, songLanguages } from "./repertoire.js?v=22";
-import { loadRepertoire, readingThemes } from "./songs.js?v=22";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=22";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=22";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=23";
+import { formatCitation, readingLabel } from "./citations.js?v=23";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=23";
+import { feedbackLink } from "./feedback.js?v=23";
+import { newsIntentions, validSource } from "./intentions.js?v=23";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=23";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=23";
+import { songIndex, songProblems } from "./plan-check.js?v=23";
+import { settings } from "./preferences.js?v=23";
+import { readingText } from "./reading-text.js?v=23";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=23";
+import { songLabel, songLanguages } from "./repertoire.js?v=23";
+import { loadRepertoire, readingThemes } from "./songs.js?v=23";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=23";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=23";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -182,14 +183,19 @@ function readingFields(readings, draft, save) {
     const row = node("div");
     const citation = node("dd", formatCitation(draft.readings[key]));
     row.append(node("dt", label), citation);
+    const text = node("div");
+    const showText = () => text.replaceChildren(...[readingText(draft.readings[key], `${label}, ${formatCitation(draft.readings[key])}`)].filter(Boolean));
+    showText();
     if (choices.length > 1) {
       const options = new Map(choices.map((choice) => [formatCitation(choice), choice]));
-      citation.append(suggestMore(label, [...options.keys()].map((text) => [text, t("plan.option")]), (text) => {
-        draft.readings[key] = options.get(text);
-        citation.firstChild.textContent = text;
+      citation.append(suggestMore(label, [...options.keys()].map((choice) => [choice, t("plan.option")]), (choice) => {
+        draft.readings[key] = options.get(choice);
+        citation.firstChild.textContent = choice;
+        showText();
         save();
       }));
     }
+    citation.append(text);
     list.append(row);
   }
   group.append(list);
@@ -695,7 +701,7 @@ async function loadNews({ profileId, day }) {
 
 const openMassKey = "tageswort.liturgy-plan.open";
 
-/** `onPlan` hears that a plan is open, which keeps its Sunday on the screen. */
+/** `onPlan` hears whether a plan is open, which keeps its Sunday on the screen. */
 export function initLiturgyPlan(section, onPlan) {
   const generate = section.querySelector("[data-generate-liturgy]");
   if (!generate) return null;
@@ -801,7 +807,7 @@ export function initLiturgyPlan(section, onPlan) {
     // Whatever draws the plan, `shown` has to be that drawing, or changes from another tab reach fields nobody sees.
     const draw = () => { shown = { key: draftKey, ...renderDraft(target, context.forSet(draft.readingSet), draft, save, massNumber, draw) }; };
     draw();
-    onPlan();
+    onPlan(true);
     showMasses();
     generate.textContent = t("liturgy.open");
     if (focus) shown.heading.focus();
@@ -819,6 +825,7 @@ export function initLiturgyPlan(section, onPlan) {
     else if (context) showDraft(true);
   });
   function showSelection() {
+    onPlan(false);
     target.replaceChildren();
     shown = undefined;
     tools.hidden = true;

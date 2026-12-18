@@ -1,8 +1,8 @@
-import { bibleEditions, editionChoices } from "./bible-text.js?v=22";
-import { chooseLanguage, language, languageCode, languages, t } from "./i18n.js?v=22";
-import { browserProfile, profileLabel, profiles } from "./profiles.js?v=22";
-import { hostedLists } from "./songs.js?v=22";
-import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=22";
+import { bibleEditions, editionChoices } from "./bible-text.js?v=23";
+import { chooseLanguage, language, languageCode, languages, t } from "./i18n.js?v=23";
+import { browserProfile, profileLabel, profiles } from "./profiles.js?v=23";
+import { hostedLists } from "./songs.js?v=23";
+import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=23";
 
 let visitSettings;
 
