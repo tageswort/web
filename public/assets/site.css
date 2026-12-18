@@ -145,6 +145,9 @@ button:disabled { opacity: 0.48; cursor: default; }
 .plan-fields form { margin-top: 0.75rem; }
 .plan-fields form button { justify-self: start; }
 .plan-field { display: grid; gap: 0.4rem; }
+.plan-check { display: grid; gap: 0.6rem; padding: 0.9rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0.5rem; background: var(--paper); }
+.plan-check h4, .plan-check ul, .plan-check p { margin: 0; }
+.plan-check ul { padding-left: 1.2rem; }
 .plan-themes { color: var(--accent); font-size: 0.9rem; }
 .plan-suggestions summary { width: fit-content; color: var(--accent); cursor: pointer; }
 .plan-suggestions ul { margin: 0.5rem 0; padding-inline-start: 1.4rem; }

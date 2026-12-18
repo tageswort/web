@@ -1,11 +1,13 @@
-import { formatCitation, readingLabel } from "./citations.js?v=11";
-import { formatDate, language, t } from "./i18n.js?v=11";
-import { newsIntentions } from "./intentions.js?v=11";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=11";
-import { settings } from "./preferences.js?v=11";
-import { songLabel, songLanguages } from "./repertoire.js?v=11";
-import { loadRepertoire, readingThemes } from "./songs.js?v=11";
-import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=11";
+import { formatCitation, readingLabel } from "./citations.js?v=12";
+import { formatDate, language, locale, t } from "./i18n.js?v=12";
+import { newsIntentions } from "./intentions.js?v=12";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=12";
+import { songIndex, songProblems } from "./plan-check.js?v=12";
+import { settings } from "./preferences.js?v=12";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=12";
+import { songLabel, songLanguages } from "./repertoire.js?v=12";
+import { loadRepertoire, readingThemes } from "./songs.js?v=12";
+import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=12";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 
@@ -49,7 +51,7 @@ function suggestMore(label, options, apply) {
   return details;
 }
 
-function editField(label, entry, save, { options, multiline = false } = {}) {
+function editField(label, entry, save, { options, multiline = false, name } = {}) {
   const group = node("div", "", "plan-field");
   const caption = node("label", label);
   const input = node(multiline ? "textarea" : "input");
@@ -57,6 +59,7 @@ function editField(label, entry, save, { options, multiline = false } = {}) {
   // one-line fields hold song titles and place names.
   input.lang = language;
   input.spellcheck = multiline;
+  if (name) input.dataset.planField = name;
   if (multiline) input.rows = 2;
   input.value = entry.text;
   input.addEventListener("input", () => {
@@ -156,6 +159,7 @@ function makeContext({ profileId, calendar, day, event, sourceURL }, repertoire,
     suggestions,
     songLanguages: songLanguages(repertoire),
     listSongs: new Set(repertoire?.songs.map((song) => songLabel(song, repertoire)) ?? []),
+    songs: songIndex(repertoire),
     musicFor: (songLanguage) => (songLanguage ? suggest(songLanguage).music : suggestions.music),
   };
 }
@@ -184,6 +188,8 @@ function makeDraft(context, saved) {
   const songLanguage = context.songLanguages.includes(saved?.songLanguage) ? saved.songLanguage : "";
   return {
     songLanguage,
+    // The notes the team chose to share anyway, so they aren't shown again.
+    ...(typeof saved?.acknowledged === "string" ? { acknowledged: saved.acknowledged } : {}),
     service: draftEntry(saved?.service),
     ministers: draftEntry(saved?.ministers),
     readings: Object.fromEntries(Object.entries(readings).map(([key, choices]) => {
@@ -198,7 +204,30 @@ function makeDraft(context, saved) {
 
 function exportData(context, draft) {
   const { date, calendar, celebration, themes } = context;
-  return { schema_version: 1, date, language, calendar, celebration, themes, ...draft };
+  const { acknowledged, ...plan } = draft;
+  return { schema_version: 1, date, language, calendar, celebration, themes, ...plan };
+}
+
+/** Notes for the team before a plan leaves the browser, each with the field it concerns. */
+async function reviewDraft(context, draft) {
+  const notes = [];
+  for (const problem of songProblems(draft.music, context.songs)) {
+    if (problem.kind === "outside" && !context.songs.name) continue;
+    const text = problem.kind === "outside" ? t("plan.checkOutside", { title: problem.title, list: context.songs.name })
+      : problem.kind === "number" ? t("plan.checkNumber", { number: problem.number, title: problem.listed })
+        : t("plan.checkTwice", { title: problem.title });
+    notes.push({ field: `music.${problem.part}`, text, song: problem.kind === "outside" });
+  }
+  const reflection = draft.reflection.text.trim();
+  const index = reflection && await loadBibleIndex();
+  if (index) {
+    const bookName = (book) => locale.books?.[book] ?? book;
+    for (const problem of referenceProblems(reflection, index, bookAliases(index, locale.books))) {
+      const values = { reference: problem.reference, book: bookName(problem.book ?? problem.suggestion), chapter: problem.chapter, count: problem.count };
+      notes.push({ field: "reflection", text: t({ verse: "plan.checkVerse", chapter: "plan.checkChapter", book: "plan.checkBook" }[problem.kind], values) });
+    }
+  }
+  return notes;
 }
 
 function downloadJSON(plan) {
@@ -251,13 +280,44 @@ function printPlan(plan) {
   window.print();
 }
 
-function shareControls(getPlan) {
+function shareControls(getPlan, { review, acknowledged, acknowledge, focusField }) {
   const card = node("section", "", "card plan-fields");
   card.append(node("h3", t("plan.share")));
+  const check = node("div", "", "plan-check");
+  check.hidden = true;
+  // Quiet unless something needs a look; notes the team has seen don't come back.
+  async function guard(action) {
+    const notes = await review();
+    const signature = notes.map((note) => note.text).join("\n");
+    if (!notes.length || signature === acknowledged()) {
+      check.hidden = true;
+      action();
+      return;
+    }
+    const heading = node("h4", t("plan.checkTitle"));
+    heading.tabIndex = -1;
+    const list = node("ul");
+    list.append(...notes.map((note) => node("li", note.text)));
+    const buttons = node("div", "", "actions");
+    buttons.append(
+      button(t("plan.shareAnyway"), () => {
+        acknowledge(signature);
+        check.hidden = true;
+        action();
+      }, ""),
+      button(t("plan.checkBack"), () => {
+        check.hidden = true;
+        focusField(notes[0].field);
+      }),
+    );
+    check.replaceChildren(heading, list, ...(notes.some((note) => note.song) ? [node("p", t("plan.checkSongs"), "quiet")] : []), buttons);
+    check.hidden = false;
+    heading.focus();
+  }
   const actions = node("div", "", "actions");
   actions.append(
-    button(t("plan.print"), () => printPlan(getPlan())),
-    button(t("plan.download"), () => downloadJSON(getPlan())),
+    button(t("plan.print"), () => guard(() => printPlan(getPlan()))),
+    button(t("plan.download"), () => guard(() => downloadJSON(getPlan()))),
   );
   const email = node("details", "", "plan-suggestions");
   email.append(node("summary", t("plan.email")));
@@ -281,22 +341,32 @@ function shareControls(getPlan) {
   email.addEventListener("toggle", prepareMessage);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    prepareMessage();
-    const plan = getPlan();
-    const to = encodeURIComponent(address.value).replace("%40", "@");
-    const subject = encodeURIComponent(`${plan.celebration.name} · ${plan.date} · ${t("plan.subject")}`);
-    const body = encodeURIComponent(message.value.replace(/\n/g, "\r\n"));
-    window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    guard(() => {
+      prepareMessage();
+      const plan = getPlan();
+      const to = encodeURIComponent(address.value).replace("%40", "@");
+      const subject = encodeURIComponent(`${plan.celebration.name} · ${plan.date} · ${t("plan.subject")}`);
+      const body = encodeURIComponent(message.value.replace(/\n/g, "\r\n"));
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+    });
   });
   form.append(recipientLabel, messageLabel, node("p", t("plan.copy"), "quiet"), compose);
   email.append(form);
-  card.append(actions, email);
+  card.append(actions, check, email);
   return { card, prepareMessage };
 }
 
 function renderDraft(target, context, draft, saveDraft) {
   const { readings, suggestions } = context;
-  const sharing = shareControls(() => exportData(context, draft));
+  const sharing = shareControls(() => exportData(context, draft), {
+    review: () => reviewDraft(context, draft),
+    acknowledged: () => draft.acknowledged,
+    acknowledge: (signature) => {
+      draft.acknowledged = signature;
+      saveDraft();
+    },
+    focusField: (name) => target.querySelector(`[data-plan-field="${name}"]`)?.focus(),
+  });
   const save = () => {
     saveDraft();
     sharing.prepareMessage();
@@ -306,7 +376,7 @@ function renderDraft(target, context, draft, saveDraft) {
   const field = (kind, key, multiline) =>
     editField(t(`plan.${key}`), draft[kind][key], save, { options: suggestions[kind][key], multiline });
   const musicOptions = context.musicFor(draft.songLanguage);
-  const music = (key) => editField(t(`plan.${key}`), draft.music[key], save, { options: musicOptions[key] });
+  const music = (key) => editField(t(`plan.${key}`), draft.music[key], save, { options: musicOptions[key], name: `music.${key}` });
   const changeSongLanguage = (value) => {
     draft.songLanguage = value;
     refillMusic(draft.music, context.musicFor(value), context.listSongs);
@@ -326,7 +396,7 @@ function renderDraft(target, context, draft, saveDraft) {
     section(t("plan.introductory"), music("entrance"), parts("introductoryParts")),
     section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
       readingFields(readings, draft, save), parts("wordParts"),
-      editField(t("plan.reflection"), draft.reflection, save, { options: suggestions.reflection, multiline: true })),
+      editField(t("plan.reflection"), draft.reflection, save, { options: suggestions.reflection, multiline: true, name: "reflection" })),
     section(t("plan.faithful"), ...(context.news ? [node("p", t("plan.newsHint"), "quiet")] : []),
       ...intentionParts.map((key) => field("intentions", key, true))),
     section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),

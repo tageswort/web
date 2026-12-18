@@ -1,8 +1,8 @@
-import { formatAlternatives, readingLabel } from "./citations.js?v=11";
-import { formatDate, language, t } from "./i18n.js?v=11";
-import { initLiturgyPlan } from "./liturgy-plan.js?v=11";
-import { populateProfiles, settings } from "./preferences.js?v=11";
-import { profileLabel, profiles } from "./profiles.js?v=11";
+import { formatAlternatives, readingLabel } from "./citations.js?v=12";
+import { formatDate, language, t } from "./i18n.js?v=12";
+import { initLiturgyPlan } from "./liturgy-plan.js?v=12";
+import { populateProfiles, settings } from "./preferences.js?v=12";
+import { profileLabel, profiles } from "./profiles.js?v=12";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;

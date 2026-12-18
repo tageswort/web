@@ -85,6 +85,7 @@ After changing `serve.py`, copy it next to the site and restart the server with 
 The code, translations, and hymn suggestions use the [MIT License](LICENSE). Other material keeps its own terms:
 
 - The calendar data derives from the Liturgical Calendar API under the [Apache License 2.0](public/data/liturgical-calendar.LICENSE).
+- The Bible index (`public/data/bible-index.json`) is adapted from the versification mappings of the Copenhagen Alliance under [CC BY-SA 4.0](public/data/bible-index.LICENSE). See [docs/bible-index.md](docs/bible-index.md).
 - The featured verses come from Bible editions published by [eBible.org](https://ebible.org). Each file names its edition. All are in the public domain, except the Indonesian verse from Alkitab Yang Terbuka (AYT), © YLSA, which is quoted unchanged for non-commercial use under its Creative Commons license.
 - `public/assets/vendor` contains supabase-js under its own [MIT License](public/assets/vendor/supabase-js.LICENSE).
 - The Rosary prayers are traditional texts.
