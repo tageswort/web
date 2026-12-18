@@ -111,3 +111,11 @@ function checkReadings(readings) {
     }
   }
 }
+
+test("calendar files carry the release number, so corrected dates aren't kept back by a cache", () => {
+  const source = readFileSync(new URL("../public/assets/calendar.js", import.meta.url), "utf8");
+  const version = source.match(/i18n\.js\?v=(\d+)/)[1];
+  const addresses = source.match(/`\/api\/calendar\/[^`]+`/g);
+  assert.equal(addresses.length, 2);
+  for (const address of addresses) assert.ok(address.endsWith(`.json?v=${version}\``), address);
+});
