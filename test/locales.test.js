@@ -49,7 +49,7 @@ test("each season has suggestions in every language", () => {
   for (const locale of locales) {
     for (const season of Object.keys(english.plan.church)) {
       const event = { key: "Epiphany", readings: { gospel: "Matthew 2:1-12" } };
-      const { reflection, music, intentions } = liturgySuggestions(season, event, null, locale.plan);
+      const { reflection, music, intentions } = liturgySuggestions(season, event, { content: locale.plan });
       for (const options of Object.values(music)) assert.deepEqual(options, []);
       for (const options of [reflection, ...Object.values(intentions)]) {
         assert.ok(options.length, `${locale.code} ${season}`);

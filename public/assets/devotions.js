@@ -1,6 +1,6 @@
-import { formatCitation } from "./citations.js?v=10";
-import { locale, t } from "./i18n.js?v=10";
-import { novenaKey, readLocal, rosaryKey, writeLocal } from "./storage.js?v=10";
+import { formatCitation } from "./citations.js?v=11";
+import { locale, t } from "./i18n.js?v=11";
+import { novenaKey, readLocal, rosaryKey, writeLocal } from "./storage.js?v=11";
 
 const { mysteries, novena: days, prayers } = locale;
 const byId = (id) => document.getElementById(id);

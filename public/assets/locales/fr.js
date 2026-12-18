@@ -160,6 +160,8 @@ export default {
     "plan.newsReason": "Brouillon d’IA à partir de l’actualité de la semaine ({outlet}). Vérifiez-le avec l’article avant de l’utiliser.",
     "plan.newsLink": "Lire l’article",
     "plan.newsHint": "Les intentions tirées de l’actualité de la semaine se trouvent sous « Autres suggestions ».",
+    "plan.songLanguage": "Langue des chants",
+    "plan.songLanguageHint": "Les chants dans la langue de la liste passent en premier. Choisissez-en une autre, comme le latin, pour une messe dans cette langue. Les chants que vous avez saisis restent.",
     "plan.suggest": "Autres suggestions",
     "plan.use": "Choisir",
     "plan.useNamed": "Choisir {name}",

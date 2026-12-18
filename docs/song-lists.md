@@ -29,11 +29,14 @@ Every list uses the same format, whether it is built into Tageswort, published f
 | `seasons` | `ADVENT`, `CHRISTMAS`, `LENT`, `EASTER_TRIDUUM`, `EASTER`, or `ORDINARY_TIME` |
 | `celebrations` | Event keys from the calendar files, such as `Epiphany`, `Pentecost`, `ChristKing`, or `OrdSunday5` |
 | `themes` | Optional. Themes from the list below, matched with the themes of the day's readings |
+| `language` | Optional. The language the song is sung in when it differs from the list's, as a code such as `la` (Latin), `su` (Sundanese), `jv` (Javanese), or `mi` (Maori) |
 | `note` | Optional. Why the song fits, in up to 200 characters |
 
 ## How suggestions are chosen
 
 For each part of Mass, the Liturgy Helper suggests up to five songs. Songs for the day's celebration come first. Songs for the season and songs without a season or celebration, which fit any time, follow, ranked by the themes they share with the day's readings. A song for Advent, Christmas, Lent, or Easter stays ahead of any song for any time. In Ordinary Time, a song for any time that shares three themes with the readings comes before a song for Ordinary Time that shares none. Songs that name another season or celebration are left out, and the order of the list breaks ties. The team can always change the suggestions by hand.
+
+Songs in the list's own language come first. When a list has songs in more than one language, the Liturgy Helper offers a song language for the plan, for a Mass in Latin or Sundanese, for example. Songs in that language then come first for every part, in the usual order among themselves, and other songs fill in where none fits. Changing the choice replaces the songs taken from the list and keeps titles typed by hand.
 
 `public/api/reading-themes.json` gives the themes of the readings for every Sunday and feast in the three-year cycle. The Liturgy Helper shows them above the readings. These are the themes:
 
@@ -48,7 +51,7 @@ For each part of Mass, the Liturgy Helper suggests up to five songs. Songs for t
 
 ## From a spreadsheet
 
-A community can collect its songs in a spreadsheet with the columns `approved`, `book`, `number`, `title`, `parts`, `seasons`, `celebrations`, `themes`, and `note`. Several parts, seasons, celebrations, or themes are separated by spaces. Only rows marked `yes` in `approved` are used, if that column exists. Save it as CSV and convert it:
+A community can collect its songs in a spreadsheet with the columns `approved`, `book`, `number`, `title`, `language`, `parts`, `seasons`, `celebrations`, `themes`, and `note`. Several parts, seasons, celebrations, or themes are separated by spaces. Only rows marked `yes` in `approved` are used, if that column exists. Save it as CSV and convert it:
 
 ```sh
 node tools/song-list-from-csv.mjs songs.csv --id kki-auckland --name "KKI Auckland" \

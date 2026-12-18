@@ -16,7 +16,8 @@ export const limits = { bytes: 50000, songs: 1000, songbooks: 20, name: 120, tit
 const identifier = /^[a-z0-9][a-z0-9-]{0,59}$/;
 const eventKey = /^[A-Za-z][A-Za-z0-9_]{0,59}$/;
 const listFields = new Set(["format", "id", "name", "language", "songbooks", "songs"]);
-const songFields = new Set(["title", "book", "number", "parts", "seasons", "celebrations", "themes", "note"]);
+const songFields = new Set(["title", "book", "number", "language", "parts", "seasons", "celebrations", "themes", "note"]);
+const languageCode = /^[a-z]{2,3}$/;
 
 class InvalidList extends Error {}
 
@@ -45,7 +46,7 @@ export function validateRepertoire(data) {
     onlyFields(data, listFields, "list");
     if (data.format !== repertoireFormat) throw new InvalidList(`list.format must be "${repertoireFormat}".`);
     if (typeof data.id !== "string" || !identifier.test(data.id)) throw new InvalidList("list.id must use lowercase letters, digits, and hyphens.");
-    if (typeof data.language !== "string" || !/^[a-z]{2,3}$/.test(data.language)) throw new InvalidList("list.language must be a language code such as id or en.");
+    if (typeof data.language !== "string" || !languageCode.test(data.language)) throw new InvalidList("list.language must be a language code such as id or en.");
     const name = text(data.name, "list.name", limits.name);
     if (data.songbooks !== undefined && (!Array.isArray(data.songbooks) || data.songbooks.length > limits.songbooks)) {
       throw new InvalidList(`list.songbooks must be a list of at most ${limits.songbooks} songbooks.`);
@@ -67,10 +68,15 @@ export function validateRepertoire(data) {
       });
       if (!parts.length) throw new InvalidList(`${path}.parts must name at least one part of Mass.`);
       if (song.book !== undefined && !books.has(song.book)) throw new InvalidList(`${path}.book must be the id of a songbook in list.songbooks.`);
+      if (song.language !== undefined && (typeof song.language !== "string" || !languageCode.test(song.language))) {
+        throw new InvalidList(`${path}.language must be a language code such as la for Latin or su for Sundanese.`);
+      }
       return {
         title: text(song.title, `${path}.title`, limits.title),
         book: song.book,
         number: song.number === undefined ? undefined : text(String(song.number), `${path}.number`, limits.number),
+        // A song in another language than the list, such as a Latin chant in an Indonesian list.
+        language: song.language === data.language ? undefined : song.language,
         parts,
         seasons: list(song.seasons, `${path}.seasons`, (season, at) => {
           if (!seasons.includes(season)) throw new InvalidList(`${at} must be one of ${seasons.join(", ")}.`);
@@ -101,6 +107,17 @@ export function songLabel(song, repertoire) {
   return `${song.title} (${book.short ?? book.id.toUpperCase()} ${song.number})`;
 }
 
+/** The language a song is sung in: its own, or else the list's. */
+export function songLanguage(song, repertoire) {
+  return song.language ?? repertoire.language;
+}
+
+/** The languages of a list's songs, the list's own first. */
+export function songLanguages(repertoire) {
+  if (!repertoire) return [];
+  return [...new Set([repertoire.language, ...repertoire.songs.map((song) => songLanguage(song, repertoire))])];
+}
+
 const strongSeasons = new Set(["ADVENT", "CHRISTMAS", "LENT", "EASTER_TRIDUUM", "EASTER"]);
 
 /**
@@ -108,8 +125,10 @@ const strongSeasons = new Set(["ADVENT", "CHRISTMAS", "LENT", "EASTER_TRIDUUM", 
  * Songs for the season or for any time follow, ranked by the themes they share with
  * the readings. The great seasons outweigh three shared themes, Ordinary Time two.
  * The order in the list breaks ties. `describe` explains a match by shared themes.
+ * Songs in the list's language come first, or in the language a plan prefers, as for a
+ * Latin or Sundanese Mass; the usual order applies among them, and other songs fill in.
  */
-export function suggestSongs(repertoire, part, { key, season, themes = [] }, limit = 5, describe) {
+export function suggestSongs(repertoire, part, { key, season, themes = [], language = repertoire?.language }, limit = 5, describe) {
   const scored = [];
   repertoire?.songs.forEach((song, index) => {
     if (!song.parts.includes(part)) return;
@@ -117,7 +136,8 @@ export function suggestSongs(repertoire, part, { key, season, themes = [] }, lim
     const forSeason = song.seasons.includes(season);
     if (!forCelebration && !forSeason && (song.celebrations.length || song.seasons.length)) return;
     const shared = song.themes.filter((theme) => themes.includes(theme));
-    const score = (forCelebration ? 100 : 0) + (forSeason ? (strongSeasons.has(season) ? 40 : 15) : 0) + Math.min(shared.length, 3) * 10;
+    const score = (language && songLanguage(song, repertoire) === language ? 1000 : 0)
+      + (forCelebration ? 100 : 0) + (forSeason ? (strongSeasons.has(season) ? 40 : 15) : 0) + Math.min(shared.length, 3) * 10;
     scored.push({ score, index, song, shared });
   });
   scored.sort((a, b) => b.score - a.score || a.index - b.index);

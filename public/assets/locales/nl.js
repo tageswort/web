@@ -160,6 +160,8 @@ export default {
     "plan.newsReason": "AI-ontwerp op basis van het nieuws van deze week ({outlet}). Controleer het en het bericht vóór gebruik.",
     "plan.newsLink": "Bericht lezen",
     "plan.newsHint": "Voorbeden op basis van het nieuws van deze week staan onder ‘Meer suggesties’.",
+    "plan.songLanguage": "Taal van de liederen",
+    "plan.songLanguageHint": "Liederen in de taal van de lijst komen eerst. Kies een andere, zoals Latijn, voor een mis in die taal. Liederen die u zelf hebt ingevuld, blijven staan.",
     "plan.suggest": "Meer suggesties",
     "plan.use": "Gebruiken",
     "plan.useNamed": "{name} gebruiken",

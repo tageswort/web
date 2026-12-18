@@ -160,6 +160,8 @@ export default {
     "plan.newsReason": "Borrador de IA a partir de las noticias de esta semana ({outlet}). Revíselo junto con la noticia antes de usarlo.",
     "plan.newsLink": "Leer la noticia",
     "plan.newsHint": "Las intenciones a partir de las noticias de esta semana están en «Más sugerencias».",
+    "plan.songLanguage": "Idioma de los cantos",
+    "plan.songLanguageHint": "Los cantos en el idioma de la lista aparecen primero. Elija otro, como el latín, para una misa en ese idioma. Los cantos que escribió usted se mantienen.",
     "plan.suggest": "Más sugerencias",
     "plan.use": "Usar",
     "plan.useNamed": "Usar {name}",

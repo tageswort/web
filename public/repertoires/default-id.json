@@ -700,8 +700,12 @@
       "title": "Salve Regina",
       "book": "ps",
       "number": "623",
+      "language": "la",
       "parts": [
         "closing"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
       ],
       "celebrations": [
         "MaryMotherOfGod",
@@ -720,8 +724,12 @@
       "title": "Regina Caeli",
       "book": "ps",
       "number": "624",
+      "language": "la",
       "parts": [
         "closing"
+      ],
+      "seasons": [
+        "EASTER"
       ],
       "celebrations": [
         "MaryMotherOfGod",
@@ -740,6 +748,7 @@
       "title": "Ave Maria",
       "book": "ps",
       "number": "625",
+      "language": "la",
       "parts": [
         "closing"
       ],
@@ -759,8 +768,12 @@
       "title": "Ave Regina Caelorum",
       "book": "ps",
       "number": "626",
+      "language": "la",
       "parts": [
         "closing"
+      ],
+      "seasons": [
+        "LENT"
       ],
       "celebrations": [
         "MaryMotherOfGod",
@@ -778,8 +791,13 @@
       "title": "Alma Redemptoris Mater",
       "book": "ps",
       "number": "627",
+      "language": "la",
       "parts": [
         "closing"
+      ],
+      "seasons": [
+        "ADVENT",
+        "CHRISTMAS"
       ],
       "celebrations": [
         "MaryMotherOfGod",

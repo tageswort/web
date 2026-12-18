@@ -160,6 +160,8 @@ export default {
     "plan.newsReason": "Bozza dell’IA dalle notizie di questa settimana ({outlet}). Verificala con l’articolo prima di usarla.",
     "plan.newsLink": "Leggi l’articolo",
     "plan.newsHint": "Le intenzioni tratte dalle notizie di questa settimana sono in «Altri suggerimenti».",
+    "plan.songLanguage": "Lingua dei canti",
+    "plan.songLanguageHint": "I canti nella lingua dell’elenco vengono prima. Scegline un’altra, come il latino, per una Messa in quella lingua. I canti che hai scritto tu restano.",
     "plan.suggest": "Altri suggerimenti",
     "plan.use": "Usa",
     "plan.useNamed": "Usa {name}",

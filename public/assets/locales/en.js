@@ -147,6 +147,8 @@ export default {
     "plan.newsReason": "AI draft from this week’s news ({outlet}). Check it and the report before use.",
     "plan.newsLink": "Read the report",
     "plan.newsHint": "Intentions drafted from this week’s news are under “Suggest more”.",
+    "plan.songLanguage": "Song language",
+    "plan.songLanguageHint": "Songs in the list's language come first. Choose another, such as Latin, for a Mass in that language. Songs you typed yourself stay.",
     "plan.suggest": "Suggest more",
     "plan.use": "Use this",
     "plan.useNamed": "Use {name}",

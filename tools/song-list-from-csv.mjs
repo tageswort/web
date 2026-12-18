@@ -47,6 +47,8 @@ export function songListFromCSV(text, { id, name, language, songbook = [] }) {
       title: cell(row, "title"),
       book: cell(row, "book") || undefined,
       number: cell(row, "number") || undefined,
+      // Only a language other than the list's is written, such as la for a Latin chant.
+      language: [cell(row, "language").toLowerCase()].find((code) => code && code !== language),
       parts: words(cell(row, "parts")),
       seasons: words(cell(row, "seasons").toUpperCase()),
       celebrations: words(cell(row, "celebrations")),

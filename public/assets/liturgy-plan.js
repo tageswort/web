@@ -1,10 +1,11 @@
-import { formatCitation, readingLabel } from "./citations.js?v=10";
-import { formatDate, language, t } from "./i18n.js?v=10";
-import { newsIntentions } from "./intentions.js?v=10";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=10";
-import { settings } from "./preferences.js?v=10";
-import { loadRepertoire, readingThemes } from "./songs.js?v=10";
-import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=10";
+import { formatCitation, readingLabel } from "./citations.js?v=11";
+import { formatDate, language, t } from "./i18n.js?v=11";
+import { newsIntentions } from "./intentions.js?v=11";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=11";
+import { settings } from "./preferences.js?v=11";
+import { songLabel, songLanguages } from "./repertoire.js?v=11";
+import { loadRepertoire, readingThemes } from "./songs.js?v=11";
+import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=11";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 
@@ -77,6 +78,42 @@ function editField(label, entry, save, { options, multiline = false } = {}) {
   return group;
 }
 
+function languageName(names, code) {
+  const name = names.of(code) ?? code;
+  return name.charAt(0).toLocaleUpperCase(language) + name.slice(1);
+}
+
+/** For a Mass in one language, such as Latin or Sundanese, when the song list has several. */
+function songLanguageField(context, draft, change) {
+  const names = new Intl.DisplayNames([language], { type: "language", fallback: "code" });
+  const group = node("div", "", "plan-field");
+  const caption = node("label", t("plan.songLanguage"));
+  const select = node("select");
+  select.dataset.songLanguage = "";
+  const [listLanguage] = context.songLanguages;
+  select.append(...context.songLanguages.map((code) => new Option(languageName(names, code), code)));
+  select.value = draft.songLanguage || listLanguage;
+  // The list's own language is the default and is saved as such.
+  select.addEventListener("change", () => change(select.value === listLanguage ? "" : select.value));
+  caption.append(select);
+  group.append(caption, node("p", t("plan.songLanguageHint"), "quiet"));
+  return group;
+}
+
+/** Songs taken from the list follow the new choice; titles typed by hand stay. */
+function refillMusic(music, options, listSongs) {
+  const fromList = (entry) => !entry.text.trim() || listSongs.has(entry.text);
+  const used = new Set(musicParts.map((key) => music[key]).filter((entry) => !fromList(entry)).map((entry) => entry.text));
+  for (const key of musicParts) {
+    const entry = music[key];
+    if (!fromList(entry)) continue;
+    const [text, reason] = options[key].find(([title]) => !used.has(title)) ?? [""];
+    entry.text = text;
+    entry.reason = reason;
+    used.add(text);
+  }
+}
+
 function readingFields(readings, draft, save) {
   const group = node("div", "", "plan-field");
   group.append(node("h4", t("plan.appointed")));
@@ -107,6 +144,8 @@ function makeContext({ profileId, calendar, day, event, sourceURL }, repertoire,
   if (["first_reading", "responsorial_psalm", "second_reading", "gospel"].some((key) => !event.readings[key])) return null;
   const readings = Object.fromEntries(citations.map(([key, value]) => [key, value.split("|").map((choice) => choice.trim())]));
   const { season } = day;
+  const suggest = (songLanguage) => liturgySuggestions(season, event, { repertoire, themes, news, songLanguage });
+  const suggestions = suggest();
   return {
     date: day.date,
     calendar: { id: profileId, label: calendar, source: sourceURL },
@@ -114,7 +153,10 @@ function makeContext({ profileId, calendar, day, event, sourceURL }, repertoire,
     readings,
     themes,
     news: Boolean(news?.world.length || news?.needs.length),
-    suggestions: liturgySuggestions(season, event, repertoire, undefined, themes, news),
+    suggestions,
+    songLanguages: songLanguages(repertoire),
+    listSongs: new Set(repertoire?.songs.map((song) => songLabel(song, repertoire)) ?? []),
+    musicFor: (songLanguage) => (songLanguage ? suggest(songLanguage).music : suggestions.music),
   };
 }
 
@@ -139,7 +181,9 @@ function draftMusic(suggested, saved = {}) {
 
 function makeDraft(context, saved) {
   const { readings, suggestions } = context;
+  const songLanguage = context.songLanguages.includes(saved?.songLanguage) ? saved.songLanguage : "";
   return {
+    songLanguage,
     service: draftEntry(saved?.service),
     ministers: draftEntry(saved?.ministers),
     readings: Object.fromEntries(Object.entries(readings).map(([key, choices]) => {
@@ -147,7 +191,7 @@ function makeDraft(context, saved) {
       return [key, choices.includes(prior) ? prior : choices[0]];
     })),
     reflection: draftEntry(saved?.reflection, suggestions.reflection),
-    music: draftMusic(suggestions.music, saved?.music),
+    music: draftMusic(context.musicFor(songLanguage), saved?.music),
     intentions: Object.fromEntries(intentionParts.map((key) => [key, draftEntry(saved?.intentions?.[key], suggestions.intentions[key])])),
   };
 }
@@ -261,7 +305,15 @@ function renderDraft(target, context, draft, saveDraft) {
   heading.tabIndex = -1;
   const field = (kind, key, multiline) =>
     editField(t(`plan.${key}`), draft[kind][key], save, { options: suggestions[kind][key], multiline });
-  const music = (key) => field("music", key, false);
+  const musicOptions = context.musicFor(draft.songLanguage);
+  const music = (key) => editField(t(`plan.${key}`), draft.music[key], save, { options: musicOptions[key] });
+  const changeSongLanguage = (value) => {
+    draft.songLanguage = value;
+    refillMusic(draft.music, context.musicFor(value), context.listSongs);
+    save();
+    renderDraft(target, context, draft, saveDraft);
+    target.querySelector("[data-song-language]")?.focus();
+  };
   const section = (title, ...children) => {
     const card = node("section", "", "card plan-fields");
     card.append(node("h3", title), ...children);
@@ -269,7 +321,8 @@ function renderDraft(target, context, draft, saveDraft) {
   };
   const parts = (key) => node("p", t(`plan.${key}`), "quiet");
   const liturgySections = [
-    section(t("plan.details"), editField(t("plan.parish"), draft.service, save), editField(t("plan.ministers"), draft.ministers, save, { multiline: true })),
+    section(t("plan.details"), editField(t("plan.parish"), draft.service, save), editField(t("plan.ministers"), draft.ministers, save, { multiline: true }),
+      ...(context.songLanguages.length > 1 ? [songLanguageField(context, draft, changeSongLanguage)] : [])),
     section(t("plan.introductory"), music("entrance"), parts("introductoryParts")),
     section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
       readingFields(readings, draft, save), parts("wordParts"),

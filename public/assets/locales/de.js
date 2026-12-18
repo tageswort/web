@@ -160,6 +160,8 @@ export default {
     "plan.newsReason": "KI-Entwurf aus den Nachrichten dieser Woche ({outlet}). Bitte vor der Verwendung mit der Meldung abgleichen.",
     "plan.newsLink": "Meldung lesen",
     "plan.newsHint": "Fürbitten aus den Nachrichten dieser Woche finden Sie unter „Weitere Vorschläge“.",
+    "plan.songLanguage": "Sprache der Lieder",
+    "plan.songLanguageHint": "Lieder in der Sprache der Liste kommen zuerst. Wählen Sie eine andere, etwa Latein, für eine Messe in dieser Sprache. Selbst eingetragene Lieder bleiben.",
     "plan.suggest": "Weitere Vorschläge",
     "plan.use": "Übernehmen",
     "plan.useNamed": "{name} übernehmen",

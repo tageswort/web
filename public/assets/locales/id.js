@@ -149,6 +149,8 @@ export default {
     "plan.newsReason": "Rancangan AI dari berita pekan ini ({outlet}). Periksa rancangan ini dan beritanya sebelum dipakai.",
     "plan.newsLink": "Baca beritanya",
     "plan.newsHint": "Ujud dari berita pekan ini ada di bawah “Usulan lain”.",
+    "plan.songLanguage": "Bahasa lagu",
+    "plan.songLanguageHint": "Lagu dalam bahasa daftar lagu didahulukan. Pilih bahasa lain, misalnya Latin atau Sunda, untuk Misa dalam bahasa itu. Lagu yang Anda ketik sendiri tetap.",
     "plan.suggest": "Usulan lain",
     "plan.use": "Pakai",
     "plan.useNamed": "Pakai {name}",

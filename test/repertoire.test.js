@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { repertoireFormat, seasons, songLabel, songParts, suggestSongs, themeVocabulary, validateRepertoire } from "../public/assets/repertoire.js";
+import { repertoireFormat, seasons, songLabel, songLanguages, songParts, suggestSongs, themeVocabulary, validateRepertoire } from "../public/assets/repertoire.js";
 import english from "../public/assets/locales/en.js";
 
 const folder = new URL("../public/repertoires/", import.meta.url);
@@ -87,17 +87,19 @@ test("the JSON schema matches the validator", () => {
   assert.deepEqual(song.properties.parts.items.enum, songParts);
   assert.deepEqual(song.properties.seasons.items.enum, seasons);
   assert.deepEqual(song.properties.themes.items.enum, themeVocabulary);
+  assert.equal(song.properties.language.pattern, "^[a-z]{2,3}$");
   assert.equal(song.additionalProperties, false);
 });
 
 test("a spreadsheet becomes a song list", async () => {
   const { songListFromCSV, parseCSV } = await import("../tools/song-list-from-csv.mjs");
   assert.deepEqual(parseCSV('a,"b, ""c"""\r\n1,2\n'), [["a", 'b, "c"'], ["1", "2"]]);
-  const csv = "approved,book,number,title,parts,seasons,celebrations,themes,note\nyes,ps,442,O Datanglah Imanuel,entrance closing,advent,,Waiting hope,\n,ps,1,Not approved,entrance,,,,\nYES,ps,451,Malam Kudus,communion,CHRISTMAS,Christmas,,Dear to many\n";
+  const csv = "approved,book,number,title,parts,seasons,celebrations,themes,note,language\nyes,ps,442,O Datanglah Imanuel,entrance closing,advent,,Waiting hope,,id\n,ps,1,Not approved,entrance,,,,,\nYES,ps,451,Malam Kudus,communion,CHRISTMAS,Christmas,,Dear to many,\nyes,ps,623,Salve Regina,closing,,,mary,,LA\n";
   const list = songListFromCSV(csv, { id: "kki-test", name: "KKI", language: "id", songbook: ["ps=Puji Syukur=PS"] });
   assert.deepEqual(list.songs, [
     { title: "O Datanglah Imanuel", book: "ps", number: "442", parts: ["entrance", "closing"], seasons: ["ADVENT"], themes: ["waiting", "hope"] },
     { title: "Malam Kudus", book: "ps", number: "451", parts: ["communion"], seasons: ["CHRISTMAS"], celebrations: ["Christmas"], note: "Dear to many" },
+    { title: "Salve Regina", book: "ps", number: "623", language: "la", parts: ["closing"], themes: ["mary"] },
   ]);
   assert.throws(() => songListFromCSV("title,parts\nX,psalm\n", { id: "x", name: "X", language: "en" }), /must be one of/);
 });
@@ -141,4 +143,34 @@ test("every Sunday and feast of the calendars has themes for its readings", () =
       if (sunday) assert.ok(data.celebrations[main.key]?.[day.sunday_cycle], `${day.date} ${main.key}`);
     }
   }
+});
+
+test("a song can be in another language than its list, and a plan can prefer that language", () => {
+  const songs = [
+    { title: "Gaudete", language: "la", parts: ["entrance"], seasons: ["ADVENT"] },
+    { title: "Wake, O Wake", parts: ["entrance"], celebrations: ["Advent3"] },
+    { title: "Rorate caeli", language: "la", parts: ["entrance"], seasons: ["ADVENT"], themes: ["waiting"] },
+    { title: "Pupuji", language: "su", parts: ["entrance"] },
+    { title: "Easter only", language: "la", parts: ["entrance"], seasons: ["EASTER"] },
+    { title: "Same language", language: "en", parts: ["closing"] },
+    { title: "Any time hymn", parts: ["entrance"] },
+  ];
+  const { repertoire } = validateRepertoire({ ...base, songs });
+  assert.equal(repertoire.songs[5].language, undefined, "the list's own language isn't repeated");
+  assert.deepEqual(songLanguages(repertoire), ["en", "la", "su"]);
+  assert.equal(songLanguages(null).length, 0);
+  const day = { key: "Advent3", season: "ADVENT", themes: ["waiting"] };
+  const titles = (options) => suggestSongs(repertoire, "entrance", { ...day, ...options }).map(([title]) => title);
+  assert.deepEqual(titles({}), ["Wake, O Wake", "Any time hymn", "Rorate caeli", "Gaudete", "Pupuji"], "the list's language first");
+  assert.deepEqual(titles({ language: "la" }), ["Rorate caeli", "Gaudete", "Wake, O Wake", "Pupuji", "Any time hymn"], "Latin first, but never out of season");
+  assert.deepEqual(titles({ language: "su" })[0], "Pupuji");
+  for (const language of ["latin", "LA", 7, ""]) {
+    assert.match(validateRepertoire({ ...base, songs: [{ title: "X", language, parts: ["entrance"] }] }).error, /language code/);
+  }
+});
+
+test("built-in lists mark songs in another language", () => {
+  const latin = (name) => read(name).songs.filter((song) => song.language === "la").map((song) => song.title);
+  assert.deepEqual(latin("default-id.json"), ["Salve Regina", "Regina Caeli", "Ave Maria", "Ave Regina Caelorum", "Alma Redemptoris Mater"]);
+  assert.deepEqual(latin("default-nl.json"), ["Ubi caritas", "Adoro te devote"]);
 });

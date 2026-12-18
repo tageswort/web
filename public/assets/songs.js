@@ -1,6 +1,6 @@
-import { language } from "./i18n.js?v=10";
-import { validateRepertoire } from "./repertoire.js?v=10";
-import { importedListKey, readLocal } from "./storage.js?v=10";
+import { language } from "./i18n.js?v=11";
+import { validateRepertoire } from "./repertoire.js?v=11";
+import { importedListKey, readLocal } from "./storage.js?v=11";
 
 const downloads = new Map();
 
