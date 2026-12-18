@@ -17,6 +17,9 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlsplit
 
 YEAR = 365 * 24 * 60 * 60
+# Data files change with a release, a new reflection, or a news run. Ten minutes lets
+# Cloudflare answer most requests while every change still arrives within ten minutes.
+DATA = "public, max-age=600"
 
 
 def account_origin(directory, cache={}):
@@ -50,6 +53,9 @@ def cache_control(path, query, status):
         return "public, max-age=86400"
     if path.startswith("/api/reflections/"):
         return "public, max-age=3600"
+    if path.endswith(".json"):
+        return DATA
+    # Pages always come fresh, so a release and a sign-in show the current page.
     return "no-cache"
 
 

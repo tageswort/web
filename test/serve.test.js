@@ -15,6 +15,8 @@ before(async () => {
   for (const folder of ["api/reflections", "assets", ".git"]) mkdirSync(join(site, folder), { recursive: true });
   writeFileSync(join(site, "index.html"), "<!doctype html><title>Tageswort</title>");
   writeFileSync(join(site, "assets/site.js"), "export {};");
+  mkdirSync(join(site, "novenas"), { recursive: true });
+  writeFileSync(join(site, "novenas/index.json"), "{}");
   writeFileSync(join(site, ".git/HEAD"), "secret");
   writeFileSync(join(site, ".env"), "secret");
   writeFileSync(join(site, "api/account.json"), JSON.stringify({ url: "https://example.supabase.co", key: "k", providers: ["google"] }));
@@ -47,6 +49,15 @@ test("versioned assets are cached for a year", async () => {
   assert.match(versioned.headers.get("cache-control"), /max-age=31536000, immutable/);
   const plain = await fetch(`${base}/assets/site.js`);
   assert.equal(plain.headers.get("cache-control"), "public, max-age=86400");
+});
+
+test("data files may be kept for ten minutes, pages not at all", async () => {
+  for (const path of ["/api/account.json", "/novenas/index.json"]) {
+    const response = await fetch(base + path);
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get("cache-control"), "public, max-age=600", path);
+  }
+  assert.equal((await fetch(`${base}/`)).headers.get("cache-control"), "no-cache");
 });
 
 test("directories, hidden files and other folders stay private", async () => {
