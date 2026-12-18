@@ -1,9 +1,9 @@
-import { dateKey } from "./calendar.js?v=16";
-import { formatCitation } from "./citations.js?v=16";
-import { language, locale, t } from "./i18n.js?v=16";
-import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=16";
-import { settings } from "./preferences.js?v=16";
-import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=16";
+import { dateKey } from "./calendar.js?v=17";
+import { formatCitation } from "./citations.js?v=17";
+import { language, locale, t } from "./i18n.js?v=17";
+import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=17";
+import { settings } from "./preferences.js?v=17";
+import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=17";
 
 const { mysteries, novena: days, prayers } = locale;
 const byId = (id) => document.getElementById(id);
@@ -253,18 +253,24 @@ export function initRosary() {
     writeLocal(rosaryKey, { group, progress });
     render();
   }
+  /** Moves to another step. A new prayer begins on the screen, also after a long one; a repeated one stays where it is. */
+  function move(index) {
+    const previous = byId("rosary-title").textContent;
+    progress[group] = index;
+    save();
+    const start = byId("rosary-step");
+    if (byId("rosary-title").textContent !== previous && start.getBoundingClientRect().top < 0) start.closest("article").scrollIntoView({ block: "start" });
+  }
   picker.addEventListener("change", () => { group = picker.value; save(); });
   byId("rosary-today").addEventListener("click", () => { group = todayMysteries(); save(); });
   byId("rosary-back").addEventListener("click", () => {
-    progress[group] = Math.max(0, currentStep(stepsFor(group)) - 1);
-    save();
+    move(Math.max(0, currentStep(stepsFor(group)) - 1));
   });
   byId("rosary-next").addEventListener("click", () => {
     const steps = stepsFor(group);
-    progress[group] = Math.min(steps.length, currentStep(steps) + 1);
-    save();
+    move(Math.min(steps.length, currentStep(steps) + 1));
   });
-  byId("rosary-reset").addEventListener("click", () => { progress[group] = 0; save(); });
+  byId("rosary-reset").addEventListener("click", () => move(0));
   byId("rosary-links").replaceChildren(...locale.rosaryLinks.flatMap(([text, url], index) => {
     const link = document.createElement("a");
     link.href = url;

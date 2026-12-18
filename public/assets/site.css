@@ -158,6 +158,10 @@ button:disabled { opacity: 0.48; cursor: default; }
 .reading-text summary { cursor: pointer; color: var(--accent); }
 .reading-verses { margin: 0.6rem 0; line-height: 1.7; }
 .reading-verses sup { color: var(--muted); font-size: 0.7em; margin-right: 0.1em; }
+.link-settings { display: grid; gap: 0.6rem; justify-items: start; padding: 0.9rem 1rem; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 0.5rem; background: var(--paper); }
+.link-settings[hidden] { display: none; }
+.link-settings p { margin: 0; }
+.prayer-card { scroll-margin-top: 0.75rem; }
 .save-notice { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; padding: 0.8rem 1.25rem; border-top: 3px solid var(--accent); background: var(--card); }
 .save-notice[hidden] { display: none; }
 .save-notice p { margin: 0; max-width: 42rem; }

@@ -1,15 +1,15 @@
-import { formatCitation, readingLabel } from "./citations.js?v=16";
-import { formatDate, language, locale, t } from "./i18n.js?v=16";
-import { feedbackLink } from "./feedback.js?v=16";
-import { newsIntentions, validSource } from "./intentions.js?v=16";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=16";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=16";
-import { songIndex, songProblems } from "./plan-check.js?v=16";
-import { settings } from "./preferences.js?v=16";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=16";
-import { songLabel, songLanguages } from "./repertoire.js?v=16";
-import { loadRepertoire, readingThemes } from "./songs.js?v=16";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=16";
+import { formatCitation, readingLabel } from "./citations.js?v=17";
+import { formatDate, language, locale, t } from "./i18n.js?v=17";
+import { feedbackLink } from "./feedback.js?v=17";
+import { newsIntentions, validSource } from "./intentions.js?v=17";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=17";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=17";
+import { songIndex, songProblems } from "./plan-check.js?v=17";
+import { settings } from "./preferences.js?v=17";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=17";
+import { songLabel, songLanguages } from "./repertoire.js?v=17";
+import { loadRepertoire, readingThemes } from "./songs.js?v=17";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=17";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 
@@ -104,6 +104,18 @@ function editField(label, entry, save, { options, multiline = false, name, repor
       input.focus();
     }, report));
   }
+  // Takes over what another tab or device wrote. The cursor and the selection stay where they are.
+  group.takeOver = (next) => {
+    for (const key of Object.keys(entry)) delete entry[key];
+    Object.assign(entry, next);
+    if (input.value !== entry.text) {
+      const isActive = document.activeElement === input;
+      const { selectionStart, selectionEnd } = input;
+      input.value = entry.text;
+      if (isActive) input.setSelectionRange(selectionStart, selectionEnd);
+    }
+    origin.update();
+  };
   return group;
 }
 
@@ -308,7 +320,9 @@ function printPlan(plan) {
 
 function shareControls(getPlan, { review, acknowledged, acknowledge, focusField, massNumber }) {
   const card = node("section", "", "card plan-fields");
-  card.append(node("h3", t("plan.share")));
+  // Far from the heading, so it says again which Mass is about to be shared.
+  const subject = node("p", "", "quiet plan-subject");
+  card.append(node("h3", t("plan.share")), subject);
   const check = node("div", "", "plan-check");
   check.hidden = true;
   // Quiet unless something needs a look; notes the team has seen don't come back.
@@ -352,7 +366,10 @@ function shareControls(getPlan, { review, acknowledged, acknowledge, focusField,
   address.type = "email";
   address.required = true;
   const recipientLabel = node("label", t("plan.address"));
-  recipientLabel.append(address);
+  const addressHint = node("span", t("plan.addressHint"), "quiet");
+  addressHint.id = "plan-address-hint";
+  address.setAttribute("aria-describedby", addressHint.id);
+  recipientLabel.append(address, addressHint);
   const message = node("textarea");
   message.readOnly = true;
   message.rows = 6;
@@ -362,9 +379,11 @@ function shareControls(getPlan, { review, acknowledged, acknowledge, focusField,
   compose.type = "submit";
   const prepareMessage = () => {
     const { title, meta, sections } = planForSharing(getPlan());
+    subject.textContent = `${title} · ${meta}`;
     message.value = [title, meta, "", ...sections.flatMap(([heading, lines]) => [heading, ...lines, ""])].join("\n");
   };
   email.addEventListener("toggle", prepareMessage);
+  prepareMessage();
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     guard(() => {
@@ -400,13 +419,21 @@ function renderDraft(target, context, draft, saveDraft, massNumber) {
   };
   const heading = node("h2", t("plan.title"));
   heading.tabIndex = -1;
+  const occasion = node("p", `${formatDate(context.date)} · ${context.celebration.name}`, "quiet plan-occasion");
+  const fields = [];
+  const edit = (kind, key, label, options) => {
+    const entry = key ? draft[kind][key] : draft[kind];
+    const group = editField(label, entry, save, { name: key ? `${kind}.${key}` : kind, ...options });
+    fields.push((next) => group.takeOver(key ? next[kind][key] : next[kind]));
+    return group;
+  };
   const about = { date: context.date, calendar: context.calendar.label };
   // A news draft can be reported on its own, with the report it came from.
   const reportNews = (text, url) => feedbackLink({ ...about, topic: t("feedback.intention"), quote: `${text}\n${url}` });
   const field = (kind, key, multiline) =>
-    editField(t(`plan.${key}`), draft[kind][key], save, { options: suggestions[kind][key], multiline, report: kind === "intentions" ? reportNews : undefined });
+    edit(kind, key, t(`plan.${key}`), { options: suggestions[kind][key], multiline, report: kind === "intentions" ? reportNews : undefined });
   const musicOptions = context.musicFor(draft.songLanguage);
-  const music = (key) => editField(t(`plan.${key}`), draft.music[key], save, { options: musicOptions[key], name: `music.${key}` });
+  const music = (key) => edit("music", key, t(`plan.${key}`), { options: musicOptions[key] });
   const changeSongLanguage = (value) => {
     draft.songLanguage = value;
     refillMusic(draft.music, context.musicFor(value), context.listSongs);
@@ -421,12 +448,12 @@ function renderDraft(target, context, draft, saveDraft, massNumber) {
   };
   const parts = (key) => node("p", t(`plan.${key}`), "quiet");
   const liturgySections = [
-    section(t("plan.details"), editField(t("plan.parish"), draft.service, save, { name: "service" }), editField(t("plan.ministers"), draft.ministers, save, { multiline: true }),
+    section(t("plan.details"), edit("service", null, t("plan.parish")), edit("ministers", null, t("plan.ministers"), { multiline: true }),
       ...(context.songLanguages.length > 1 ? [songLanguageField(context, draft, changeSongLanguage)] : [])),
     section(t("plan.introductory"), music("entrance"), parts("introductoryParts")),
     section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
       readingFields(readings, draft, save), parts("wordParts"),
-      editField(t("plan.reflection"), draft.reflection, save, { options: suggestions.reflection, multiline: true, name: "reflection" })),
+      edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true })),
     section(t("plan.faithful"), ...(context.news ? [node("p", t("plan.newsHint"), "quiet")] : []),
       ...intentionParts.map((key) => field("intentions", key, true))),
     section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),
@@ -438,8 +465,18 @@ function renderDraft(target, context, draft, saveDraft, massNumber) {
     quote: [context.celebration.name, context.themes.length && `${t("plan.themes")}: ${themeNames(context.themes).join(", ")}`,
       ...musicParts.map((key) => draft.music[key].text.trim() && `${t(`plan.${key}`)}: ${draft.music[key].text.trim()}`)].filter(Boolean).join("\n"),
   }, t("feedback.draft")));
-  target.replaceChildren(heading, ...liturgySections, sharing.card, report);
-  return heading;
+  target.replaceChildren(heading, occasion, ...liturgySections, sharing.card, report);
+  return {
+    heading,
+    /** Updates the fields in place, or returns false when the plan has to be drawn again. */
+    takeOver(next) {
+      if (next.songLanguage !== draft.songLanguage || JSON.stringify(next.readings) !== JSON.stringify(draft.readings)) return false;
+      draft.acknowledged = next.acknowledged;
+      for (const field of fields) field(next);
+      sharing.prepareMessage();
+      return true;
+    },
+  };
 }
 
 async function loadNews({ profileId, day }) {
@@ -474,6 +511,8 @@ export function initLiturgyPlan(section) {
   };
   const masses = () => massesOf(first, [...storedKeys(), ...visitDrafts.keys()], read);
   const massNumber = () => masses().indexOf(key) + 1;
+  // The plan on the screen: its key, its heading, and how it takes over another version.
+  let shown;
   const massLabel = (mass, index) => [t("plan.mass", { number: index + 1 }), read(mass)?.service?.text?.trim()].filter(Boolean).join(" · ");
 
   // After a reload the Mass that was open comes back, so an edit doesn't land in another one.
@@ -547,14 +586,18 @@ export function initLiturgyPlan(section) {
     if (!stored) writeLocal(draftKey, draft, { modified: null });
     const save = () => {
       writeLocal(draftKey, draft);
-      // The choice of Masses shows the parish and time as they are typed.
-      const choice = tools.querySelector('.mass-choices [aria-pressed="true"]');
-      if (choice) choice.textContent = massLabel(draftKey, massNumber() - 1);
+      labelMasses();
     };
-    const heading = renderDraft(target, context, draft, save, massNumber);
+    shown = { key: draftKey, ...renderDraft(target, context, draft, save, massNumber) };
     showMasses();
     generate.textContent = t("liturgy.open");
-    if (focus) heading.focus();
+    if (focus) shown.heading.focus();
+  }
+
+  /** The choice of Masses shows the parish and time as they are typed. */
+  function labelMasses() {
+    const choice = tools.querySelector('.mass-choices [aria-pressed="true"]');
+    if (choice) choice.textContent = massLabel(key, massNumber() - 1);
   }
 
   generate.addEventListener("click", () => {
@@ -564,6 +607,7 @@ export function initLiturgyPlan(section) {
   });
   function showSelection() {
     target.replaceChildren();
+    shown = undefined;
     tools.hidden = true;
     generate.disabled = !context;
     generate.textContent = t("liturgy.generate");
@@ -573,6 +617,11 @@ export function initLiturgyPlan(section) {
     if (source === "user" || !changed.startsWith(planPrefix)) return;
     // An edit that still waits to be saved is newer than what another tab or device wrote.
     if (unsavedKeys().includes(changed)) return;
+    const stored = readLocal(changed, null);
+    if (context && changed === key && shown?.key === key && stored && !stored.removed && shown.takeOver(makeDraft(context, stored))) {
+      labelMasses();
+      return;
+    }
     visitDrafts.delete(changed);
     if (!context || !isMassOf(first, changed)) return;
     if (!masses().includes(key)) openMass(first);
@@ -580,7 +629,14 @@ export function initLiturgyPlan(section) {
       if (!tools.hidden) showMasses();
       return;
     }
+    // Drawing the plan again would lose the field someone is typing in.
+    const { dataset: { planField } = {}, selectionStart, selectionEnd } = target.contains(document.activeElement) ? document.activeElement : {};
     showSelection();
+    const field = planField && target.querySelector(`[data-plan-field="${planField}"]`);
+    if (field) {
+      field.focus({ preventScroll: true });
+      field.setSelectionRange(selectionStart, selectionEnd);
+    }
   });
   let current = 0;
   return async (selection) => {

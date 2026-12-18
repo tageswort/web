@@ -1,8 +1,8 @@
-import { bibleEditions, editionChoices } from "./bible-text.js?v=16";
-import { chooseLanguage, language, languages, t } from "./i18n.js?v=16";
-import { browserProfile, profileLabel, profiles } from "./profiles.js?v=16";
-import { hostedLists } from "./songs.js?v=16";
-import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=16";
+import { bibleEditions, editionChoices } from "./bible-text.js?v=17";
+import { chooseLanguage, language, languages, t } from "./i18n.js?v=17";
+import { browserProfile, profileLabel, profiles } from "./profiles.js?v=17";
+import { hostedLists } from "./songs.js?v=17";
+import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=17";
 
 let visitSettings;
 
@@ -23,17 +23,37 @@ if ((linkedProfile || linkedLanguage || linkedRepertoire) && !readLocal(settings
   }, { modified: null });
 }
 
+/** The settings in use: the reader's own, with those of a community link on top while it is in the address. */
 export function settings() {
   if (visitSettings) return visitSettings;
+  const own = ownSettings();
+  return {
+    ...own,
+    profile: linked("calendar", profiles) ?? own.profile,
+    language: linked("lang", languages) ?? own.language,
+    repertoire: linked("repertoire") ?? own.repertoire,
+  };
+}
+
+function ownSettings() {
   const saved = readLocal(settingsKey, {});
   return {
-    profile: linked("calendar", profiles) ?? (Object.hasOwn(profiles, saved.profile) ? saved.profile : browserProfile()),
+    profile: Object.hasOwn(profiles, saved.profile) ? saved.profile : browserProfile(),
     appearance: ["system", "light", "dark"].includes(saved.appearance) ? saved.appearance : "system",
     language: Object.hasOwn(languages, saved.language ?? "") ? saved.language : "system",
-    repertoire: linked("repertoire") ?? (typeof saved.repertoire === "string" ? saved.repertoire : "default"),
+    repertoire: typeof saved.repertoire === "string" ? saved.repertoire : "default",
     // The Bible text for the readings: a translation in the reader's language if there is one.
     bible: saved.bible === "none" || Object.hasOwn(bibleEditions, saved.bible ?? "") ? saved.bible : editionChoices(language).preferred,
   };
+}
+
+const pageLanguage = (choice) => chooseLanguage(null, choice, navigator.languages);
+
+/** Whether the link in the address shows something else than the reader's own settings would. */
+function isVisit() {
+  const own = ownSettings();
+  const current = settings();
+  return current.profile !== own.profile || current.repertoire !== own.repertoire || pageLanguage(current.language) !== pageLanguage(own.language);
 }
 
 export function populateProfiles(select, profile) {
@@ -56,7 +76,9 @@ export function initSettings(onChange) {
     option.lang = code;
     languageField.add(option);
   }
+  const linkNotice = document.querySelector("[data-link-settings]");
   function show(current) {
+    linkNotice.hidden = Boolean(visitSettings) || !isVisit();
     populateProfiles(profileField, current.profile);
     appearanceField.value = current.appearance;
     bibleField.value = current.bible;
@@ -78,11 +100,25 @@ export function initSettings(onChange) {
   }
   const shareField = document.querySelector("[data-share-link]");
   const shareStatus = document.querySelector("[data-share-status]");
-  document.querySelector("[data-share-copy]").addEventListener("click", () => {
+  document.querySelector("[data-share-copy]").addEventListener("click", async () => {
+    shareStatus.textContent = "";
     shareField.select();
-    navigator.clipboard?.writeText(shareField.value).then(() => { shareStatus.textContent = t("settings.copied"); }, () => {});
+    // A browser can refuse the clipboard; then the selected link is there to copy by hand.
+    const copied = navigator.clipboard ? await navigator.clipboard.writeText(shareField.value).then(() => true, () => false) : false;
+    shareStatus.textContent = t(copied ? "settings.copied" : "settings.copyFailed");
   });
+  // Someone with settings of their own who opened a community link keeps its view until they decide.
+  const visiting = isVisit();
   show(settings());
+  linkNotice.querySelector("button").addEventListener("click", () => {
+    const own = ownSettings();
+    visitSettings = own;
+    openPage(own, true);
+    visitSettings = undefined;
+    show(own);
+    onChange(own);
+    form.elements.profile.focus();
+  });
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -97,7 +133,11 @@ export function initSettings(onChange) {
   onStorageChange(({ key, source }) => {
     if (key !== settingsKey || source === "user") return;
     visitSettings = undefined;
-    const next = settings();
+    if (visiting && isVisit()) {
+      show(settings());
+      return;
+    }
+    const next = ownSettings();
     show(next);
     onChange(next);
     openPage(next, true);
@@ -109,7 +149,7 @@ export function initSettings(onChange) {
  * Saved settings replace those of a community link, so the link leaves the address.
  */
 function openPage({ language: choice, profile, repertoire }, saved) {
-  const next = chooseLanguage(null, choice, navigator.languages);
+  const next = pageLanguage(choice);
   const url = new URL(location.href);
   url.searchParams.delete("lang");
   url.searchParams.delete("calendar");

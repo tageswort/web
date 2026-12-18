@@ -1,10 +1,10 @@
-import { bibleEditions, loadPassage } from "./bible-text.js?v=16";
-import { formatAlternatives, formatCitation, readingLabel } from "./citations.js?v=16";
-import { formatDate, language, t } from "./i18n.js?v=16";
-import { initLiturgyPlan } from "./liturgy-plan.js?v=16";
-import { populateProfiles, settings } from "./preferences.js?v=16";
-import { profileLabel, profiles } from "./profiles.js?v=16";
-import { loadBibleIndex } from "./references.js?v=16";
+import { bibleEditions, loadPassage } from "./bible-text.js?v=17";
+import { formatAlternatives, formatCitation, readingLabel } from "./citations.js?v=17";
+import { formatDate, language, t } from "./i18n.js?v=17";
+import { initLiturgyPlan } from "./liturgy-plan.js?v=17";
+import { populateProfiles, settings } from "./preferences.js?v=17";
+import { profileLabel, profiles } from "./profiles.js?v=17";
+import { loadBibleIndex } from "./references.js?v=17";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -116,60 +116,81 @@ function onlineReadings(profileId, date) {
   return link(t("readings.at", { publisher: profile.publisher }), profile.online);
 }
 
-let bookCodes;
-function codes() {
-  bookCodes ??= loadBibleIndex().then((index) => (index ? Object.fromEntries(index.books.map((book) => [book.name, book.id])) : null));
-  return bookCodes;
+async function bookCodes() {
+  const index = await loadBibleIndex();
+  if (!index) throw new Error("The Bible index couldn't be loaded");
+  return Object.fromEntries(index.books.map((book) => [book.name, book.id]));
 }
 
 /** "Read the text" under a reading, loaded when opened, in the translation chosen in Settings. */
-function readingText(citation) {
+function readingText(citation, name) {
   const edition = settings().bible;
   if (!Object.hasOwn(bibleEditions, edition)) return null;
   const box = element("details", "", "reading-text");
-  box.append(element("summary", t("readings.text")));
-  let loaded = false;
-  box.addEventListener("toggle", async () => {
-    if (!box.open || loaded) return;
-    loaded = true;
-    const status = element("p", t("readings.loading"), "quiet");
-    box.append(status);
-    const books = await codes();
-    const alternatives = citation.split("|").map((part) => part.trim());
-    const blocks = [];
-    for (const alternative of alternatives) {
-      if (alternatives.length > 1) blocks.push(element("h4", formatCitation(alternative)));
-      const verses = books && await loadPassage(edition, alternative, books);
-      if (!verses) {
-        blocks.push(element("p", t("readings.textMissing"), "quiet"));
-        continue;
-      }
-      const text = element("p", "", "reading-verses");
-      text.lang = bibleEditions[edition].language;
-      let previous;
-      for (const verse of verses) {
-        // A reading that continues into the next chapter shows where it does, and skipped verses show as a gap.
-        const newChapter = previous && verse.chapter !== previous.chapter;
-        if (!newChapter && verse.skipped) text.append("… ");
-        text.append(element("sup", newChapter ? `${verse.chapter}:${verse.verse}` : String(verse.verse)), ` ${verse.text} `);
-        previous = verse;
-      }
-      blocks.push(text);
+  const summary = element("summary", t("readings.text"));
+  // A day can have many of these, so the name says which reading each one opens.
+  summary.setAttribute("aria-label", `${t("readings.text")}: ${name}`);
+  const content = element("div");
+  content.setAttribute("aria-live", "polite");
+  box.append(summary, content);
+  let state = "closed";
+  async function load() {
+    if (state === "loading" || state === "shown") return;
+    state = "loading";
+    content.replaceChildren(element("p", t("readings.loading"), "quiet"));
+    try {
+      content.replaceChildren(...await passages(citation, edition));
+      state = "shown";
+    } catch {
+      // Without a connection the text may well exist, so this isn't the message for a missing passage.
+      state = "failed";
+      const again = element("button", t("save.retry"), "secondary");
+      again.type = "button";
+      again.addEventListener("click", load);
+      content.replaceChildren(element("p", t("readings.textFailed"), "quiet"), again);
+      window.addEventListener("online", () => { if (box.open) load(); }, { once: true });
     }
-    const info = bibleEditions[edition];
-    blocks.push(element("p", t(info.vulgate ? "readings.textSourceVulgate" : "readings.textSource", { edition: info.name, license: t("readings.publicDomain") }), "quiet"));
-    status.replaceWith(...blocks);
-  });
+  }
+  box.addEventListener("toggle", () => { if (box.open) load(); });
   return box;
 }
 
-function appendCitations(parent, readings) {
+async function passages(citation, edition) {
+  const books = await bookCodes();
+  const alternatives = citation.split("|").map((part) => part.trim());
+  const blocks = [];
+  for (const alternative of alternatives) {
+    if (alternatives.length > 1) blocks.push(element("h4", formatCitation(alternative)));
+    const verses = await loadPassage(edition, alternative, books);
+    if (!verses) {
+      blocks.push(element("p", t("readings.textMissing"), "quiet"));
+      continue;
+    }
+    const text = element("p", "", "reading-verses");
+    text.lang = bibleEditions[edition].language;
+    let previous;
+    for (const verse of verses) {
+      // A reading that continues into the next chapter shows where it does, and skipped verses show as a gap.
+      const newChapter = previous && verse.chapter !== previous.chapter;
+      if (!newChapter && verse.skipped) text.append("… ");
+      text.append(element("sup", newChapter ? `${verse.chapter}:${verse.verse}` : String(verse.verse)), ` ${verse.text} `);
+      previous = verse;
+    }
+    blocks.push(text);
+  }
+  const info = bibleEditions[edition];
+  blocks.push(element("p", t(info.vulgate ? "readings.textSourceVulgate" : "readings.textSource", { edition: info.name, license: t("readings.publicDomain") }), "quiet"));
+  return blocks;
+}
+
+/** `place` names the celebration or Mass the readings belong to, where a day has several. */
+function appendCitations(parent, readings, place = []) {
   const list = element("dl", "", "readings");
   for (const [label, citation] of Object.entries(readings)) {
     if (typeof citation !== "string") continue;
     const row = element("div");
     const cited = element("dd", formatAlternatives(citation));
-    const text = readingText(citation);
+    const text = readingText(citation, [readingLabel(label), formatAlternatives(citation), ...place].join(", "));
     if (text) cited.append(text);
     row.append(element("dt", readingLabel(label)), cited);
     list.append(row);
@@ -179,17 +200,17 @@ function appendCitations(parent, readings) {
     if (!entries || typeof entries !== "object") continue;
     const group = element("div", "", "reading-group");
     group.append(element("h3", readingLabel(label)));
-    appendCitations(group, entries);
+    appendCitations(group, entries, [readingLabel(label), ...place]);
     parent.append(group);
   }
 }
 
-function eventCard(event, title) {
+function eventCard(event, title, isOneOfSeveral) {
   const card = element("article", "", "card");
   const heading = element("h2", title || event.title);
   if (!title) heading.lang = event.titleLanguage;
   card.append(heading);
-  if (event.readings) appendCitations(card, event.readings);
+  if (event.readings) appendCitations(card, event.readings, isOneOfSeveral ? [event.title] : []);
   else card.append(element("p", t("readings.none"), "quiet"));
   return card;
 }
@@ -208,7 +229,18 @@ function onlineCard(profileId, date, firstSunday, onBrowse) {
   return card;
 }
 
-export function initCalendar(section, forService) {
+/** A date from an address such as #readings/2026-12-25, or undefined. */
+export function addressDate(text) {
+  const time = /^\d{4}-\d{2}-\d{2}$/.test(text ?? "") ? new Date(`${text}T00:00:00Z`) : undefined;
+  return time && Number.isFinite(time.getTime()) && time.toISOString().slice(0, 10) === text ? text : undefined;
+}
+
+/**
+ * Shows the readings or the Liturgy Helper for a date. Without a choice by the reader the view
+ * follows the day or the coming Sunday; a chosen date stays and stands in the address, so a
+ * reload or a shared link opens it again.
+ */
+export function initCalendar(section, forService, startDate) {
   // Both views follow the calendar in Settings.
   const selector = section.querySelector("[data-profile]");
   const note = section.querySelector("[data-calendar-note]");
@@ -219,10 +251,20 @@ export function initCalendar(section, forService) {
   const setLiturgy = forService && initLiturgyPlan(section);
   let current = 0;
 
-  const chooseDate = (value) => {
+  const usualDate = () => (forService ? sundayFrom(dateKey()) : dateKey());
+  let isChosen = false;
+  let failed = false;
+  function setAddress() {
+    if (location.hash.slice(1).split("/")[0] !== section.id) return;
+    const address = `#${section.id}${isChosen && input.value ? `/${input.value}` : ""}`;
+    if (location.hash !== address) history.replaceState(null, "", address);
+  }
+  function chooseDate(value, stay = value !== usualDate()) {
     input.value = value;
+    isChosen = stay;
+    setAddress();
     render();
-  };
+  }
   async function render() {
     const version = ++current;
     const profileId = selector?.value ?? profile;
@@ -244,6 +286,7 @@ export function initCalendar(section, forService) {
     result.replaceChildren(element("p", t("readings.loading"), "quiet"));
     const [service, week] = await Promise.allSettled([serviceDay, sundayDay]);
     if (version !== current) return;
+    failed = service.status === "rejected";
 
     const sundayEvent = primaryEvent(week.value?.day);
     if (sundayEvent) showCelebration(celebration, sundayEvent, sunday);
@@ -262,7 +305,7 @@ export function initCalendar(section, forService) {
     const source = element("p", "", "quiet");
     source.append(`${scope} · `, link(t("readings.sources"), sourceURL), " · ",
       link(t("readings.license"), "/data/liturgical-calendar.LICENSE"), " · ", onlineReadings(profileId, date));
-    const cards = day.events.map((event) => eventCard(event, event.key === sundayEvent?.key && t("readings.mass")));
+    const cards = day.events.map((event) => eventCard(event, event.key === sundayEvent?.key && t("readings.mass"), day.events.length > 1));
     result.replaceChildren(...cards, source);
     if (setLiturgy) {
       const event = primaryEvent(day);
@@ -271,17 +314,30 @@ export function initCalendar(section, forService) {
   }
 
   if (selector) populateProfiles(selector, profile);
-  const today = dateKey();
-  input.value = forService ? sundayFrom(today) : today;
   selector?.addEventListener("change", render);
-  input.addEventListener("change", render);
+  input.addEventListener("change", () => chooseDate(input.value));
   section.querySelector("[data-today]")?.addEventListener("click", () => chooseDate(dateKey()));
   section.querySelector("[data-sunday]")?.addEventListener("click", () => chooseDate(sundayFrom(input.value || dateKey(), true)));
-  render();
-  return (next, date) => {
-    profile = next;
-    if (selector) selector.value = next;
-    if (date) input.value = date;
-    render();
+  // A plan belongs to its Sunday, also after that Sunday has passed.
+  section.querySelector("[data-generate-liturgy]")?.addEventListener("click", () => {
+    isChosen = true;
+    setAddress();
+  });
+  window.addEventListener("online", () => { if (failed) render(); });
+  chooseDate(addressDate(startDate) ?? usualDate());
+  return {
+    applyProfile(next) {
+      profile = next;
+      if (selector) selector.value = next;
+      render();
+    },
+    /** Opens a date, as from an address or a link on another view. */
+    open: chooseDate,
+    /** The reader came back to this view. A page left open overnight moves on, but not away from a plan. */
+    resume() {
+      const isPlanning = Boolean(section.querySelector("[data-plan-field]"));
+      if (!isChosen && !isPlanning && input.value !== usualDate()) chooseDate(usualDate());
+      else setAddress();
+    },
   };
 }

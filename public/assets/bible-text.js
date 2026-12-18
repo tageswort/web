@@ -99,18 +99,22 @@ export function selectVerses(spans, chapters) {
 }
 
 const downloads = new Map();
+/** A chapter, or null if the edition doesn't have it. Any other failure throws and is asked for again next time. */
 function chapterFile(edition, book, chapter) {
   const url = `/bible/${edition}/${book}/${chapter}.json`;
   if (!downloads.has(url)) {
-    downloads.set(url, fetch(url).then((response) => (response.ok ? response.json() : null)).catch(() => null).then((data) => {
-      if (!data) downloads.delete(url);
-      return data && typeof data === "object" ? data : null;
-    }));
+    const download = fetch(url).then((response) => {
+      if (response.status === 404) return null;
+      if (!response.ok) throw new Error(`${url}: ${response.status}`);
+      return response.json();
+    });
+    downloads.set(url, download);
+    download.catch(() => downloads.delete(url));
   }
   return downloads.get(url);
 }
 
-/** The text of a citation in an edition, or null when it can't be shown. */
+/** The text of a citation in an edition, or null when the edition can't show it. Throws when it couldn't be loaded. */
 export async function loadPassage(edition, citation, bookCodes) {
   if (!Object.hasOwn(bibleEditions, edition)) return null;
   const spans = citationSpans(citation, bookCodes);

@@ -1,22 +1,22 @@
-import { initAccount } from "./account.js?v=16";
-import { dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=16";
-import { formatCitation } from "./citations.js?v=16";
-import { feedbackHref } from "./feedback.js?v=16";
-import { initNovena, initRosary } from "./devotions.js?v=16";
-import { language, t, translatePage } from "./i18n.js?v=16";
-import { lectionaryReference, loadNumbering } from "./numbering.js?v=16";
-import { initSettings, settings } from "./preferences.js?v=16";
-import { profileLabel } from "./profiles.js?v=16";
-import { initSaveNotice } from "./save-notice.js?v=16";
-import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=16";
+import { initAccount } from "./account.js?v=17";
+import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=17";
+import { formatCitation } from "./citations.js?v=17";
+import { feedbackHref } from "./feedback.js?v=17";
+import { initNovena, initRosary } from "./devotions.js?v=17";
+import { language, t, translatePage } from "./i18n.js?v=17";
+import { lectionaryReference, loadNumbering } from "./numbering.js?v=17";
+import { initSettings, settings } from "./preferences.js?v=17";
+import { profileLabel } from "./profiles.js?v=17";
+import { initSaveNotice } from "./save-notice.js?v=17";
+import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=17";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
-const controls = [];
+// The two views with a date, by the name of their section.
+const calendars = new Map();
 const initialized = new Set();
 const reload = new Map();
 const homeCelebration = document.querySelector("#home [data-week-celebration]");
 const showUpcomingSunday = homeCelebration && initUpcomingSunday(homeCelebration);
-let selectService;
 let novena;
 // The day's reflection that is shown, and the one last asked for.
 let shownReflection;
@@ -26,7 +26,7 @@ translatePage();
 initSaveNotice(document.querySelector("[data-save-notice]"));
 document.querySelector("[data-feedback]").href = feedbackHref();
 initSettings(({ profile }) => {
-  controls.forEach((applyProfile) => applyProfile(profile));
+  calendars.forEach((calendar) => calendar.applyProfile(profile));
   if (!sections.get("home").hidden) showHome();
 });
 onStorageChange(({ key, source }) => {
@@ -93,7 +93,7 @@ async function showLectionaryNumber({ reference, translation }) {
 }
 
 function displayView(focus) {
-  // A novena has its own address, such as #novena/anthony.
+  // A novena or a date has its own address, such as #novena/anthony or #readings/2026-12-25.
   const [requested, detail] = location.hash.slice(1).split("/");
   const selected = sections.has(requested) ? requested : "home";
   const view = sections.get(selected);
@@ -104,14 +104,13 @@ function displayView(focus) {
   }
   if (selected === "home") showHome();
   if (!initialized.has(selected)) {
-    if (selected === "liturgy") {
-      selectService = initCalendar(view, true);
-      controls.push(selectService);
-    }
-    if (selected === "readings") controls.push(initCalendar(view, false));
+    if (selected === "liturgy" || selected === "readings") calendars.set(selected, initCalendar(view, selected === "liturgy", detail));
     if (selected === "novena") novena = initNovena();
     if (selected === "rosary") reload.set(rosaryKey, initRosary());
     initialized.add(selected);
+  } else if (calendars.has(selected)) {
+    if (addressDate(detail)) calendars.get(selected).open(detail);
+    else calendars.get(selected).resume();
   }
   if (selected === "novena") novena.show(detail);
   const heading = view.querySelector("h1");
@@ -123,7 +122,7 @@ function displayView(focus) {
 }
 
 homeCelebration?.querySelector("a").addEventListener("click", () => {
-  selectService?.(settings().profile, homeCelebration.querySelector("time").dateTime);
+  calendars.get("liturgy")?.open(homeCelebration.querySelector("time").dateTime);
 });
 document.querySelector(".skip-link").addEventListener("click", (event) => {
   event.preventDefault();
@@ -132,7 +131,9 @@ document.querySelector(".skip-link").addEventListener("click", (event) => {
 window.addEventListener("hashchange", () => displayView(true));
 document.addEventListener("visibilitychange", () => {
   // A page left open overnight shows the new day when the reader returns.
-  if (document.visibilityState === "visible" && !sections.get("home").hidden) showHome();
+  if (document.visibilityState !== "visible") return;
+  if (!sections.get("home").hidden) showHome();
+  for (const [name, calendar] of calendars) if (!sections.get(name).hidden) calendar.resume();
 });
 displayView(false);
 initAccount(document.getElementById("account"));
