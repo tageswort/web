@@ -1,5 +1,6 @@
 import { formatCitation } from "./citations.js?v=16";
-import { locale, t } from "./i18n.js?v=16";
+import { formatDate, locale, t } from "./i18n.js?v=16";
+import { draftDate } from "./intentions.js?v=16";
 import { songParts, suggestSongs } from "./repertoire.js?v=16";
 
 // Each locale explains these passages in the same order.
@@ -28,7 +29,8 @@ export function themeNames(themes, names = locale.themes) {
 /** Music comes from the active song list. The other suggestions come with the language. */
 export function liturgySuggestions(season, event, { repertoire = null, content = locale.plan, themes = [], news = { world: [], needs: [] }, songLanguage } = {}) {
   // News drafts follow the usual intention, which stays the default, each with its reason and a link to the report.
-  const fromNews = (list) => list.map(({ text, source }) => [text, t("plan.newsReason", { outlet: source.outlet }), source.url]);
+  const fromNews = (list) => list.map(({ text, source }) => [text, [t("plan.newsReason", { outlet: source.outlet }),
+    source.generated && t("plan.newsDate", { date: formatDate(draftDate(source.generated)) })].filter(Boolean).join(" "), source]);
   const describe = (shared) => t("plan.themesMatch", { themes: themeNames(shared).join(", ") });
   const gospel = gospelPassages.findIndex(([citation]) => event.readings.gospel.includes(citation));
   return {

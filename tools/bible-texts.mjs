@@ -3,7 +3,9 @@
 // verses numbered as the Catholic lectionary numbers them, so a reading such as "Psalm 51:3-4"
 // finds the same verses in every edition. See docs/bible-texts.md.
 //
-//   node tools/bible-texts.mjs <complete.json from bible.helloao.org> <versification folder> <scheme> <edition> <output folder>
+//   node tools/bible-texts.mjs <complete.json from bible.helloao.org> <versification folder> <scheme> <edition> <output folder> [<numbering file>]
+//
+// The optional numbering file tells where the lectionary counts a verse differently from the edition.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -71,7 +73,8 @@ export function verseText(content) {
     .join(" ").replace(/[[\]]/g, "").replace(/\s+/g, " ").trim();
 }
 
-export function lectionaryChapters(translation, toOriginal) {
+/** `moved(book, [chapter, verse], [chapter, verse])` hears the number of each verse in the edition and in the lectionary. */
+export function lectionaryChapters(translation, toOriginal, moved = () => {}) {
   const books = new Map();
   for (const book of translation.books) {
     for (const { chapter } of book.chapters) {
@@ -87,6 +90,7 @@ export function lectionaryChapters(translation, toOriginal) {
         if (!chapters.has(number)) chapters.set(number, {});
         const verses = chapters.get(number);
         // Where two verses meet in one place, as can happen at a book's edge, the first stays.
+        if (verses[verse] === undefined) moved(target, [chapter.number, item.number], [number, verse]);
         verses[verse] ??= text;
       }
     }
@@ -95,6 +99,7 @@ export function lectionaryChapters(translation, toOriginal) {
   const romans = books.get("ROM");
   if (romans?.get(14)?.[26] && romans.get(16) && !romans.get(16)[25]) {
     for (const verse of [24, 25, 26]) {
+      moved("ROM", [14, verse], [16, verse + 1]);
       romans.get(16)[verse + 1] = romans.get(14)[verse];
       delete romans.get(14)[verse];
     }
@@ -102,8 +107,29 @@ export function lectionaryChapters(translation, toOriginal) {
   return books;
 }
 
+/** Collects the verses that change their number, as runs [chapter, first, last, lectionary chapter, lectionary first] by book. */
+export function numberingRuns() {
+  const places = new Map();
+  return {
+    moved(book, from, to) {
+      places.set(`${book} ${from.join(":")}`, { book, from, to });
+    },
+    runs() {
+      const books = {};
+      for (const { book, from: [chapter, verse], to: [toChapter, toVerse] } of places.values()) {
+        if (chapter === toChapter && verse === toVerse) continue;
+        const runs = books[book] ??= [];
+        const last = runs.at(-1);
+        if (last && last[0] === chapter && last[2] === verse - 1 && last[3] === toChapter && last[4] + verse - last[1] === toVerse) last[2] = verse;
+        else runs.push([chapter, verse, verse, toChapter, toVerse]);
+      }
+      return books;
+    },
+  };
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
-  const [source, folder, scheme, edition, output] = process.argv.slice(2);
+  const [source, folder, scheme, edition, output, numberingFile] = process.argv.slice(2);
   if (!source || !folder || !scheme || !edition || !output) {
     console.error("Usage: node tools/bible-texts.mjs <complete.json> <versification folder> <eng|vul|org> <edition> <output folder>");
     process.exit(2);
@@ -118,13 +144,21 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   }
   const target = join(output, edition);
   rmSync(target, { recursive: true, force: true });
+  const numbering = numberingRuns();
   let files = 0;
-  for (const [book, chapters] of lectionaryChapters(translation, toOriginal)) {
+  for (const [book, chapters] of lectionaryChapters(translation, toOriginal, numbering.moved)) {
     mkdirSync(join(target, book), { recursive: true });
     for (const [chapter, verses] of chapters) {
       writeFileSync(join(target, book, `${chapter}.json`), JSON.stringify(verses) + "\n");
       files++;
     }
+  }
+  if (numberingFile) {
+    const names = Object.fromEntries(JSON.parse(readFileSync(new URL("../public/data/bible-index.json", import.meta.url), "utf8")).books.map(({ id, name }) => [id, name]));
+    const books = Object.entries(numbering.runs()).map(([book, runs]) => `    ${JSON.stringify(names[book])}: ${JSON.stringify(runs)}`);
+    const head = { format: "tageswort.numbering/1", translation: translation.translation.englishName, license: "CC BY-SA 4.0, see bible-index.LICENSE",
+      columns: ["chapter", "first verse", "last verse", "lectionary chapter", "lectionary first verse"] };
+    writeFileSync(numberingFile, `${JSON.stringify(head, null, 2).replace(/\n\}$/, "")},\n  "books": {\n${books.join(",\n")}\n  }\n}\n`);
   }
   console.error(`${edition}: ${files} chapters`);
 }

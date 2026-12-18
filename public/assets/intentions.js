@@ -2,12 +2,25 @@
  * Prayer intentions drafted from the week's news by the private recipe, published as
  * /api/intentions/<calendar>/<language>/<date>.json. Only well-formed entries are shown.
  */
+export const validSource = (source) => typeof source?.outlet === "string" && typeof source.title === "string"
+  && typeof source.url === "string" && /^https:\/\//.test(source.url);
+
+/** The reader's date of an ISO time, or undefined. An earlier draft can stay when later news has nothing suitable. */
+export function draftDate(generated) {
+  const time = new Date(generated ?? "");
+  if (Number.isNaN(time.getTime())) return undefined;
+  return [time.getFullYear(), time.getMonth() + 1, time.getDate()].map((part) => String(part).padStart(2, "0")).join("-");
+}
+
 export function newsIntentions(data, { calendar, language, date }) {
   const none = { world: [], needs: [] };
   if (data?.format !== "tageswort.intentions/1" || data.calendar !== calendar || data.language !== language || data.date !== date) return none;
   const valid = (entry) => typeof entry?.text === "string" && entry.text.length >= 20 && entry.text.length <= 300
-    && typeof entry.source?.outlet === "string" && typeof entry.source?.title === "string"
-    && typeof entry.source?.url === "string" && /^https:\/\//.test(entry.source.url);
-  const pick = (list) => (Array.isArray(list) ? list.filter(valid) : []).slice(0, 3);
-  return { world: pick(data.world), needs: pick(data.needs) };
+    && validSource(entry.source);
+  const pick = (name) => {
+    const generated = data.sections?.[name]?.generated ?? data.generated;
+    return (Array.isArray(data[name]) ? data[name].filter(valid) : []).slice(0, 3)
+      .map(({ text, source: { outlet, title, url } }) => ({ text, source: { outlet, title, url, ...(draftDate(generated) ? { generated } : {}) } }));
+  };
+  return { world: pick("world"), needs: pick("needs") };
 }

@@ -208,20 +208,6 @@ function onlineCard(profileId, date, firstSunday, onBrowse) {
   return card;
 }
 
-function showPlan(target, options) {
-  if (!options?.length) return;
-  const card = element("article", "", "card");
-  card.append(element("h2", "Epiphany planning example"));
-  const themes = element("dl", "", "readings");
-  for (const option of options) {
-    const row = element("div");
-    row.append(element("dt", option.supporting_passage.reference), element("dd", option.theme));
-    themes.append(row);
-  }
-  card.append(themes);
-  target.append(card);
-}
-
 export function initCalendar(section, forService) {
   // Both views follow the calendar in Settings.
   const selector = section.querySelector("[data-profile]");
@@ -230,7 +216,6 @@ export function initCalendar(section, forService) {
   const input = section.querySelector("[data-date]");
   const result = section.querySelector("[data-calendar-result]");
   const celebration = section.querySelector("[data-week-celebration]");
-  const plan = section.querySelector("[data-plan]");
   const setLiturgy = forService && initLiturgyPlan(section);
   let current = 0;
 
@@ -247,7 +232,6 @@ export function initCalendar(section, forService) {
       note.replaceChildren(t("liturgy.calendarNote", { calendar: profileLabel(profileId) }), " · ", change);
     }
     const date = input.value;
-    plan?.replaceChildren();
     if (setLiturgy) setLiturgy(null);
     if (celebration) celebration.hidden = true;
     if (!date) {
@@ -283,10 +267,6 @@ export function initCalendar(section, forService) {
     if (setLiturgy) {
       const event = primaryEvent(day);
       setLiturgy({ profileId, calendar: profileLabel(profileId), day, event, sourceURL, provenance });
-    }
-    if (plan && language === "en") {
-      const published = await loadJSON("/api/plans.json").catch(() => null);
-      if (version === current) showPlan(plan, published?.[profileId]?.[date]);
     }
   }
 

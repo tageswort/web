@@ -42,4 +42,6 @@ jobs:
           node-version: lts/*
       - name: Build every edition from its checked sources
         run: tools/bible-texts.sh
+      - name: The numbering of the daily verse matches the texts
+        run: git diff --exit-code public/data
       - run: npm test

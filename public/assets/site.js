@@ -4,6 +4,7 @@ import { formatCitation } from "./citations.js?v=16";
 import { feedbackHref } from "./feedback.js?v=16";
 import { initNovena, initRosary } from "./devotions.js?v=16";
 import { language, t, translatePage } from "./i18n.js?v=16";
+import { lectionaryReference, loadNumbering } from "./numbering.js?v=16";
 import { initSettings, settings } from "./preferences.js?v=16";
 import { profileLabel } from "./profiles.js?v=16";
 import { initSaveNotice } from "./save-notice.js?v=16";
@@ -50,15 +51,15 @@ async function showReflection() {
   for (const url of [today, language !== "en" && `/api/reflection.${language}.json`, "/api/reflection.json"]) {
     const data = url && await fetch(url).then((response) => response.ok ? response.json() : null).catch(() => null);
     if (askedFor !== request) return;
-    if (!showVerse(data)) continue;
+    if (!showVerse(data, url === today)) continue;
     if (url === today) shownReflection = today;
     else shownReflection = undefined;
     return;
   }
 }
 
-// The HTML carries the featured verse in English as a last resort.
-function showVerse(data) {
+// The HTML carries the featured verse in English as a last resort. The label tells it from the day's own.
+function showVerse(data, isDaily) {
   const verse = data?.reflection;
   if (!verse || !["text", "reference", "translation"].every((key) =>
     typeof verse[key] === "string" && verse[key].trim())) return false;
@@ -67,14 +68,28 @@ function showVerse(data) {
   document.getElementById("verse-text").textContent = verse.text;
   document.getElementById("verse-translation").textContent = verse.translation;
   document.getElementById("verse-reference").textContent = verseLanguage === "en" ? verse.reference : formatCitation(verse.reference);
+  const label = t(isDaily ? "feedback.verse" : "verse.featured");
+  document.getElementById("verse-label").textContent = label;
+  showLectionaryNumber(verse);
   const why = document.getElementById("verse-why");
   why.textContent = typeof verse.why === "string" ? verse.why : "";
   why.hidden = !why.textContent;
   document.getElementById("verse-feedback").href = feedbackHref({
-    topic: t("feedback.verse"), date: dateKey(), calendar: profileLabel(settings().profile),
+    topic: label, date: dateKey(), calendar: profileLabel(settings().profile),
     quote: [`${verse.reference}: ${verse.text}`, why.textContent].filter(Boolean).join("\n"),
   });
   return true;
+}
+
+/** Adds the lectionary's number where it differs, so the verse can be found in Daily Readings. */
+async function showLectionaryNumber({ reference, translation }) {
+  const line = document.getElementById("verse-lectionary");
+  line.hidden = true;
+  const counted = lectionaryReference(reference, translation, await loadNumbering());
+  if (!counted || document.getElementById("verse-translation").textContent !== translation
+    || document.getElementById("verse-reference").textContent !== (language === "en" ? reference : formatCitation(reference))) return;
+  line.textContent = t("verse.lectionary", { reference: language === "en" ? counted : formatCitation(counted) });
+  line.hidden = false;
 }
 
 function displayView(focus) {

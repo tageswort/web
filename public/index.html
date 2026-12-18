@@ -31,6 +31,7 @@
     <section id="home" class="view home">
       <h1 tabindex="-1" data-i18n="home.title">Daily Scripture reflections</h1>
       <figure class="verse-card card" lang="en">
+        <p class="meta" id="verse-label" data-i18n="verse.featured">Featured verse</p>
         <blockquote>
           <p id="verse-text">Now may the God of hope fill you with all joy and peace in believing, that you may abound in hope in the power of the Holy Spirit.</p>
         </blockquote>
@@ -38,6 +39,7 @@
           <strong id="verse-reference">Romans 15:13</strong>
           <span class="quiet" id="verse-translation">World English Bible (Catholic)</span>
         </figcaption>
+        <p class="quiet" id="verse-lectionary" hidden></p>
         <p class="quiet" id="verse-why" hidden></p>
         <p class="quiet"><a class="feedback-link" id="verse-feedback" href="mailto:feedback@tageswort.com" data-i18n="feedback.report">Report a problem</a></p>
       </figure>
@@ -65,7 +67,6 @@
         <p class="quiet" data-liturgy-plan-status aria-live="polite"></p>
       </div>
       <div class="stack" data-calendar-result aria-live="polite"></div>
-      <div class="stack" data-plan></div>
       <div class="mass-tools" data-liturgy-masses hidden></div>
       <div class="stack mass-plan" data-liturgy-draft></div>
       <p class="quiet" data-i18n="liturgy.note">Planning suggestions can support a homily, prayer, or group discussion. Follow your church’s lectionary for proclaimed readings.</p>

@@ -1,7 +1,7 @@
 import { formatCitation, readingLabel } from "./citations.js?v=16";
 import { formatDate, language, locale, t } from "./i18n.js?v=16";
 import { feedbackLink } from "./feedback.js?v=16";
-import { newsIntentions } from "./intentions.js?v=16";
+import { newsIntentions, validSource } from "./intentions.js?v=16";
 import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=16";
 import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=16";
 import { songIndex, songProblems } from "./plan-check.js?v=16";
@@ -27,25 +27,41 @@ function button(text, action, className = "secondary") {
   return control;
 }
 
+function articleLink(url, text) {
+  const link = node("a", text);
+  link.href = url;
+  link.rel = "noopener";
+  link.target = "_blank";
+  return link;
+}
+
+/** Under a prayer taken from the news: where it comes from, for whoever checks the plan later. It isn't printed. */
+function sourceLine(entry) {
+  const line = node("p", "", "quiet plan-source");
+  const update = () => {
+    const { source } = entry;
+    line.hidden = !source;
+    if (!source) return;
+    line.replaceChildren(`${t("plan.newsSource", { outlet: source.outlet })}, `, articleLink(source.url, source.title),
+      ...(entry.text.trim() === source.draft ? [] : [` · ${t("plan.newsEdited")}`]));
+  };
+  update();
+  return { line, update };
+}
+
 function suggestMore(label, options, apply, report) {
   const details = node("details", "", "plan-suggestions");
   const summary = node("summary", t("plan.suggest"));
   summary.setAttribute("aria-label", `${t("plan.suggest")} · ${label}`);
   const list = node("ul");
-  for (const [value, why, url] of options) {
+  for (const [value, why, source] of options) {
     const item = node("li");
     item.append(node("strong", value));
     const reason = node("p", why, "quiet");
-    if (url) {
-      const report = node("a", t("plan.newsLink"));
-      report.href = url;
-      report.rel = "noopener";
-      report.target = "_blank";
-      reason.append(" ", report);
-    }
-    if (url && report) reason.append(" · ", report(value, url));
+    if (source) reason.append(" ", articleLink(source.url, t("plan.newsLink")));
+    if (source && report) reason.append(" · ", report(value, source.url));
     item.append(reason);
-    const choose = button(t("plan.use"), () => apply(value, why));
+    const choose = button(t("plan.use"), () => apply(value, why, source));
     choose.setAttribute("aria-label", t("plan.useNamed", { name: value }));
     item.append(choose);
     list.append(item);
@@ -68,15 +84,22 @@ function editField(label, entry, save, { options, multiline = false, name, repor
   input.addEventListener("input", () => {
     entry.text = input.value;
     delete entry.reason;
+    // An emptied field starts over; a changed prayer still comes from its report.
+    if (!input.value.trim()) delete entry.source;
+    origin.update();
     save();
   });
+  const origin = sourceLine(entry);
   caption.append(input);
-  group.append(caption);
+  group.append(caption, origin.line);
   if (options?.length) {
-    group.append(suggestMore(label, options, (value, reason) => {
+    group.append(suggestMore(label, options, (value, reason, source) => {
       input.value = value;
       entry.text = value;
       entry.reason = reason;
+      if (source) entry.source = { ...source, draft: value };
+      else delete entry.source;
+      origin.update();
       save();
       input.focus();
     }, report));
@@ -171,7 +194,7 @@ function draftEntry(saved, options = []) {
   const [text, reason] = options[0] ?? [""];
   if (typeof saved?.text !== "string") return { text, reason };
   const match = options.find(([value]) => value === saved.text);
-  return { text: saved.text, reason: match?.[1] };
+  return { text: saved.text, reason: match?.[1], ...(validSource(saved.source) ? { source: saved.source } : {}) };
 }
 
 /** A song can suit several parts of Mass, so a new draft avoids repeating one. */

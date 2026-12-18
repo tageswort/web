@@ -1,4 +1,4 @@
-bible-index.json
+bible-index.json and numbering-web-catholic.json
 
 The Bible index is adapted from the versification mappings (org, eng, lxx, vul) of the
 Copenhagen Alliance Versification Working Group:
@@ -9,6 +9,8 @@ Changes: each chapter has the highest verse count of the four versifications; Es
 includes its Greek parts and the chapters 11-16 of the Clementine Vulgate; Daniel includes
 its Greek parts; Baruch has six chapters with the Letter of Jeremiah; Psalms ends with
 Psalm 150 and Sirach with chapter 51. tools/bible-index.mjs makes these changes.
+numbering-web-catholic.json lists, for the World English Bible (Catholic), the verses that
+the Catholic lectionary counts differently; tools/bible-texts.mjs derives it.
 
 The source data and this adaptation are licensed under the Creative Commons
 Attribution-ShareAlike 4.0 International License, whose text follows.

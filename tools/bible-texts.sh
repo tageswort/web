@@ -29,7 +29,8 @@ for job in $jobs; do wait "$job" || failed=1; done
 [ "$failed" = 0 ] || exit 1
 
 # The file, its versification, and the folder it gets here.
-build() { node tools/bible-texts.mjs "$work/$1.json" "$work" "$2" "$3" public/bible; }
-build eng_webc eng web-catholic
+build() { node tools/bible-texts.mjs "$work/$1.json" "$work" "$2" "$3" public/bible "${4:-}"; }
+# The daily verse comes from this edition, so the home page needs its numbering, too.
+build eng_webc eng web-catholic public/data/numbering-web-catholic.json
 build eng_dra vul douay-rheims
 build lat_clv vul vulgate
