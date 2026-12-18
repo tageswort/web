@@ -94,3 +94,11 @@ test("the home page counts the languages and countries it names", async () => {
   assert.equal(previews.length, 2);
   for (const text of [...locales.map((locale) => locale.ui["home.intro"]), ...previews]) assert.deepEqual(text.match(/\d+/g).map(Number), [codes.length, countries], text);
 });
+
+test("the translated pages outside the app carry the same note", () => {
+  for (const [page, code] of [["ueber", "de"], ["datenschutz", "de"], ["nutzungsbedingungen", "de"], ["tentang", "id"]]) {
+    const { ui } = locales.find((locale) => locale.code === code);
+    const content = readFileSync(new URL(`../public/${page}/index.html`, import.meta.url), "utf8");
+    assert.ok(content.includes(`${ui["footer.translated"]} <a href="mailto:feedback@tageswort.com?subject=`) && content.includes(`>${ui["footer.translatedLink"]}</a>`), page);
+  }
+});

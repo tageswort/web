@@ -42,6 +42,8 @@ export default {
     "feedback.intention": "Fürbitte aus den Nachrichten",
     "feedback.draft": "Stimmt etwas an diesem Entwurf nicht? Melden Sie es",
     "feedback.quote": "Es geht um",
+    "feedback.original": "Bisheriger Text",
+    "feedback.correction": "Vorschlag",
     "feedback.wrong": "Was stimmt nicht",
     "save.failed": "Ihre letzte Änderung ist auf diesem Gerät nicht gespeichert. Vielleicht ist der Speicher voll oder gesperrt.",
     "save.failedPlan": "Laden Sie den Entwurf herunter, bevor Sie diese Seite schließen.",

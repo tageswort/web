@@ -42,6 +42,8 @@ export default {
     "feedback.intention": "Intention tirée de l’actualité",
     "feedback.draft": "Quelque chose ne va pas dans ce projet ? Signalez-le",
     "feedback.quote": "Il s’agit de",
+    "feedback.original": "Texte actuel",
+    "feedback.correction": "Correction proposée",
     "feedback.wrong": "Ce qui ne va pas",
     "save.failed": "Votre dernière modification n’est pas enregistrée sur cet appareil. Le stockage est peut-être plein ou bloqué.",
     "save.failedPlan": "Téléchargez le projet avant de fermer cette page.",

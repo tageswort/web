@@ -1,7 +1,7 @@
-import { formatCitation } from "./citations.js?v=19";
-import { formatDate, locale, t } from "./i18n.js?v=19";
-import { draftDate } from "./intentions.js?v=19";
-import { songParts, suggestSongs } from "./repertoire.js?v=19";
+import { formatCitation } from "./citations.js?v=20";
+import { formatDate, locale, t } from "./i18n.js?v=20";
+import { draftDate } from "./intentions.js?v=20";
+import { songParts, suggestSongs } from "./repertoire.js?v=20";
 
 // Each locale explains these passages in the same order.
 const reflectionPassages = {
@@ -27,7 +27,7 @@ export function themeNames(themes, names = locale.themes) {
 }
 
 /** Music comes from the active song list. The other suggestions come with the language. */
-export function liturgySuggestions(season, event, { repertoire = null, content = locale.plan, themes = [], news = { world: [], needs: [] }, songLanguage } = {}) {
+export function liturgySuggestions(season, event, { repertoire = null, content = locale.plan, themes = [], news = { world: [], needs: [] }, songLanguage, date } = {}) {
   // News drafts follow the usual intention, which stays the default, each with its reason and a link to the report.
   const fromNews = (list) => list.map(({ text, source }) => [text, [t("plan.newsReason", { outlet: source.outlet }),
     source.generated && t("plan.newsDate", { date: formatDate(draftDate(source.generated)) })].filter(Boolean).join(" "), source]);
@@ -38,7 +38,7 @@ export function liturgySuggestions(season, event, { repertoire = null, content =
       ...(gospel === -1 ? [] : [[formatCitation(gospelPassages[gospel][1]), content.gospels[gospel]]]),
       ...reflectionPassages[season].map((passage, index) => [formatCitation(passage), content.reflections[season][index]]),
     ],
-    music: Object.fromEntries(songParts.map((part) => [part, suggestSongs(repertoire, part, { key: event.key, season, themes, language: songLanguage }, 5, describe)])),
+    music: Object.fromEntries(songParts.map((part) => [part, suggestSongs(repertoire, part, { key: event.key, season, themes, language: songLanguage, date }, 5, describe)])),
     intentions: {
       ...content.intentions,
       church: [[content.church[season], content.churchReason], ...content.intentions.church],

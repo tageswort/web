@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { repertoireFormat, seasons, songLabel, songLanguages, songParts, suggestSongs, themeVocabulary, validateRepertoire } from "../public/assets/repertoire.js";
 import english from "../public/assets/locales/en.js";
+import { profiles } from "../public/assets/profiles.js";
 
 const folder = new URL("../public/repertoires/", import.meta.url);
 const read = (name) => JSON.parse(readFileSync(new URL(name, folder)));
@@ -137,12 +138,25 @@ test("every Sunday and feast of the calendars has themes for its readings", () =
     }
   }
   for (const year of [2026, 2027]) {
-    for (const day of JSON.parse(readFileSync(new URL(`../public/api/calendar/${year}/nz.json`, import.meta.url))).days) {
-      const sunday = new Date(`${day.date}T00:00:00Z`).getUTCDay() === 0;
-      const main = day.events.reduce((best, event) => !best || event.rank > best.rank ? event : best, null);
-      if (sunday) assert.ok(data.celebrations[main.key]?.[day.sunday_cycle], `${day.date} ${main.key}`);
+    for (const calendar of Object.keys(profiles)) {
+      for (const day of JSON.parse(readFileSync(new URL(`../public/api/calendar/${year}/${calendar}.json`, import.meta.url))).days) {
+        const sunday = new Date(`${day.date}T00:00:00Z`).getUTCDay() === 0;
+        const main = day.events.reduce((best, event) => !best || event.rank > best.rank ? event : best, null);
+        if (sunday && main.readings) assert.ok(data.celebrations[main.key]?.[day.sunday_cycle], `${calendar} ${day.date} ${main.key}`);
+      }
     }
   }
+});
+
+test("songs that fit equally well take turns, and better ones stay first", () => {
+  const { repertoire } = validateRepertoire({ ...base, songs: [
+    { title: "A", parts: ["closing"] }, { title: "B", parts: ["closing"] }, { title: "C", parts: ["closing"] }, { title: "Fits", parts: ["closing"], themes: ["hope"] },
+  ] });
+  const titles = (date) => suggestSongs(repertoire, "closing", { key: "x", season: "ORDINARY_TIME", themes: ["hope"], date }).map(([title]) => title);
+  const weeks = ["2027-01-17", "2027-01-24", "2027-01-31"].map(titles);
+  assert.deepEqual(weeks.map(([first]) => first), ["Fits", "Fits", "Fits"]);
+  assert.deepEqual(weeks.map(([, second]) => second).sort(), ["A", "B", "C"]);
+  assert.deepEqual(titles("2027-01-17"), titles("2027-01-17"));
 });
 
 test("a song can be in another language than its list, and a plan can prefer that language", () => {

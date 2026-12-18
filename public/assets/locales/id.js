@@ -31,6 +31,8 @@ export default {
     "feedback.intention": "Ujud dari berita",
     "feedback.draft": "Ada yang keliru dalam rancangan ini? Laporkan",
     "feedback.quote": "Tentang",
+    "feedback.original": "Teks sekarang",
+    "feedback.correction": "Usulan perbaikan",
     "feedback.wrong": "Apa yang keliru",
     "save.failed": "Perubahan terakhir Anda belum tersimpan di perangkat ini. Penyimpanannya mungkin penuh atau diblokir.",
     "save.failedPlan": "Unduh rancangan sebelum menutup halaman ini.",

@@ -1378,6 +1378,40 @@
     "calling",
     "faith"
    ]
+  },
+  "SantoNino": {
+   "A": [
+    "humility",
+    "kingdom",
+    "trust"
+   ],
+   "B": [
+    "kingdom",
+    "trust",
+    "family"
+   ],
+   "C": [
+    "family",
+    "faith",
+    "light"
+   ]
+  },
+  "StJamesPatronSpain": {
+   "A": [
+    "service",
+    "mission",
+    "faith"
+   ],
+   "B": [
+    "service",
+    "mission",
+    "faith"
+   ],
+   "C": [
+    "service",
+    "mission",
+    "faith"
+   ]
   }
  }
 }

@@ -1,4 +1,4 @@
-import { language, t } from "./i18n.js?v=19";
+import { language, t } from "./i18n.js?v=20";
 
 const universalis = (calendar) => ({ online: `https://universalis.com/${calendar}/mass.htm`, publisher: "Universalis" });
 const schott = { online: "https://schott.erzabtei-beuron.de/", publisher: "Schott" };

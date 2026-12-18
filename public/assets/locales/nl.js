@@ -42,6 +42,8 @@ export default {
     "feedback.intention": "Voorbede uit het nieuws",
     "feedback.draft": "Klopt er iets niet in dit ontwerp? Meld het",
     "feedback.quote": "Het gaat om",
+    "feedback.original": "Huidige tekst",
+    "feedback.correction": "Voorgestelde correctie",
     "feedback.wrong": "Wat klopt er niet",
     "save.failed": "Uw laatste wijziging is niet op dit apparaat opgeslagen. De opslag is misschien vol of geblokkeerd.",
     "save.failedPlan": "Download het ontwerp voordat u deze pagina sluit.",

@@ -42,6 +42,8 @@ export default {
     "feedback.intention": "Intención de las noticias",
     "feedback.draft": "¿Algo no está bien en este borrador? Infórmenos",
     "feedback.quote": "Se trata de",
+    "feedback.original": "Texto actual",
+    "feedback.correction": "Corrección propuesta",
     "feedback.wrong": "Qué está mal",
     "save.failed": "Su último cambio no se ha guardado en este dispositivo. Puede que el almacenamiento esté lleno o bloqueado.",
     "save.failedPlan": "Descargue el borrador antes de cerrar esta página.",

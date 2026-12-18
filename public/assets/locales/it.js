@@ -42,6 +42,8 @@ export default {
     "feedback.intention": "Intenzione dalle notizie",
     "feedback.draft": "Qualcosa non va in questa bozza? Segnalalo",
     "feedback.quote": "Si tratta di",
+    "feedback.original": "Testo attuale",
+    "feedback.correction": "Correzione proposta",
     "feedback.wrong": "Cosa non va",
     "save.failed": "L’ultima modifica non è salvata su questo dispositivo. La memoria potrebbe essere piena o bloccata.",
     "save.failedPlan": "Scarica la bozza prima di chiudere questa pagina.",

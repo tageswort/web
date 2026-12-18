@@ -1,14 +1,14 @@
-import { initAccount } from "./account.js?v=19";
-import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=19";
-import { formatCitation } from "./citations.js?v=19";
-import { feedbackHref } from "./feedback.js?v=19";
-import { initNovena, initRosary } from "./devotions.js?v=19";
-import { language, t, translatePage } from "./i18n.js?v=19";
-import { lectionaryReference, loadNumbering } from "./numbering.js?v=19";
-import { initSettings, settings } from "./preferences.js?v=19";
-import { profileLabel } from "./profiles.js?v=19";
-import { initSaveNotice } from "./save-notice.js?v=19";
-import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=19";
+import { initAccount } from "./account.js?v=20";
+import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=20";
+import { formatCitation } from "./citations.js?v=20";
+import { feedbackHref } from "./feedback.js?v=20";
+import { initNovena, initRosary } from "./devotions.js?v=20";
+import { language, t, translatePage } from "./i18n.js?v=20";
+import { lectionaryReference, loadNumbering } from "./numbering.js?v=20";
+import { initSettings, settings } from "./preferences.js?v=20";
+import { profileLabel } from "./profiles.js?v=20";
+import { initSaveNotice } from "./save-notice.js?v=20";
+import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=20";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
 // The two views with a date, by the name of their section.
@@ -124,7 +124,13 @@ function displayView(focus) {
 document.querySelector("[data-more-feedback]").href = feedbackHref({ topic: t("home.more") });
 // English is the original; every other language was translated with AI.
 document.querySelector("[data-translation-note]").hidden = language === "en";
-document.querySelector("[data-translation-feedback]").href = feedbackHref({ topic: t("footer.translatedLink") });
+const correction = document.querySelector("[data-translation-feedback]");
+const correctionHref = (view) => feedbackHref({ topic: t("footer.translatedLink"), view, questions: [t("feedback.original"), t("feedback.correction")] });
+correction.href = correctionHref();
+// The email says which view the correction is about, but nothing of what is written there.
+correction.addEventListener("click", () => {
+  correction.href = correctionHref(document.querySelector("main > section:not([hidden]) h1")?.textContent.trim());
+});
 document.querySelector("[data-beta-feedback]").href = feedbackHref({ topic: t("nav.liturgy") });
 // These open the coming Sunday and today, also after someone looked at another date.
 document.querySelector("[data-open-sunday]").addEventListener("click", () => calendars.get("liturgy")?.follow());

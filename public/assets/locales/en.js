@@ -29,6 +29,8 @@ export default {
     "feedback.intention": "News intention",
     "feedback.draft": "Something wrong in this draft? Report it",
     "feedback.quote": "About this",
+    "feedback.original": "Original words",
+    "feedback.correction": "Suggested correction",
     "feedback.wrong": "What’s wrong",
     "save.failed": "Your last change isn’t saved on this device. Its storage may be full or blocked.",
     "save.failedPlan": "Download the plan before you close this page.",

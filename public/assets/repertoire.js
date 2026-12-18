@@ -127,8 +127,9 @@ const strongSeasons = new Set(["ADVENT", "CHRISTMAS", "LENT", "EASTER_TRIDUUM", 
  * The order in the list breaks ties. `describe` explains a match by shared themes.
  * Songs in the list's language come first, or in the language a plan prefers, as for a
  * Latin or Sundanese Mass; the usual order applies among them, and other songs fill in.
+ * Songs that fit a date equally well take turns from week to week.
  */
-export function suggestSongs(repertoire, part, { key, season, themes = [], language = repertoire?.language }, limit = 5, describe) {
+export function suggestSongs(repertoire, part, { key, season, themes = [], language = repertoire?.language, date }, limit = 5, describe) {
   const scored = [];
   repertoire?.songs.forEach((song, index) => {
     if (!song.parts.includes(part)) return;
@@ -141,6 +142,15 @@ export function suggestSongs(repertoire, part, { key, season, themes = [], langu
     scored.push({ score, index, song, shared });
   });
   scored.sort((a, b) => b.score - a.score || a.index - b.index);
+  const week = date ? Math.floor(Date.parse(`${date}T00:00:00Z`) / (7 * 86400000)) : 0;
+  for (let start = 0; start < scored.length;) {
+    let end = start + 1;
+    while (end < scored.length && scored[end].score === scored[start].score) end += 1;
+    const equal = scored.slice(start, end);
+    const turn = week % equal.length;
+    scored.splice(start, equal.length, ...equal.slice(turn), ...equal.slice(0, turn));
+    start = end;
+  }
   return scored.slice(0, limit).map(({ song, shared }) =>
     [songLabel(song, repertoire), song.note ?? (shared.length && describe ? describe(shared) : "")]);
 }

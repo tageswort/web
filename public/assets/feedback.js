@@ -3,16 +3,16 @@
  * Tageswort that already says what it is about, so nothing is sent unless the reader
  * sends it. A database can replace this later without changing the links.
  */
-import { formatDate, language, languages, t } from "./i18n.js?v=19";
+import { formatDate, language, languages, t } from "./i18n.js?v=20";
 
 export const feedbackAddress = "feedback@tageswort.com";
 
 /** A mailto address with a subject like "Tageswort · Daily verse · 18 Dec 2026 · New Zealand · Bahasa Indonesia". */
-export function feedbackHref({ topic, date, calendar, quote = "" } = {}) {
-  const subject = ["Tageswort", topic ?? t("feedback.footer"), date && formatDate(date), calendar, languages[language]].filter(Boolean).join(" · ");
+export function feedbackHref({ topic, view, date, calendar, quote = "", questions = [t("feedback.wrong")] } = {}) {
+  const subject = ["Tageswort", topic ?? t("feedback.footer"), view, date && formatDate(date), calendar, languages[language]].filter(Boolean).join(" · ");
   // Mail programs cut long addresses, so the quoted item stays short.
   const item = quote.trim().length > 600 ? `${quote.trim().slice(0, 600)}…` : quote.trim();
-  const body = [...(item ? [`${t("feedback.quote")}:`, item, ""] : []), `${t("feedback.wrong")}:`, "", ""].join("\r\n");
+  const body = [...(item ? [`${t("feedback.quote")}:`, item, ""] : []), ...questions.flatMap((question) => [`${question}:`, "", ""])].join("\r\n");
   return `mailto:${feedbackAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 

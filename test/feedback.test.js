@@ -28,3 +28,9 @@ test("quotes can't add other recipients or headers", () => {
   assert.deepEqual([...url.searchParams.keys()], ["subject", "body"]);
   assert.equal(url.pathname, feedbackAddress);
 });
+
+test("a correction asks for the words and the suggestion, and names the view", () => {
+  const mail = parse(feedbackHref({ topic: "Suggest a correction", view: "Rosary", questions: ["Original words", "Suggested correction"] }));
+  assert.equal(mail.subject, "Tageswort · Suggest a correction · Rosary · English");
+  assert.match(mail.body, /^Original words:\r\n\r\n\r\nSuggested correction:/);
+});

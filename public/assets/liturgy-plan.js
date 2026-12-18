@@ -1,15 +1,15 @@
-import { formatCitation, readingLabel } from "./citations.js?v=19";
-import { formatDate, language, locale, t } from "./i18n.js?v=19";
-import { feedbackLink } from "./feedback.js?v=19";
-import { newsIntentions, validSource } from "./intentions.js?v=19";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=19";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=19";
-import { songIndex, songProblems } from "./plan-check.js?v=19";
-import { settings } from "./preferences.js?v=19";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=19";
-import { songLabel, songLanguages } from "./repertoire.js?v=19";
-import { loadRepertoire, readingThemes } from "./songs.js?v=19";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=19";
+import { formatCitation, readingLabel } from "./citations.js?v=20";
+import { formatDate, language, locale, t } from "./i18n.js?v=20";
+import { feedbackLink } from "./feedback.js?v=20";
+import { newsIntentions, validSource } from "./intentions.js?v=20";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=20";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=20";
+import { songIndex, songProblems } from "./plan-check.js?v=20";
+import { settings } from "./preferences.js?v=20";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=20";
+import { songLabel, songLanguages } from "./repertoire.js?v=20";
+import { loadRepertoire, readingThemes } from "./songs.js?v=20";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=20";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 
@@ -185,7 +185,7 @@ function makeContext({ profileId, calendar, day, event, sourceURL, provenance },
   if (["first_reading", "responsorial_psalm", "second_reading", "gospel"].some((key) => !event.readings[key])) return null;
   const readings = Object.fromEntries(citations.map(([key, value]) => [key, value.split("|").map((choice) => choice.trim())]));
   const { season } = day;
-  const suggest = (songLanguage) => liturgySuggestions(season, event, { repertoire, themes, news, songLanguage });
+  const suggest = (songLanguage) => liturgySuggestions(season, event, { repertoire, themes, news, songLanguage, date: day.date });
   const suggestions = suggest();
   return {
     date: day.date,

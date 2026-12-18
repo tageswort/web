@@ -1,9 +1,9 @@
-import { dateKey } from "./calendar.js?v=19";
-import { formatCitation } from "./citations.js?v=19";
-import { language, locale, t } from "./i18n.js?v=19";
-import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=19";
-import { settings } from "./preferences.js?v=19";
-import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=19";
+import { dateKey } from "./calendar.js?v=20";
+import { formatCitation } from "./citations.js?v=20";
+import { language, locale, t } from "./i18n.js?v=20";
+import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=20";
+import { settings } from "./preferences.js?v=20";
+import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=20";
 
 const { mysteries, novena: days, prayers } = locale;
 const byId = (id) => document.getElementById(id);
@@ -124,8 +124,12 @@ export function initNovena() {
     renderDay();
   }
 
+  // What isn't translated is English, also for a screen reader.
+  const ownTexts = [heading, ...["about", "goals", "source", "title", "text", "prayer", "ending"].map((name) => byId(`novena-${name}`))];
+
   function showTexts(entry, texts) {
     current = texts;
+    for (const node of ownTexts) node.lang = texts.fallback ? "en" : language;
     heading.textContent = texts.name;
     document.title = `${texts.name} · Tageswort`;
     const status = novenaStatus(entry.rule, Date.parse(`${dateKey()}T00:00:00Z`));
@@ -165,6 +169,7 @@ export function initNovena() {
       return;
     }
     heading.textContent = t("novena.listTitle");
+    heading.lang = language;
     document.title = `${heading.textContent} · Tageswort`;
     await showList();
   }

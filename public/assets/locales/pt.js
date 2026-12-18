@@ -42,6 +42,8 @@ export default {
     "feedback.intention": "Intenção das notícias",
     "feedback.draft": "Algo errado neste rascunho? Avise-nos",
     "feedback.quote": "Trata-se de",
+    "feedback.original": "Texto atual",
+    "feedback.correction": "Correção sugerida",
     "feedback.wrong": "O que está errado",
     "save.failed": "Sua última alteração não foi salva neste dispositivo. O armazenamento pode estar cheio ou bloqueado.",
     "save.failedPlan": "Baixe o rascunho antes de fechar esta página.",

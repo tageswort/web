@@ -1,14 +1,15 @@
-import { bibleEditions, editionChoices } from "./bible-text.js?v=19";
-import { chooseLanguage, language, languages, t } from "./i18n.js?v=19";
-import { browserProfile, profileLabel, profiles } from "./profiles.js?v=19";
-import { hostedLists } from "./songs.js?v=19";
-import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=19";
+import { bibleEditions, editionChoices } from "./bible-text.js?v=20";
+import { chooseLanguage, language, languageCode, languages, t } from "./i18n.js?v=20";
+import { browserProfile, profileLabel, profiles } from "./profiles.js?v=20";
+import { hostedLists } from "./songs.js?v=20";
+import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=20";
 
 let visitSettings;
 
 // A community can share a link such as /?lang=id&calendar=nz.
 function linked(name, choices) {
-  const value = new URLSearchParams(globalThis.location?.search).get(name) ?? "";
+  const given = new URLSearchParams(globalThis.location?.search).get(name) ?? "";
+  const value = name === "lang" ? languageCode(given) : given;
   if (name === "repertoire") return /^[a-z0-9-]{1,60}$/.test(value) ? value : undefined;
   return Object.hasOwn(choices, value) ? value : undefined;
 }

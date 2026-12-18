@@ -1,10 +1,10 @@
-import { bibleEditions, loadPassage } from "./bible-text.js?v=19";
-import { formatAlternatives, formatCitation, readingLabel } from "./citations.js?v=19";
-import { formatDate, language, t } from "./i18n.js?v=19";
-import { initLiturgyPlan } from "./liturgy-plan.js?v=19";
-import { populateProfiles, settings } from "./preferences.js?v=19";
-import { profileLabel, profiles } from "./profiles.js?v=19";
-import { loadBibleIndex } from "./references.js?v=19";
+import { bibleEditions, loadPassage } from "./bible-text.js?v=20";
+import { formatAlternatives, formatCitation, readingLabel } from "./citations.js?v=20";
+import { formatDate, language, t } from "./i18n.js?v=20";
+import { initLiturgyPlan } from "./liturgy-plan.js?v=20";
+import { populateProfiles, settings } from "./preferences.js?v=20";
+import { profileLabel, profiles } from "./profiles.js?v=20";
+import { loadBibleIndex } from "./references.js?v=20";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
