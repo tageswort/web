@@ -3,6 +3,7 @@ import { formatDate, language, locale, t } from "./i18n.js?v=16";
 import { feedbackLink } from "./feedback.js?v=16";
 import { newsIntentions } from "./intentions.js?v=16";
 import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=16";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=16";
 import { songIndex, songProblems } from "./plan-check.js?v=16";
 import { settings } from "./preferences.js?v=16";
 import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=16";
@@ -232,12 +233,12 @@ async function reviewDraft(context, draft) {
   return notes;
 }
 
-function downloadJSON(plan) {
+function downloadJSON(plan, massNumber) {
   const data = new Blob([JSON.stringify(plan, null, 2) + "\n"], { type: "application/json" });
   const url = URL.createObjectURL(data);
   const link = node("a");
   link.href = url;
-  link.download = `tageswort-liturgy-${plan.date}-${plan.calendar.id}.json`;
+  link.download = `tageswort-liturgy-${[plan.date, plan.calendar.id, plan.language, ...(massNumber > 1 ? [`mass-${massNumber}`] : [])].join("-")}.json`;
   document.body.append(link);
   link.click();
   link.remove();
@@ -282,7 +283,7 @@ function printPlan(plan) {
   window.print();
 }
 
-function shareControls(getPlan, { review, acknowledged, acknowledge, focusField }) {
+function shareControls(getPlan, { review, acknowledged, acknowledge, focusField, massNumber }) {
   const card = node("section", "", "card plan-fields");
   card.append(node("h3", t("plan.share")));
   const check = node("div", "", "plan-check");
@@ -319,7 +320,7 @@ function shareControls(getPlan, { review, acknowledged, acknowledge, focusField 
   const actions = node("div", "", "actions");
   actions.append(
     button(t("plan.print"), () => guard(() => printPlan(getPlan()))),
-    button(t("plan.download"), () => guard(() => downloadJSON(getPlan()))),
+    button(t("plan.download"), () => guard(() => downloadJSON(getPlan(), massNumber()))),
   );
   const email = node("details", "", "plan-suggestions");
   email.append(node("summary", t("plan.email")));
@@ -358,9 +359,10 @@ function shareControls(getPlan, { review, acknowledged, acknowledge, focusField 
   return { card, prepareMessage };
 }
 
-function renderDraft(target, context, draft, saveDraft) {
+function renderDraft(target, context, draft, saveDraft, massNumber) {
   const { readings, suggestions } = context;
   const sharing = shareControls(() => exportData(context, draft), {
+    massNumber,
     review: () => reviewDraft(context, draft),
     acknowledged: () => draft.acknowledged,
     acknowledge: (signature) => {
@@ -386,7 +388,7 @@ function renderDraft(target, context, draft, saveDraft) {
     draft.songLanguage = value;
     refillMusic(draft.music, context.musicFor(value), context.listSongs);
     save();
-    renderDraft(target, context, draft, saveDraft);
+    renderDraft(target, context, draft, saveDraft, massNumber);
     target.querySelector("[data-song-language]")?.focus();
   };
   const section = (title, ...children) => {
@@ -396,7 +398,7 @@ function renderDraft(target, context, draft, saveDraft) {
   };
   const parts = (key) => node("p", t(`plan.${key}`), "quiet");
   const liturgySections = [
-    section(t("plan.details"), editField(t("plan.parish"), draft.service, save), editField(t("plan.ministers"), draft.ministers, save, { multiline: true }),
+    section(t("plan.details"), editField(t("plan.parish"), draft.service, save, { name: "service" }), editField(t("plan.ministers"), draft.ministers, save, { multiline: true }),
       ...(context.songLanguages.length > 1 ? [songLanguageField(context, draft, changeSongLanguage)] : [])),
     section(t("plan.introductory"), music("entrance"), parts("introductoryParts")),
     section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
@@ -425,14 +427,93 @@ async function loadNews({ profileId, day }) {
   return newsIntentions(data, where);
 }
 
+const openMassKey = "tageswort.liturgy-plan.open";
+
 export function initLiturgyPlan(section) {
   const generate = section.querySelector("[data-generate-liturgy]");
   if (!generate) return null;
   const status = section.querySelector("[data-liturgy-plan-status]");
   const target = section.querySelector("[data-liturgy-draft]");
+  const tools = section.querySelector("[data-liturgy-masses]");
   const visitDrafts = new Map();
   let context;
+  // The key of the Sunday's first Mass, and of the one that is open.
+  let first;
   let key;
+
+  const read = (mass) => visitDrafts.get(mass) ?? readLocal(mass, null);
+  const storedKeys = () => {
+    try {
+      return Object.keys(localStorage);
+    } catch {
+      return [];
+    }
+  };
+  const masses = () => massesOf(first, [...storedKeys(), ...visitDrafts.keys()], read);
+  const massNumber = () => masses().indexOf(key) + 1;
+  const massLabel = (mass, index) => [t("plan.mass", { number: index + 1 }), read(mass)?.service?.text?.trim()].filter(Boolean).join(" · ");
+
+  // After a reload the Mass that was open comes back, so an edit doesn't land in another one.
+  function openMass(mass) {
+    key = mass;
+    try {
+      sessionStorage.setItem(openMassKey, mass);
+    } catch {
+      // Without session storage a reload opens the first Mass.
+    }
+  }
+  function lastOpenMass() {
+    try {
+      const mass = sessionStorage.getItem(openMassKey);
+      return masses().includes(mass) ? mass : first;
+    } catch {
+      return first;
+    }
+  }
+
+  function showMasses() {
+    const all = masses();
+    const add = button(t("plan.addMass"), () => {
+      const mass = anotherMass(first);
+      const copy = copyForMass(visitDrafts.get(key));
+      visitDrafts.set(mass, copy);
+      writeLocal(mass, copy);
+      openMass(mass);
+      showDraft(false);
+      // The time is what differs first.
+      target.querySelector('[data-plan-field="service"]').select();
+    });
+    const content = [];
+    if (all.length > 1) {
+      const choices = node("div", "", "mass-choices");
+      choices.setAttribute("role", "group");
+      choices.setAttribute("aria-label", t("plan.masses"));
+      choices.append(...all.map((mass, index) => {
+        const choice = button(massLabel(mass, index), () => {
+          openMass(mass);
+          showDraft(false);
+          tools.querySelector('[aria-pressed="true"]').focus();
+        });
+        choice.setAttribute("aria-pressed", String(mass === key));
+        return choice;
+      }));
+      content.push(choices);
+    }
+    const actions = node("div", "", "actions");
+    actions.append(add);
+    if (key !== first) {
+      actions.append(button(t("plan.removeMass"), () => {
+        const mass = key;
+        if (!confirm(t("plan.removeMassConfirm", { mass: massLabel(mass, all.indexOf(mass)) })) || !writeLocal(mass, removedMass)) return;
+        visitDrafts.delete(mass);
+        openMass(first);
+        showDraft(true);
+      }));
+    }
+    content.push(actions, node("p", t("plan.addMassHint"), "quiet"));
+    tools.replaceChildren(...content);
+    tools.hidden = false;
+  }
 
   function showDraft(focus) {
     const draftKey = key;
@@ -440,7 +521,14 @@ export function initLiturgyPlan(section) {
     const draft = visitDrafts.get(draftKey) ?? makeDraft(context, stored);
     visitDrafts.set(draftKey, draft);
     if (!stored) writeLocal(draftKey, draft, { modified: null });
-    const heading = renderDraft(target, context, draft, () => writeLocal(draftKey, draft));
+    const save = () => {
+      writeLocal(draftKey, draft);
+      // The choice of Masses shows the parish and time as they are typed.
+      const choice = tools.querySelector('.mass-choices [aria-pressed="true"]');
+      if (choice) choice.textContent = massLabel(draftKey, massNumber() - 1);
+    };
+    const heading = renderDraft(target, context, draft, save, massNumber);
+    showMasses();
     generate.textContent = t("liturgy.open");
     if (focus) heading.focus();
   }
@@ -452,6 +540,7 @@ export function initLiturgyPlan(section) {
   });
   function showSelection() {
     target.replaceChildren();
+    tools.hidden = true;
     generate.disabled = !context;
     generate.textContent = t("liturgy.generate");
     if (context && (visitDrafts.has(key) || readLocal(key, null))) showDraft(false);
@@ -459,7 +548,13 @@ export function initLiturgyPlan(section) {
   onStorageChange(({ key: changed, source }) => {
     if (source === "user" || !changed.startsWith(planPrefix)) return;
     visitDrafts.delete(changed);
-    if (context && changed === key) showSelection();
+    if (!context || !isMassOf(first, changed)) return;
+    if (!masses().includes(key)) openMass(first);
+    else if (changed !== key) {
+      if (!tools.hidden) showMasses();
+      return;
+    }
+    showSelection();
   });
   let current = 0;
   return async (selection) => {
@@ -471,7 +566,8 @@ export function initLiturgyPlan(section) {
     context = selection && makeContext(selection, repertoire, themes, news);
     status.textContent = selection && !context ? t("liturgy.unavailable") : "";
     // A plan is written in one language, so each language keeps its own draft.
-    key = context && planPrefix + [context.calendar.id, context.date, ...(language === "en" ? [] : [language])].join(".");
+    first = context && planPrefix + [context.calendar.id, context.date, ...(language === "en" ? [] : [language])].join(".");
+    key = context && lastOpenMass();
     showSelection();
   };
 }
