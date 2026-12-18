@@ -206,7 +206,7 @@ export default {
     "plan.psalmHint": "From your lectionary",
     "plan.acclamationText": "Acclamation or melody",
     "plan.response": "People’s response",
-    "plan.faithfulHint": "The usual order. Change, leave out, or add whatever your community needs.",
+    "plan.faithfulHint": "These drafts were written with the help of AI. Make them your own: change them, leave some out, and add what your community carries in its heart.",
     "plan.addIntention": "Add an intention",
     "plan.furtherIntention": "Another intention",
     "plan.outline": "Sections of the plan",

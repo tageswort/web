@@ -219,7 +219,7 @@ export default {
     "plan.psalmHint": "De su leccionario",
     "plan.acclamationText": "Aclamación o melodía",
     "plan.response": "Respuesta de la asamblea",
-    "plan.faithfulHint": "El orden habitual. Cambie, quite o añada lo que su comunidad necesite.",
+    "plan.faithfulHint": "Estos borradores se escribieron con ayuda de la IA. Hágalos suyos: cámbielos, quite alguno y añada lo que su comunidad lleva en el corazón.",
     "plan.addIntention": "Añadir una intención",
     "plan.furtherIntention": "Otra intención",
     "plan.outline": "Secciones del plan",

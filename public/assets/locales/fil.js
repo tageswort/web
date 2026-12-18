@@ -209,7 +209,7 @@ export default {
     "plan.psalmHint": "Mula sa inyong leksiyonaryo",
     "plan.acclamationText": "Pagbubunyi o himig",
     "plan.response": "Tugon ng bayan",
-    "plan.faithfulHint": "Ito ang karaniwang ayos. Baguhin, alisin, o dagdagan ayon sa pangangailangan ng inyong pamayanan.",
+    "plan.faithfulHint": "Isinulat ang mga burador na ito sa tulong ng AI. Gawin ninyong sarili ninyo ang mga ito: baguhin ang mga ito, alisin ang ilan, at idagdag ang nasa puso ng inyong pamayanan.",
     "plan.addIntention": "Magdagdag ng panalangin",
     "plan.furtherIntention": "Isa pang panalangin",
     "plan.outline": "Mga bahagi ng plano",

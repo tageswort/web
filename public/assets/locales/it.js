@@ -219,7 +219,7 @@ export default {
     "plan.psalmHint": "Dal lezionario",
     "plan.acclamationText": "Acclamazione o melodia",
     "plan.response": "Risposta dell’assemblea",
-    "plan.faithfulHint": "L’ordine consueto. Cambiate, togliete o aggiungete ciò che serve alla vostra comunità.",
+    "plan.faithfulHint": "Queste bozze sono state scritte con l’aiuto dell’IA. Fatele vostre: cambiatele, toglietene qualcuna e aggiungete ciò che la vostra comunità porta nel cuore.",
     "plan.addIntention": "Aggiungi un’intenzione",
     "plan.furtherIntention": "Altra intenzione",
     "plan.outline": "Sezioni del piano",

@@ -219,7 +219,7 @@ export default {
     "plan.psalmHint": "Aus dem Lektionar",
     "plan.acclamationText": "Ruf oder Melodie",
     "plan.response": "Antwort der Gemeinde",
-    "plan.faithfulHint": "Die übliche Reihenfolge. Ändern, streichen oder ergänzen Sie, was Ihre Gemeinde braucht.",
+    "plan.faithfulHint": "Diese Entwürfe sind mit Hilfe von KI entstanden. Machen Sie sie sich zu eigen: Ändern oder streichen Sie, und ergänzen Sie, was Ihre Gemeinde auf dem Herzen hat.",
     "plan.addIntention": "Fürbitte hinzufügen",
     "plan.furtherIntention": "Weitere Fürbitte",
     "plan.outline": "Abschnitte des Plans",

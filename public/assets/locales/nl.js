@@ -219,7 +219,7 @@ export default {
     "plan.psalmHint": "Uit uw lectionarium",
     "plan.acclamationText": "Acclamatie of melodie",
     "plan.response": "Antwoord van allen",
-    "plan.faithfulHint": "De gebruikelijke volgorde. Wijzig, schrap of voeg toe wat uw gemeenschap nodig heeft.",
+    "plan.faithfulHint": "Deze voorstellen zijn met hulp van AI geschreven. Maak ze u eigen: wijzig ze, schrap er een paar en voeg toe wat uw gemeenschap op het hart heeft.",
     "plan.addIntention": "Voorbede toevoegen",
     "plan.furtherIntention": "Nog een voorbede",
     "plan.outline": "Onderdelen van het plan",

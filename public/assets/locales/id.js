@@ -208,7 +208,7 @@ export default {
     "plan.psalmHint": "Dari buku bacaan Misa Anda",
     "plan.acclamationText": "Seruan atau lagu",
     "plan.response": "Jawaban umat",
-    "plan.faithfulHint": "Urutan yang lazim. Ubah, hapus, atau tambahkan sesuai kebutuhan komunitas Anda.",
+    "plan.faithfulHint": "Draf ini ditulis dengan bantuan AI. Jadikan doa Anda sendiri: ubah, hapus sebagian, dan tambahkan apa yang ada di hati komunitas Anda.",
     "plan.addIntention": "Tambah ujud",
     "plan.furtherIntention": "Ujud lain",
     "plan.outline": "Bagian-bagian rencana",
