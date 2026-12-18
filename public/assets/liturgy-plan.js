@@ -1,20 +1,20 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=25";
-import { formatCitation, readingLabel } from "./citations.js?v=25";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=25";
-import { feedbackLink } from "./feedback.js?v=25";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=25";
-import { newsIntentions, validSource } from "./intentions.js?v=25";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=25";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=25";
-import { songIndex, songProblems } from "./plan-check.js?v=25";
-import { planOutline } from "./plan-outline.js?v=25";
-import { settings } from "./preferences.js?v=25";
-import { readingText } from "./reading-text.js?v=25";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=25";
-import { songLabel, songLanguages } from "./repertoire.js?v=25";
-import { loadRepertoire, readingThemes } from "./songs.js?v=25";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=25";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=25";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=26";
+import { formatCitation, readingLabel } from "./citations.js?v=26";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=26";
+import { feedbackLink } from "./feedback.js?v=26";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=26";
+import { newsIntentions, validSource } from "./intentions.js?v=26";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=26";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=26";
+import { songIndex, songProblems } from "./plan-check.js?v=26";
+import { planOutline } from "./plan-outline.js?v=26";
+import { settings } from "./preferences.js?v=26";
+import { readingText } from "./reading-text.js?v=26";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=26";
+import { songLabel, songLanguages } from "./repertoire.js?v=26";
+import { loadRepertoire, readingThemes } from "./songs.js?v=26";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=26";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=26";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
