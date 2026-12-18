@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { repertoireFormat, seasons, songLabel, songParts, suggestSongs, validateRepertoire } from "../public/assets/repertoire.js";
+import { repertoireFormat, seasons, songLabel, songParts, suggestSongs, themeVocabulary, validateRepertoire } from "../public/assets/repertoire.js";
+import english from "../public/assets/locales/en.js";
 
 const folder = new URL("../public/repertoires/", import.meta.url);
 const read = (name) => JSON.parse(readFileSync(new URL(name, folder)));
@@ -19,6 +20,7 @@ test("a list holds titles and numbers, never lyrics", () => {
     [{ ...song, seasons: ["SUMMER"] }, /must be one of ADVENT/],
     [{ ...song, celebrations: ["<script>"] }, /calendar event key/],
     [{ ...song, book: "ps" }, /songbook in list.songbooks/],
+    [{ ...song, themes: ["hopefulness"] }, /must be one of the themes/],
   ];
   for (const [bad, message] of rejected) assert.match(validateRepertoire({ ...base, songs: [bad] }).error, message);
   assert.match(validateRepertoire({ ...base, format: "other", songs: [] }).error, /format/);
@@ -84,17 +86,59 @@ test("the JSON schema matches the validator", () => {
   assert.equal(schema.properties.format.const, repertoireFormat);
   assert.deepEqual(song.properties.parts.items.enum, songParts);
   assert.deepEqual(song.properties.seasons.items.enum, seasons);
+  assert.deepEqual(song.properties.themes.items.enum, themeVocabulary);
   assert.equal(song.additionalProperties, false);
 });
 
 test("a spreadsheet becomes a song list", async () => {
   const { songListFromCSV, parseCSV } = await import("../tools/song-list-from-csv.mjs");
   assert.deepEqual(parseCSV('a,"b, ""c"""\r\n1,2\n'), [["a", 'b, "c"'], ["1", "2"]]);
-  const csv = "approved,book,number,title,parts,seasons,celebrations,note\nyes,ps,442,O Datanglah Imanuel,entrance closing,advent,,\n,ps,1,Not approved,entrance,,,\nYES,ps,451,Malam Kudus,communion,CHRISTMAS,Christmas,Dear to many\n";
+  const csv = "approved,book,number,title,parts,seasons,celebrations,themes,note\nyes,ps,442,O Datanglah Imanuel,entrance closing,advent,,Waiting hope,\n,ps,1,Not approved,entrance,,,,\nYES,ps,451,Malam Kudus,communion,CHRISTMAS,Christmas,,Dear to many\n";
   const list = songListFromCSV(csv, { id: "kki-test", name: "KKI", language: "id", songbook: ["ps=Puji Syukur=PS"] });
   assert.deepEqual(list.songs, [
-    { title: "O Datanglah Imanuel", book: "ps", number: "442", parts: ["entrance", "closing"], seasons: ["ADVENT"] },
+    { title: "O Datanglah Imanuel", book: "ps", number: "442", parts: ["entrance", "closing"], seasons: ["ADVENT"], themes: ["waiting", "hope"] },
     { title: "Malam Kudus", book: "ps", number: "451", parts: ["communion"], seasons: ["CHRISTMAS"], celebrations: ["Christmas"], note: "Dear to many" },
   ]);
   assert.throws(() => songListFromCSV("title,parts\nX,psalm\n", { id: "x", name: "X", language: "en" }), /must be one of/);
+});
+
+test("songs that share the readings' themes come first, without leaving the season", () => {
+  const { repertoire } = validateRepertoire({
+    ...base,
+    songs: [
+      { title: "Praise", parts: ["gifts", "entrance"], themes: ["praise"] },
+      { title: "Calling", parts: ["gifts"], themes: ["calling", "service"] },
+      { title: "Calling and the Word", parts: ["gifts"], themes: ["calling", "word"], note: "A note of its own" },
+      { title: "Ordinary Time", parts: ["entrance"], seasons: ["ORDINARY_TIME"] },
+      { title: "Advent", parts: ["entrance"], seasons: ["ADVENT"] },
+      { title: "Calling, word, and faith", parts: ["entrance"], themes: ["calling", "word", "faith"] },
+    ],
+  });
+  const day = { key: "OrdSunday2", season: "ORDINARY_TIME", themes: ["calling", "word", "faith"] };
+  const describe = (shared) => `Shares ${shared.join(", ")}.`;
+  assert.deepEqual(suggestSongs(repertoire, "gifts", day, 5, describe), [
+    ["Calling and the Word", "A note of its own"], ["Calling", "Shares calling."], ["Praise", ""],
+  ]);
+  // Three shared themes outweigh Ordinary Time, but never a great season.
+  assert.deepEqual(suggestSongs(repertoire, "entrance", day).map(([title]) => title), ["Calling, word, and faith", "Ordinary Time", "Praise"]);
+  assert.deepEqual(suggestSongs(repertoire, "entrance", { ...day, key: "Advent2", season: "ADVENT" }).map(([title]) => title), ["Advent", "Calling, word, and faith", "Praise"]);
+});
+
+test("every Sunday and feast of the calendars has themes for its readings", () => {
+  const data = read("../api/reading-themes.json");
+  assert.deepEqual(data.themes, themeVocabulary);
+  assert.deepEqual(Object.keys(english.themes), themeVocabulary);
+  for (const [key, cycles] of Object.entries(data.celebrations)) {
+    assert.deepEqual(Object.keys(cycles), ["A", "B", "C"], key);
+    for (const themes of Object.values(cycles)) {
+      assert.ok(themes.length >= 2 && themes.every((theme) => themeVocabulary.includes(theme)), key);
+    }
+  }
+  for (const year of [2026, 2027]) {
+    for (const day of JSON.parse(readFileSync(new URL(`../public/api/calendar/${year}/nz.json`, import.meta.url))).days) {
+      const sunday = new Date(`${day.date}T00:00:00Z`).getUTCDay() === 0;
+      const main = day.events.reduce((best, event) => !best || event.rank > best.rank ? event : best, null);
+      if (sunday) assert.ok(data.celebrations[main.key]?.[day.sunday_cycle], `${day.date} ${main.key}`);
+    }
+  }
 });

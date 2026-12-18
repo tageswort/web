@@ -1,9 +1,10 @@
-import { formatCitation, readingLabel } from "./citations.js?v=9";
-import { formatDate, language, t } from "./i18n.js?v=9";
-import { intentionParts, liturgySuggestions, musicParts } from "./liturgy-suggestions.js?v=9";
-import { settings } from "./preferences.js?v=9";
-import { loadRepertoire } from "./songs.js?v=9";
-import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=9";
+import { formatCitation, readingLabel } from "./citations.js?v=10";
+import { formatDate, language, t } from "./i18n.js?v=10";
+import { newsIntentions } from "./intentions.js?v=10";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=10";
+import { settings } from "./preferences.js?v=10";
+import { loadRepertoire, readingThemes } from "./songs.js?v=10";
+import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=10";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 
@@ -26,9 +27,18 @@ function suggestMore(label, options, apply) {
   const summary = node("summary", t("plan.suggest"));
   summary.setAttribute("aria-label", `${t("plan.suggest")} · ${label}`);
   const list = node("ul");
-  for (const [value, why] of options) {
+  for (const [value, why, url] of options) {
     const item = node("li");
-    item.append(node("strong", value), node("p", why, "quiet"));
+    item.append(node("strong", value));
+    const reason = node("p", why, "quiet");
+    if (url) {
+      const report = node("a", t("plan.newsLink"));
+      report.href = url;
+      report.rel = "noopener";
+      report.target = "_blank";
+      reason.append(" ", report);
+    }
+    item.append(reason);
     const choose = button(t("plan.use"), () => apply(value, why));
     choose.setAttribute("aria-label", t("plan.useNamed", { name: value }));
     item.append(choose);
@@ -42,6 +52,10 @@ function editField(label, entry, save, { options, multiline = false } = {}) {
   const group = node("div", "", "plan-field");
   const caption = node("label", label);
   const input = node(multiline ? "textarea" : "input");
+  // The browser's spell check follows the language of the plan, in the free-text boxes only:
+  // one-line fields hold song titles and place names.
+  input.lang = language;
+  input.spellcheck = multiline;
   if (multiline) input.rows = 2;
   input.value = entry.text;
   input.addEventListener("input", () => {
@@ -86,7 +100,7 @@ function readingFields(readings, draft, save) {
   return group;
 }
 
-function makeContext({ profileId, calendar, day, event, sourceURL }, repertoire) {
+function makeContext({ profileId, calendar, day, event, sourceURL }, repertoire, themes = [], news) {
   if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0 || !event?.readings) return null;
   const citations = Object.entries(event.readings);
   if (citations.some(([key, value]) => !sundayReadings.includes(key) || typeof value !== "string" || !value.trim())) return null;
@@ -98,7 +112,9 @@ function makeContext({ profileId, calendar, day, event, sourceURL }, repertoire)
     calendar: { id: profileId, label: calendar, source: sourceURL },
     celebration: { id: event.key, name: event.title, season },
     readings,
-    suggestions: liturgySuggestions(season, event, repertoire),
+    themes,
+    news: Boolean(news?.world.length || news?.needs.length),
+    suggestions: liturgySuggestions(season, event, repertoire, undefined, themes, news),
   };
 }
 
@@ -137,8 +153,8 @@ function makeDraft(context, saved) {
 }
 
 function exportData(context, draft) {
-  const { date, calendar, celebration } = context;
-  return { schema_version: 1, date, language, calendar, celebration, ...draft };
+  const { date, calendar, celebration, themes } = context;
+  return { schema_version: 1, date, language, calendar, celebration, themes, ...draft };
 }
 
 function downloadJSON(plan) {
@@ -160,7 +176,7 @@ function planForSharing(plan) {
   const intents = Object.values(plan.intentions).map(({ text }) => text.trim()).filter(Boolean);
   const sections = [
     [t("plan.introductory"), [music("entrance"), t("plan.introductoryParts")]],
-    [t("plan.word"), [...lectionary, t("plan.wordParts"), plan.reflection.text.trim() && `${t("plan.reflection")} — ${plan.reflection.text.trim()}`]],
+    [t("plan.word"), [plan.themes?.length && `${t("plan.themes")} — ${themeNames(plan.themes).join(", ")}`, ...lectionary, t("plan.wordParts"), plan.reflection.text.trim() && `${t("plan.reflection")} — ${plan.reflection.text.trim()}`]],
     [t("plan.faithful"), intents],
     [t("plan.eucharist"), [music("gifts"), t("plan.eucharistParts"), music("communion"), t("plan.afterCommunion")]],
     [t("plan.concluding"), [t("plan.concludingParts"), music("closing")]],
@@ -255,14 +271,24 @@ function renderDraft(target, context, draft, saveDraft) {
   const liturgySections = [
     section(t("plan.details"), editField(t("plan.parish"), draft.service, save), editField(t("plan.ministers"), draft.ministers, save, { multiline: true })),
     section(t("plan.introductory"), music("entrance"), parts("introductoryParts")),
-    section(t("plan.word"), readingFields(readings, draft, save), parts("wordParts"),
+    section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
+      readingFields(readings, draft, save), parts("wordParts"),
       editField(t("plan.reflection"), draft.reflection, save, { options: suggestions.reflection, multiline: true })),
-    section(t("plan.faithful"), ...intentionParts.map((key) => field("intentions", key, true))),
+    section(t("plan.faithful"), ...(context.news ? [node("p", t("plan.newsHint"), "quiet")] : []),
+      ...intentionParts.map((key) => field("intentions", key, true))),
     section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),
     section(t("plan.concluding"), parts("concludingParts"), music("closing")),
   ];
   target.replaceChildren(heading, ...liturgySections, sharing.card);
   return heading;
+}
+
+async function loadNews({ profileId, day }) {
+  // Intentions are drafted only for Sundays, so other days need no request.
+  if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0) return undefined;
+  const where = { calendar: profileId, language, date: day.date };
+  const data = await fetch(`/api/intentions/${profileId}/${language}/${day.date}.json`).then((response) => response.ok ? response.json() : null).catch(() => null);
+  return newsIntentions(data, where);
 }
 
 export function initLiturgyPlan(section) {
@@ -304,9 +330,11 @@ export function initLiturgyPlan(section) {
   let current = 0;
   return async (selection) => {
     const version = ++current;
-    const repertoire = selection ? await loadRepertoire(settings().repertoire) : null;
+    const [repertoire, themes, news] = selection
+      ? await Promise.all([loadRepertoire(settings().repertoire), readingThemes(selection.event?.key, selection.day.sunday_cycle), loadNews(selection)])
+      : [null, [], undefined];
     if (version !== current) return;
-    context = selection && makeContext(selection, repertoire);
+    context = selection && makeContext(selection, repertoire, themes, news);
     status.textContent = selection && !context ? t("liturgy.unavailable") : "";
     // A plan is written in one language, so each language keeps its own draft.
     key = context && planPrefix + [context.calendar.id, context.date, ...(language === "en" ? [] : [language])].join(".");

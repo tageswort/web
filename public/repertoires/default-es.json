@@ -12,6 +12,11 @@
       "celebrations": [
         "Advent4"
       ],
+      "themes": [
+        "mary",
+        "hope",
+        "waiting"
+      ],
       "note": "El canto a María encaja con el último domingo antes de Navidad."
     },
     {
@@ -21,6 +26,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
       ],
       "note": "La súplica por la venida del Señor expresa la espera del Adviento."
     },
@@ -32,6 +41,10 @@
       "seasons": [
         "ADVENT"
       ],
+      "themes": [
+        "waiting",
+        "conversion"
+      ],
       "note": "El canto une la espera con la tarea de preparar el camino."
     },
     {
@@ -41,6 +54,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "mary",
+        "waiting"
       ],
       "note": "El canto acompaña a María en la espera del nacimiento."
     },
@@ -52,6 +69,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "joy",
+        "praise"
+      ],
       "note": "La invitación a adorar a Cristo encaja con el tiempo de Navidad."
     },
     {
@@ -61,6 +82,10 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "peace",
+        "joy"
       ],
       "note": "Un canto que toda la asamblea conoce para acoger el nacimiento de Jesús."
     },
@@ -72,6 +97,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "joy",
+        "humility"
+      ],
       "note": "El villancico invita a acercarse al portal con los pastores."
     },
     {
@@ -81,6 +110,11 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "forgiveness",
+        "mercy",
+        "conversion"
       ],
       "note": "La petición de perdón es propia de la Cuaresma."
     },
@@ -92,6 +126,11 @@
       "seasons": [
         "LENT"
       ],
+      "themes": [
+        "conversion",
+        "forgiveness",
+        "mercy"
+      ],
       "note": "El canto del hijo que vuelve al Padre expresa la conversión."
     },
     {
@@ -101,6 +140,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "hope"
       ],
       "note": "El canto presenta la Cuaresma como un camino hacia Dios."
     },
@@ -112,6 +155,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy"
+      ],
       "note": "El canto proclama directamente la resurrección."
     },
     {
@@ -121,6 +168,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "joy"
       ],
       "note": "El canto expresa la alegría pascual de la asamblea."
     },
@@ -132,6 +183,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "praise"
+      ],
       "note": "La aclamación pascual reúne a la asamblea."
     },
     {
@@ -141,6 +196,10 @@
       ],
       "seasons": [
         "ORDINARY_TIME"
+      ],
+      "themes": [
+        "unity",
+        "love"
       ],
       "note": "El canto expresa la unidad de la comunidad que se reúne."
     },
@@ -152,6 +211,11 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "joy",
+        "unity",
+        "praise"
+      ],
       "note": "El salmo 122 canta la alegría de ir a la casa del Señor."
     },
     {
@@ -162,12 +226,20 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "unity",
+        "prayer"
+      ],
       "note": "El canto nombra la razón por la que se reúne la asamblea."
     },
     {
       "title": "Te presentamos el vino y el pan",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "eucharist",
+        "service"
       ],
       "note": "El canto acompaña la presentación de los dones."
     },
@@ -176,12 +248,20 @@
       "parts": [
         "gifts"
       ],
+      "themes": [
+        "thanksgiving",
+        "creation"
+      ],
       "note": "El canto da gracias por el pan y el vino."
     },
     {
       "title": "Una espiga",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "unity"
       ],
       "note": "La imagen del trigo y la uva une la comunión con la vida de la comunidad."
     },
@@ -190,6 +270,10 @@
       "parts": [
         "communion"
       ],
+      "themes": [
+        "calling",
+        "mission"
+      ],
       "note": "El canto une la comunión con la llamada de Jesús a seguirlo."
     },
     {
@@ -197,12 +281,20 @@
       "parts": [
         "closing"
       ],
+      "themes": [
+        "kingdom",
+        "mission"
+      ],
       "note": "El canto lleva la misión de la misa a la semana."
     },
     {
       "title": "Id y enseñad",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "mission",
+        "calling"
       ],
       "note": "El envío de los discípulos recuerda la despedida de la misa."
     }

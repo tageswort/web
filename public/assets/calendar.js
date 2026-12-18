@@ -1,8 +1,8 @@
-import { formatAlternatives, readingLabel } from "./citations.js?v=9";
-import { formatDate, language, t } from "./i18n.js?v=9";
-import { initLiturgyPlan } from "./liturgy-plan.js?v=9";
-import { populateProfiles, settings } from "./preferences.js?v=9";
-import { profileLabel, profiles } from "./profiles.js?v=9";
+import { formatAlternatives, readingLabel } from "./citations.js?v=10";
+import { formatDate, language, t } from "./i18n.js?v=10";
+import { initLiturgyPlan } from "./liturgy-plan.js?v=10";
+import { populateProfiles, settings } from "./preferences.js?v=10";
+import { profileLabel, profiles } from "./profiles.js?v=10";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -169,7 +169,10 @@ function showPlan(target, options) {
 }
 
 export function initCalendar(section, forService) {
+  // Both views follow the calendar in Settings.
   const selector = section.querySelector("[data-profile]");
+  const note = section.querySelector("[data-calendar-note]");
+  let profile = settings().profile;
   const input = section.querySelector("[data-date]");
   const result = section.querySelector("[data-calendar-result]");
   const celebration = section.querySelector("[data-week-celebration]");
@@ -183,7 +186,12 @@ export function initCalendar(section, forService) {
   };
   async function render() {
     const version = ++current;
-    const profileId = selector.value;
+    const profileId = selector?.value ?? profile;
+    if (note) {
+      const change = element("a", t("liturgy.changeCalendar"));
+      change.href = "#settings";
+      note.replaceChildren(t("liturgy.calendarNote", { calendar: profileLabel(profileId) }), " · ", change);
+    }
     const date = input.value;
     plan?.replaceChildren();
     if (setLiturgy) setLiturgy(null);
@@ -228,16 +236,17 @@ export function initCalendar(section, forService) {
     }
   }
 
-  populateProfiles(selector, settings().profile);
+  if (selector) populateProfiles(selector, profile);
   const today = dateKey();
   input.value = forService ? sundayFrom(today) : today;
-  selector.addEventListener("change", render);
+  selector?.addEventListener("change", render);
   input.addEventListener("change", render);
   section.querySelector("[data-today]")?.addEventListener("click", () => chooseDate(dateKey()));
   section.querySelector("[data-sunday]")?.addEventListener("click", () => chooseDate(sundayFrom(input.value || dateKey(), true)));
   render();
-  return (profile, date) => {
-    selector.value = profile;
+  return (next, date) => {
+    profile = next;
+    if (selector) selector.value = next;
     if (date) input.value = date;
     render();
   };

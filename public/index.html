@@ -9,8 +9,8 @@
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/site.css?v=9">
-  <script type="module" src="/assets/site.js?v=9"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=10">
+  <script type="module" src="/assets/site.js?v=10"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -51,10 +51,10 @@
       <h1 tabindex="-1" data-i18n="nav.liturgy">Liturgy Helper</h1>
       <p class="intro" data-i18n="liturgy.intro">Prepare a Sunday Mass plan with the appointed readings, music, and prayer intentions.</p>
       <div class="calendar-controls" data-calendar-controls>
-        <label><span data-i18n="field.calendar">Calendar</span> <select data-profile></select></label>
         <label><span data-i18n="field.serviceDate">Service date</span> <input type="date" data-date></label>
         <button class="secondary" type="button" data-sunday data-i18n="liturgy.nextSunday">Next Sunday</button>
       </div>
+      <p class="quiet" data-calendar-note></p>
       <article class="card week-celebration" data-week-celebration aria-live="polite" hidden>
         <p class="meta"><span data-i18n="celebration.label">Sunday celebration</span> · <time></time></p>
         <h2></h2>
@@ -73,10 +73,10 @@
       <h1 tabindex="-1" data-i18n="nav.readings">Daily Readings</h1>
       <p class="intro" data-i18n="readings.intro">Find Mass reading references for your calendar and date.</p>
       <div class="calendar-controls" data-calendar-controls>
-        <label><span data-i18n="field.calendar">Calendar</span> <select data-profile></select></label>
         <label><span data-i18n="field.date">Date</span> <input type="date" data-date></label>
         <button class="secondary" type="button" data-today data-i18n="readings.today">Today</button>
       </div>
+      <p class="quiet" data-calendar-note></p>
       <div class="stack" data-calendar-result aria-live="polite"></div>
     </section>
 
@@ -130,12 +130,12 @@
       <h1 tabindex="-1" data-i18n="nav.settings">Settings</h1>
       <p class="intro" data-i18n="settings.intro">Preferences and prayer progress are saved in this browser.</p>
       <form class="card settings" id="preferences">
-        <label><span data-i18n="settings.calendar">Default calendar</span> <select name="profile" data-profile></select><span class="quiet" data-i18n="settings.calendarHint">The country where you go to Mass. Feast days and readings follow its calendar.</span></label>
+        <label><span data-i18n="settings.calendar">Default calendar</span> <select name="profile" data-profile></select><span class="quiet" data-i18n="settings.calendarHint">The country of the parish where you go to Mass. It decides feast days, readings, and regional prayer intentions. For example, an Indonesian community in Auckland chooses New Zealand here and Bahasa Indonesia as the language.</span></label>
         <label><span data-i18n="settings.language">Language</span>
           <select name="language">
             <option value="system" data-i18n="settings.device">Follow this device</option>
           </select>
-          <span class="quiet" data-i18n="settings.languageHint">For prayers and texts. It can differ from the language of your calendar.</span>
+          <span class="quiet" data-i18n="settings.languageHint">The language for prayers, texts, and suggestions. It can differ from the language of your calendar's country.</span>
         </label>
         <label><span data-i18n="settings.songs">Song list</span>
           <select name="repertoire">

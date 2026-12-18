@@ -12,6 +12,10 @@
       "celebrations": [
         "Epiphany"
       ],
+      "themes": [
+        "light",
+        "joy"
+      ],
       "note": "Le chant reprend la prophétie d’Isaïe lue à l’Épiphanie."
     },
     {
@@ -21,6 +25,10 @@
       ],
       "celebrations": [
         "Advent4"
+      ],
+      "themes": [
+        "mary",
+        "praise"
       ],
       "note": "Ce chant à Marie convient au dernier dimanche avant Noël."
     },
@@ -32,6 +40,10 @@
       "seasons": [
         "ADVENT"
       ],
+      "themes": [
+        "waiting",
+        "hope"
+      ],
       "note": "L’appel au Messie exprime l’attente de l’Avent."
     },
     {
@@ -41,6 +53,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
       ],
       "note": "L’invocation répétée de l’Emmanuel convient à l’attente de la venue du Christ."
     },
@@ -52,6 +68,11 @@
       "seasons": [
         "ADVENT"
       ],
+      "themes": [
+        "light",
+        "hope",
+        "waiting"
+      ],
       "note": "Le chant associe la lumière qui vient et la préparation du chemin."
     },
     {
@@ -61,6 +82,10 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "praise"
       ],
       "note": "L’invitation à adorer le Christ convient à une célébration du temps de Noël."
     },
@@ -72,6 +97,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "joy",
+        "praise"
+      ],
       "note": "Un chant connu de tous pour accueillir la naissance du Christ."
     },
     {
@@ -81,6 +110,11 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "praise",
+        "peace"
       ],
       "note": "La louange des anges donne à l’assemblée un chant familier du temps de Noël."
     },
@@ -92,6 +126,11 @@
       "seasons": [
         "LENT"
       ],
+      "themes": [
+        "conversion",
+        "prayer",
+        "trust"
+      ],
       "note": "Le séjour de Jésus au désert éclaire la marche du Carême."
     },
     {
@@ -101,6 +140,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "forgiveness"
       ],
       "note": "L’appel à la conversion est au centre du Carême."
     },
@@ -112,6 +155,11 @@
       "seasons": [
         "LENT"
       ],
+      "themes": [
+        "light",
+        "conversion",
+        "baptism"
+      ],
       "note": "Le chant relie la conversion à la lumière de Pâques."
     },
     {
@@ -121,6 +169,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "praise"
       ],
       "note": "Le refrain proclame directement la victoire du Ressuscité."
     },
@@ -132,6 +184,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy"
+      ],
       "note": "Le chant célèbre le Christ vivant au milieu des siens."
     },
     {
@@ -141,6 +197,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "praise"
       ],
       "note": "L’acclamation pascale rassemble l’assemblée dans la joie."
     },
@@ -152,6 +212,11 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "unity",
+        "joy",
+        "thanksgiving"
+      ],
       "note": "Le chant exprime la joie de se rassembler dans la maison de Dieu."
     },
     {
@@ -161,6 +226,11 @@
       ],
       "seasons": [
         "ORDINARY_TIME"
+      ],
+      "themes": [
+        "calling",
+        "mission",
+        "service"
       ],
       "note": "Le chant relie l’appel de Dieu à la vie quotidienne."
     },
@@ -172,12 +242,22 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "joy",
+        "unity",
+        "mission"
+      ],
       "note": "Le chant accompagne l’assemblée qui se met en marche."
     },
     {
       "title": "Humblement, dans le silence de mon cœur",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "humility",
+        "prayer",
+        "service"
       ],
       "note": "L’offrande de soi répond à la préparation des dons."
     },
@@ -186,12 +266,20 @@
       "parts": [
         "gifts"
       ],
+      "themes": [
+        "prayer",
+        "service"
+      ],
       "note": "Le chant confie à Dieu la prière et la vie de l’assemblée."
     },
     {
       "title": "Recevez le corps du Christ",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "unity"
       ],
       "note": "Le chant accompagne la procession de communion."
     },
@@ -200,6 +288,11 @@
       "parts": [
         "communion"
       ],
+      "themes": [
+        "eucharist",
+        "unity",
+        "mission"
+      ],
       "note": "Le chant relie la communion à la vie en Christ."
     },
     {
@@ -207,12 +300,20 @@
       "parts": [
         "closing"
       ],
+      "themes": [
+        "praise",
+        "thanksgiving"
+      ],
       "note": "La louange prolonge la célébration dans la semaine."
     },
     {
       "title": "Allez par toute la terre",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "mission",
+        "praise"
       ],
       "note": "L’envoi en mission fait écho à la fin de la messe."
     }

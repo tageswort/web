@@ -17,6 +17,10 @@
       "number": "319",
       "parts": [
         "entrance"
+      ],
+      "themes": [
+        "unity",
+        "praise"
       ]
     },
     {
@@ -25,6 +29,10 @@
       "number": "320",
       "parts": [
         "entrance"
+      ],
+      "themes": [
+        "eucharist",
+        "praise"
       ]
     },
     {
@@ -33,6 +41,10 @@
       "number": "321",
       "parts": [
         "entrance"
+      ],
+      "themes": [
+        "unity",
+        "praise"
       ]
     },
     {
@@ -41,6 +53,10 @@
       "number": "322",
       "parts": [
         "entrance"
+      ],
+      "themes": [
+        "unity",
+        "joy"
       ]
     },
     {
@@ -49,6 +65,10 @@
       "number": "323",
       "parts": [
         "entrance"
+      ],
+      "themes": [
+        "joy",
+        "praise"
       ]
     },
     {
@@ -57,6 +77,10 @@
       "number": "376",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "service",
+        "calling"
       ]
     },
     {
@@ -65,6 +89,10 @@
       "number": "377",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "service",
+        "thanksgiving"
       ]
     },
     {
@@ -73,6 +101,10 @@
       "number": "378",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "prayer",
+        "trust"
       ]
     },
     {
@@ -81,6 +113,10 @@
       "number": "379",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "service",
+        "prayer"
       ]
     },
     {
@@ -89,6 +125,10 @@
       "number": "380",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "eucharist",
+        "creation"
       ]
     },
     {
@@ -97,6 +137,10 @@
       "number": "423",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "prayer",
+        "trust"
       ]
     },
     {
@@ -105,6 +149,10 @@
       "number": "424",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "creation",
+        "thanksgiving"
       ]
     },
     {
@@ -113,6 +161,10 @@
       "number": "425",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "prayer",
+        "trust"
       ]
     },
     {
@@ -121,6 +173,10 @@
       "number": "426",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "prayer"
       ]
     },
     {
@@ -129,6 +185,9 @@
       "number": "427",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "eucharist"
       ]
     },
     {
@@ -141,6 +200,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
       ]
     },
     {
@@ -153,6 +216,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
       ]
     },
     {
@@ -165,6 +232,11 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "trust",
+        "prayer"
       ]
     },
     {
@@ -177,6 +249,11 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "joy",
+        "kingdom"
       ]
     },
     {
@@ -189,6 +266,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
       ]
     },
     {
@@ -201,6 +282,10 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "peace",
+        "joy"
       ]
     },
     {
@@ -213,6 +298,10 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "peace",
+        "joy"
       ]
     },
     {
@@ -225,6 +314,11 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "family",
+        "humility",
+        "joy"
       ]
     },
     {
@@ -237,6 +331,10 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "praise"
       ]
     },
     {
@@ -249,6 +347,10 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "humility"
       ]
     },
     {
@@ -261,6 +363,11 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "prayer",
+        "unity"
       ]
     },
     {
@@ -273,6 +380,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "cross"
       ]
     },
     {
@@ -285,6 +396,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "humility"
       ]
     },
     {
@@ -297,6 +412,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "cross",
+        "mercy"
       ]
     },
     {
@@ -309,6 +428,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "mercy"
       ]
     },
     {
@@ -321,6 +444,11 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "light",
+        "praise"
       ]
     },
     {
@@ -333,6 +461,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "joy"
       ]
     },
     {
@@ -345,6 +477,11 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "joy",
+        "faith"
       ]
     },
     {
@@ -357,6 +494,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "joy"
       ]
     },
     {
@@ -369,6 +510,11 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "joy",
+        "praise"
       ]
     },
     {
@@ -380,6 +526,10 @@
       ],
       "celebrations": [
         "PalmSun"
+      ],
+      "themes": [
+        "kingdom",
+        "praise"
       ]
     },
     {
@@ -391,6 +541,10 @@
       ],
       "celebrations": [
         "PalmSun"
+      ],
+      "themes": [
+        "kingdom",
+        "praise"
       ]
     },
     {
@@ -403,6 +557,10 @@
       ],
       "celebrations": [
         "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "creation"
       ]
     },
     {
@@ -415,6 +573,10 @@
       ],
       "celebrations": [
         "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "creation"
       ]
     },
     {
@@ -427,6 +589,10 @@
       ],
       "celebrations": [
         "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "light"
       ]
     },
     {
@@ -439,6 +605,10 @@
       ],
       "celebrations": [
         "Trinity"
+      ],
+      "themes": [
+        "praise",
+        "unity"
       ]
     },
     {
@@ -451,6 +621,10 @@
       ],
       "celebrations": [
         "Trinity"
+      ],
+      "themes": [
+        "praise",
+        "joy"
       ]
     },
     {
@@ -463,6 +637,10 @@
       ],
       "celebrations": [
         "ChristKing"
+      ],
+      "themes": [
+        "faith",
+        "praise"
       ]
     },
     {
@@ -475,6 +653,10 @@
       ],
       "celebrations": [
         "ChristKing"
+      ],
+      "themes": [
+        "word",
+        "faith"
       ]
     },
     {
@@ -489,6 +671,11 @@
         "OrdSunday32",
         "OrdSunday33",
         "ChristKing"
+      ],
+      "themes": [
+        "waiting",
+        "hope",
+        "light"
       ]
     },
     {
@@ -503,6 +690,10 @@
         "OrdSunday32",
         "OrdSunday33",
         "ChristKing"
+      ],
+      "themes": [
+        "shepherd",
+        "unity"
       ]
     },
     {
@@ -518,6 +709,11 @@
         "Assumption",
         "ImmaculateConception",
         "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "mercy",
+        "hope"
       ]
     },
     {
@@ -533,6 +729,11 @@
         "Assumption",
         "ImmaculateConception",
         "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "resurrection",
+        "joy"
       ]
     },
     {
@@ -548,6 +749,10 @@
         "Assumption",
         "ImmaculateConception",
         "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "prayer"
       ]
     },
     {
@@ -563,6 +768,10 @@
         "Assumption",
         "ImmaculateConception",
         "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "praise"
       ]
     },
     {
@@ -578,6 +787,10 @@
         "Assumption",
         "ImmaculateConception",
         "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "hope"
       ]
     },
     {
@@ -586,6 +799,10 @@
       "number": "664",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "praise",
+        "thanksgiving"
       ]
     },
     {
@@ -594,6 +811,10 @@
       "number": "668",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "praise",
+        "trust"
       ]
     },
     {
@@ -602,6 +823,10 @@
       "number": "670",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "praise",
+        "humility"
       ]
     },
     {
@@ -610,6 +835,10 @@
       "number": "671",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "thanksgiving",
+        "praise"
       ]
     },
     {
@@ -618,6 +847,10 @@
       "number": "672",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "creation",
+        "praise"
       ]
     }
   ]

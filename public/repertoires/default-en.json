@@ -12,6 +12,11 @@
       "celebrations": [
         "Epiphany"
       ],
+      "themes": [
+        "light",
+        "praise",
+        "joy"
+      ],
       "note": "The hymn follows the Magi to Christ and turns their journey into a prayer for the assembly."
     },
     {
@@ -21,6 +26,11 @@
       ],
       "celebrations": [
         "HolyFamily"
+      ],
+      "themes": [
+        "family",
+        "humility",
+        "joy"
       ],
       "note": "The hymn recalls Jesus’ childhood and family life."
     },
@@ -32,6 +42,11 @@
       "celebrations": [
         "Advent4"
       ],
+      "themes": [
+        "mary",
+        "calling",
+        "trust"
+      ],
       "note": "Gabriel’s greeting to Mary fits the final Sunday of preparation for Christmas."
     },
     {
@@ -41,6 +56,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
       ],
       "note": "The recurring appeal for Emmanuel fits Advent’s expectation of Christ’s coming."
     },
@@ -52,6 +71,11 @@
       "seasons": [
         "ADVENT"
       ],
+      "themes": [
+        "waiting",
+        "hope",
+        "joy"
+      ],
       "note": "Its prayer for Christ to come and free his people gives the gathering a shared Advent theme."
     },
     {
@@ -61,6 +85,11 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "light",
+        "creation",
+        "hope"
       ],
       "note": "The hymn’s invocation of Christ draws together Advent’s themes of light and expectation."
     },
@@ -72,6 +101,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "joy",
+        "praise"
+      ],
       "note": "The invitation to adore Christ fits a Christmas-season gathering."
     },
     {
@@ -81,6 +114,11 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "word",
+        "praise",
+        "creation"
       ],
       "note": "The hymn connects the birth of Christ with the eternal Word."
     },
@@ -92,6 +130,11 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "joy",
+        "praise",
+        "peace"
+      ],
       "note": "The angels’ praise gives the assembly a familiar Christmas-season song."
     },
     {
@@ -101,6 +144,11 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "prayer",
+        "trust"
       ],
       "note": "Jesus’ time in the wilderness frames the assembly’s Lenten journey."
     },
@@ -112,6 +160,10 @@
       "seasons": [
         "LENT"
       ],
+      "themes": [
+        "conversion",
+        "prayer"
+      ],
       "note": "The hymn links fasting and prayer with following Christ through Lent."
     },
     {
@@ -121,6 +173,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "cross",
+        "calling"
       ],
       "note": "Its call to discipleship suits a Lenten reflection on following Christ."
     },
@@ -132,6 +188,11 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy",
+        "praise"
+      ],
       "note": "The refrain gives the gathered assembly a direct proclamation of the resurrection."
     },
     {
@@ -141,6 +202,11 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "joy",
+        "faith"
       ],
       "note": "Its account of the risen Christ meeting the disciples fits the Easter season."
     },
@@ -152,6 +218,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy"
+      ],
       "note": "The hymn’s celebration of Christ’s victory fits the Easter season."
     },
     {
@@ -161,6 +231,11 @@
       ],
       "seasons": [
         "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise",
+        "creation",
+        "thanksgiving"
       ],
       "note": "A hymn of praise gives the gathered parish a common voice at the start of Mass."
     },
@@ -172,6 +247,10 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "creation",
+        "praise"
+      ],
       "note": "Praise alongside all creation fits an entrance hymn of thanksgiving."
     },
     {
@@ -182,6 +261,10 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "unity",
+        "faith"
+      ],
       "note": "The hymn names the unity of the Church in Christ as the assembly gathers."
     },
     {
@@ -189,12 +272,22 @@
       "parts": [
         "gifts"
       ],
+      "themes": [
+        "love",
+        "unity",
+        "forgiveness"
+      ],
       "note": "The theme of love and unity fits the presentation of the community’s gifts."
     },
     {
       "title": "Take My Life and Let It Be",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "service",
+        "calling",
+        "love"
       ],
       "note": "The text makes the offering of our own lives a concrete response to the preparation of the gifts."
     },
@@ -206,12 +299,20 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "eucharist",
+        "resurrection"
+      ],
       "note": "The image of the Paschal Lamb connects Communion with the Easter season."
     },
     {
       "title": "One Bread, One Body",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "unity"
       ],
       "note": "The hymn connects sharing one bread with the unity of those receiving Communion."
     },
@@ -220,6 +321,10 @@
       "parts": [
         "communion"
       ],
+      "themes": [
+        "eucharist",
+        "thanksgiving"
+      ],
       "note": "Its Eucharistic theme fits the Communion procession."
     },
     {
@@ -227,12 +332,20 @@
       "parts": [
         "closing"
       ],
+      "themes": [
+        "thanksgiving",
+        "praise"
+      ],
       "note": "A song of thanksgiving gives the assembly a way to carry the celebration into the week."
     },
     {
       "title": "Go to the World!",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "mission",
+        "calling"
       ],
       "note": "Its language of mission echoes the sending of the assembly after Mass."
     }

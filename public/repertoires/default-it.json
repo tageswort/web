@@ -12,6 +12,11 @@
       "celebrations": [
         "Advent4"
       ],
+      "themes": [
+        "mary",
+        "calling",
+        "trust"
+      ],
       "note": "Il canto a Maria si addice all’ultima domenica prima di Natale."
     },
     {
@@ -21,6 +26,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
       ],
       "note": "L’invito ad alzare lo sguardo esprime l’attesa dell’Avvento."
     },
@@ -32,6 +41,11 @@
       "seasons": [
         "ADVENT"
       ],
+      "themes": [
+        "waiting",
+        "hope",
+        "justice"
+      ],
       "note": "L’invocazione del Salvatore riprende la profezia di Isaia."
     },
     {
@@ -41,6 +55,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
       ],
       "note": "Il canto guarda alla venuta del Signore."
     },
@@ -52,6 +70,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "joy",
+        "praise"
+      ],
       "note": "L’invito ad adorare Cristo si addice al tempo di Natale."
     },
     {
@@ -61,6 +83,11 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "humility",
+        "love",
+        "joy"
       ],
       "note": "Un canto noto a tutti per accogliere la nascita di Gesù."
     },
@@ -72,6 +99,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "peace",
+        "light"
+      ],
       "note": "Il canto raccoglie l’assemblea attorno al presepe."
     },
     {
@@ -81,6 +112,11 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "forgiveness",
+        "mercy"
       ],
       "note": "La supplica del salmo 50 (51) è propria della Quaresima."
     },
@@ -92,6 +128,11 @@
       "seasons": [
         "LENT"
       ],
+      "themes": [
+        "conversion",
+        "mercy",
+        "trust"
+      ],
       "note": "Il canto esprime il ritorno fiducioso al Padre."
     },
     {
@@ -101,6 +142,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "cross",
+        "love"
       ],
       "note": "Il canto porta l’assemblea a contemplare la croce."
     },
@@ -112,6 +157,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy"
+      ],
       "note": "Il canto proclama la risurrezione con tutta l’assemblea."
     },
     {
@@ -121,6 +170,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "praise"
       ],
       "note": "L’annuncio pasquale risuona con l’alleluia."
     },
@@ -132,6 +185,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "faith"
+      ],
       "note": "Il canto racconta l’incontro con il Risorto."
     },
     {
@@ -141,6 +198,9 @@
       ],
       "seasons": [
         "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise"
       ],
       "note": "Un inno di lode dà all’assemblea una voce comune all’inizio della Messa."
     },
@@ -152,6 +212,10 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "praise",
+        "spirit"
+      ],
       "note": "Il canto loda il Padre, il Figlio e lo Spirito Santo."
     },
     {
@@ -162,12 +226,21 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "unity",
+        "joy"
+      ],
       "note": "Il canto esprime la gioia del popolo che si raduna."
     },
     {
       "title": "Benedici, o Signore",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "creation",
+        "thanksgiving",
+        "service"
       ],
       "note": "Il canto unisce il pane e il vino al lavoro di ogni giorno."
     },
@@ -176,12 +249,20 @@
       "parts": [
         "gifts"
       ],
+      "themes": [
+        "service",
+        "eucharist"
+      ],
       "note": "Il canto accompagna la presentazione dei doni."
     },
     {
       "title": "Sei tu, Signore, il pane",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "love"
       ],
       "note": "Il canto accompagna la processione di comunione."
     },
@@ -190,6 +271,10 @@
       "parts": [
         "communion"
       ],
+      "themes": [
+        "eucharist",
+        "unity"
+      ],
       "note": "Il canto contempla l’Eucaristia come cibo per la vita."
     },
     {
@@ -197,12 +282,21 @@
       "parts": [
         "closing"
       ],
+      "themes": [
+        "resurrection",
+        "eucharist",
+        "trust"
+      ],
       "note": "Il canto chiede al Signore di accompagnarci nella settimana."
     },
     {
       "title": "Andate per le strade",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "mission",
+        "calling"
       ],
       "note": "L’invio dei discepoli richiama il congedo della Messa."
     }

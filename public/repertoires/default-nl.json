@@ -12,6 +12,10 @@
       "celebrations": [
         "Epiphany"
       ],
+      "themes": [
+        "light",
+        "joy"
+      ],
       "note": "Het beeld van de ster past bij de openbaring van de Heer."
     },
     {
@@ -21,6 +25,10 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
       ],
       "note": "De herhaalde roep om Immanuël past bij de verwachting van de advent."
     },
@@ -32,6 +40,10 @@
       "seasons": [
         "ADVENT"
       ],
+      "themes": [
+        "waiting",
+        "hope"
+      ],
       "note": "Het lied bidt om de komst van de Heiland."
     },
     {
@@ -41,6 +53,11 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "light",
+        "hope",
+        "waiting"
       ],
       "note": "Het beeld van het opkomende licht past bij de advent."
     },
@@ -52,6 +69,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "joy",
+        "praise"
+      ],
       "note": "De uitnodiging om Christus te aanbidden past bij de kersttijd."
     },
     {
@@ -61,6 +82,10 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "praise"
       ],
       "note": "Het oude kerstlied heet Christus welkom."
     },
@@ -72,6 +97,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "praise",
+        "peace"
+      ],
       "note": "De lofzang van de engelen geeft de gemeenschap een vertrouwd kerstlied."
     },
     {
@@ -81,6 +110,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "cross",
+        "love"
       ],
       "note": "Het lied leidt tot overweging van het lijden van Christus."
     },
@@ -92,6 +125,11 @@
       "seasons": [
         "LENT"
       ],
+      "themes": [
+        "cross",
+        "resurrection",
+        "hope"
+      ],
       "note": "Het lied verbindt het kruis met de hoop op nieuw leven."
     },
     {
@@ -101,6 +139,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "cross",
+        "faith"
       ],
       "note": "Het lied volgt Jezus op zijn weg naar Pasen."
     },
@@ -112,6 +154,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy"
+      ],
       "note": "De oude paasroep verkondigt de verrijzenis."
     },
     {
@@ -121,6 +167,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "praise"
       ],
       "note": "Het refrein bezingt de overwinning van de verrezen Heer."
     },
@@ -132,6 +182,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy"
+      ],
       "note": "Het lied geeft stem aan de paasvreugde van de gemeenschap."
     },
     {
@@ -141,6 +195,10 @@
       ],
       "seasons": [
         "ORDINARY_TIME"
+      ],
+      "themes": [
+        "joy",
+        "unity"
       ],
       "note": "Het lied bezingt de vreugde om samen te komen."
     },
@@ -152,6 +210,11 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "unity",
+        "word",
+        "faith"
+      ],
       "note": "Het lied gaat over het huis waar mensen Gods Woord horen."
     },
     {
@@ -162,12 +225,21 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "praise",
+        "creation"
+      ],
       "note": "Het lied bezingt Gods nabijheid bij wie samenkomen."
     },
     {
       "title": "Zolang er mensen zijn op aarde",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "creation",
+        "thanksgiving",
+        "trust"
       ],
       "note": "Het lied dankt God voor wat Hij geeft."
     },
@@ -176,12 +248,20 @@
       "parts": [
         "gifts"
       ],
+      "themes": [
+        "eucharist",
+        "creation"
+      ],
       "note": "Het lied verbindt brood en wijn met het leven van mensen."
     },
     {
       "title": "Ubi caritas",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "love",
+        "unity"
       ],
       "note": "Het gezang verbindt de communie met liefde en eenheid."
     },
@@ -190,6 +270,10 @@
       "parts": [
         "communion"
       ],
+      "themes": [
+        "eucharist",
+        "faith"
+      ],
       "note": "De hymne nodigt uit tot aanbidding na de communie."
     },
     {
@@ -197,12 +281,21 @@
       "parts": [
         "closing"
       ],
+      "themes": [
+        "thanksgiving",
+        "praise"
+      ],
       "note": "Het danklied draagt de viering mee de week in."
     },
     {
       "title": "Ga met God en Hij zal met je zijn",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "mission",
+        "trust",
+        "peace"
       ],
       "note": "Het lied sluit aan bij de zegen en de wegzending."
     }

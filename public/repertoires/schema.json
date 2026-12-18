@@ -39,7 +39,7 @@
           "parts": { "type": "array", "minItems": 1, "items": { "enum": ["entrance", "gifts", "communion", "closing"] } },
           "seasons": { "type": "array", "items": { "enum": ["ADVENT", "CHRISTMAS", "LENT", "EASTER_TRIDUUM", "EASTER", "ORDINARY_TIME"] } },
           "celebrations": { "type": "array", "items": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,59}$" }, "description": "Calendar event keys, such as Epiphany or OrdSunday5." },
-          "themes": { "type": "array", "items": { "type": "string", "maxLength": 60 }, "description": "Reserved for matching songs to the day's readings." },
+          "themes": { "type": "array", "items": { "enum": ["hope", "waiting", "light", "joy", "peace", "faith", "trust", "love", "mercy", "forgiveness", "conversion", "healing", "calling", "mission", "service", "word", "prayer", "eucharist", "baptism", "shepherd", "kingdom", "justice", "humility", "praise", "thanksgiving", "creation", "cross", "resurrection", "spirit", "unity", "family", "mary"] }, "description": "Matched with the themes of the day's readings." },
           "note": { "type": "string", "maxLength": 200, "description": "Why the song fits, shown with the suggestion." }
         }
       }

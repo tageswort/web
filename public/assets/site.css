@@ -145,6 +145,7 @@ button:disabled { opacity: 0.48; cursor: default; }
 .plan-fields form { margin-top: 0.75rem; }
 .plan-fields form button { justify-self: start; }
 .plan-field { display: grid; gap: 0.4rem; }
+.plan-themes { color: var(--accent); font-size: 0.9rem; }
 .plan-suggestions summary { width: fit-content; color: var(--accent); cursor: pointer; }
 .plan-suggestions ul { margin: 0.5rem 0; padding-inline-start: 1.4rem; }
 .plan-suggestions li { margin-block: 0.5rem; }

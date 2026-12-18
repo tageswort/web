@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { accountConfig } from "../public/assets/account.js";
-import { syncedDocuments, writeLocal } from "../public/assets/storage.js?v=9";
+import { syncedDocuments, writeLocal } from "../public/assets/storage.js?v=10";
 import { reconcile, sameValue } from "../public/assets/sync.js";
 
 const key = "tageswort.rosary";

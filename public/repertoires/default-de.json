@@ -12,6 +12,10 @@
       "celebrations": [
         "Epiphany"
       ],
+      "themes": [
+        "light",
+        "joy"
+      ],
       "note": "Das Lied folgt den Sterndeutern auf ihrem Weg zu Christus."
     },
     {
@@ -21,6 +25,10 @@
       ],
       "celebrations": [
         "HolyFamily"
+      ],
+      "themes": [
+        "love",
+        "humility"
       ],
       "note": "Das Lied blickt auf das Kind in der Krippe."
     },
@@ -32,6 +40,10 @@
       "celebrations": [
         "Advent4"
       ],
+      "themes": [
+        "mary",
+        "waiting"
+      ],
       "note": "Das Lied begleitet Maria kurz vor der Geburt Jesu."
     },
     {
@@ -41,6 +53,11 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "joy",
+        "kingdom"
       ],
       "note": "Das Lied bittet den kommenden Herrn herein und eröffnet die Feier im Advent."
     },
@@ -52,6 +69,10 @@
       "seasons": [
         "ADVENT"
       ],
+      "themes": [
+        "waiting",
+        "hope"
+      ],
       "note": "Der Ruf nach dem Erlöser trifft die Erwartung des Advents."
     },
     {
@@ -61,6 +82,11 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "joy",
+        "light"
       ],
       "note": "Das Bild der wachenden Jungfrauen verbindet Erwartung und Freude."
     },
@@ -72,6 +98,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "joy",
+        "praise"
+      ],
       "note": "Die Einladung zur Anbetung passt zu einer Feier der Weihnachtszeit."
     },
     {
@@ -81,6 +111,11 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "mary",
+        "hope",
+        "light"
       ],
       "note": "Das Lied verbindet die Verheißung Jesajas mit der Geburt Jesu."
     },
@@ -92,6 +127,11 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "praise",
+        "joy",
+        "humility"
+      ],
       "note": "Das Lied dankt für die Menschwerdung Gottes."
     },
     {
@@ -101,6 +141,11 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "forgiveness",
+        "mercy"
       ],
       "note": "Die Bitte um Umkehr und Vergebung prägt die Fastenzeit."
     },
@@ -112,6 +157,10 @@
       "seasons": [
         "LENT"
       ],
+      "themes": [
+        "cross",
+        "love"
+      ],
       "note": "Das Lied führt zur Betrachtung des Leidens Christi."
     },
     {
@@ -121,6 +170,11 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "cross",
+        "service",
+        "calling"
       ],
       "note": "Das Bild vom Weizenkorn passt zum Weg der Nachfolge."
     },
@@ -132,6 +186,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy"
+      ],
       "note": "Der alte Osterruf verkündet die Auferstehung unmittelbar."
     },
     {
@@ -141,6 +199,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "praise"
       ],
       "note": "Das Lied erzählt die Osterbotschaft und antwortet mit dem Halleluja."
     },
@@ -152,6 +214,11 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy",
+        "praise"
+      ],
       "note": "Das Lied gibt der Osterfreude der Gemeinde eine Stimme."
     },
     {
@@ -161,6 +228,11 @@
       ],
       "seasons": [
         "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise",
+        "thanksgiving",
+        "trust"
       ],
       "note": "Ein Loblied gibt der Gemeinde zu Beginn der Messe eine gemeinsame Stimme."
     },
@@ -172,6 +244,11 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "praise",
+        "joy",
+        "thanksgiving"
+      ],
       "note": "Der Psalm 100 lädt ein, mit Dank vor Gott zu treten."
     },
     {
@@ -182,12 +259,20 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "unity",
+        "faith"
+      ],
       "note": "Das Lied singt von der Kirche, zu der sich die Gemeinde versammelt."
     },
     {
       "title": "Herr, wir bringen in Brot und Wein",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "eucharist",
+        "service"
       ],
       "note": "Das Lied verbindet Brot und Wein mit unserem eigenen Leben."
     },
@@ -196,12 +281,19 @@
       "parts": [
         "gifts"
       ],
+      "themes": [
+        "creation",
+        "thanksgiving"
+      ],
       "note": "Das Lied dankt für die Gaben der Schöpfung und der Arbeit."
     },
     {
       "title": "O heilige Seelenspeise",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "eucharist"
       ],
       "note": "Das Lied betrachtet die Eucharistie als Nahrung auf dem Weg."
     },
@@ -210,6 +302,10 @@
       "parts": [
         "communion"
       ],
+      "themes": [
+        "eucharist",
+        "faith"
+      ],
       "note": "Der Hymnus lädt zur Anbetung nach dem Empfang der Kommunion ein."
     },
     {
@@ -217,12 +313,20 @@
       "parts": [
         "closing"
       ],
+      "themes": [
+        "praise",
+        "trust"
+      ],
       "note": "Das Loblied trägt den Dank der Feier in die neue Woche."
     },
     {
       "title": "Nun danket alle Gott",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "thanksgiving",
+        "praise"
       ],
       "note": "Das Danklied schließt die Feier ab und begleitet die Gemeinde nach Hause."
     }

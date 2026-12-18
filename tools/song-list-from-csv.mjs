@@ -50,6 +50,7 @@ export function songListFromCSV(text, { id, name, language, songbook = [] }) {
       parts: words(cell(row, "parts")),
       seasons: words(cell(row, "seasons").toUpperCase()),
       celebrations: words(cell(row, "celebrations")),
+      themes: words(cell(row, "themes").toLowerCase()),
       note: cell(row, "note") || undefined,
     }).filter(([key, value]) => value !== undefined && (key === "parts" || !Array.isArray(value) || value.length))));
   const list = { format: repertoireFormat, id, name, language, ...(songbooks.length ? { songbooks } : {}), songs };

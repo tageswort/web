@@ -1,0 +1,1383 @@
+{
+ "format": "tageswort.reading-themes/1",
+ "note": "Themes of the readings for every Sunday and feast in the three-year cycle, and for feasts that can fall on a Sunday, by calendar event key and Sunday cycle.",
+ "themes": [
+  "hope",
+  "waiting",
+  "light",
+  "joy",
+  "peace",
+  "faith",
+  "trust",
+  "love",
+  "mercy",
+  "forgiveness",
+  "conversion",
+  "healing",
+  "calling",
+  "mission",
+  "service",
+  "word",
+  "prayer",
+  "eucharist",
+  "baptism",
+  "shepherd",
+  "kingdom",
+  "justice",
+  "humility",
+  "praise",
+  "thanksgiving",
+  "creation",
+  "cross",
+  "resurrection",
+  "spirit",
+  "unity",
+  "family",
+  "mary"
+ ],
+ "celebrations": {
+  "Advent1": {
+   "A": [
+    "waiting",
+    "hope",
+    "light"
+   ],
+   "B": [
+    "waiting",
+    "hope",
+    "conversion"
+   ],
+   "C": [
+    "waiting",
+    "hope",
+    "justice"
+   ]
+  },
+  "Advent2": {
+   "A": [
+    "conversion",
+    "waiting",
+    "justice"
+   ],
+   "B": [
+    "conversion",
+    "hope",
+    "waiting"
+   ],
+   "C": [
+    "conversion",
+    "hope",
+    "joy"
+   ]
+  },
+  "Advent3": {
+   "A": [
+    "joy",
+    "healing",
+    "waiting"
+   ],
+   "B": [
+    "joy",
+    "light",
+    "mission"
+   ],
+   "C": [
+    "joy",
+    "justice",
+    "conversion"
+   ]
+  },
+  "Advent4": {
+   "A": [
+    "mary",
+    "trust",
+    "family"
+   ],
+   "B": [
+    "mary",
+    "calling",
+    "trust"
+   ],
+   "C": [
+    "mary",
+    "joy",
+    "faith"
+   ]
+  },
+  "Christmas": {
+   "A": [
+    "joy",
+    "light",
+    "peace"
+   ],
+   "B": [
+    "joy",
+    "light",
+    "peace"
+   ],
+   "C": [
+    "joy",
+    "light",
+    "peace"
+   ]
+  },
+  "HolyFamily": {
+   "A": [
+    "family",
+    "trust",
+    "love"
+   ],
+   "B": [
+    "family",
+    "faith",
+    "light"
+   ],
+   "C": [
+    "family",
+    "faith",
+    "love"
+   ]
+  },
+  "MaryMotherOfGod": {
+   "A": [
+    "mary",
+    "peace",
+    "praise"
+   ],
+   "B": [
+    "mary",
+    "peace",
+    "praise"
+   ],
+   "C": [
+    "mary",
+    "peace",
+    "praise"
+   ]
+  },
+  "Christmas2": {
+   "A": [
+    "word",
+    "light",
+    "creation"
+   ],
+   "B": [
+    "word",
+    "light",
+    "creation"
+   ],
+   "C": [
+    "word",
+    "light",
+    "creation"
+   ]
+  },
+  "Epiphany": {
+   "A": [
+    "light",
+    "mission",
+    "praise"
+   ],
+   "B": [
+    "light",
+    "mission",
+    "praise"
+   ],
+   "C": [
+    "light",
+    "mission",
+    "praise"
+   ]
+  },
+  "BaptismLord": {
+   "A": [
+    "baptism",
+    "spirit",
+    "justice"
+   ],
+   "B": [
+    "baptism",
+    "spirit",
+    "word"
+   ],
+   "C": [
+    "baptism",
+    "spirit",
+    "hope"
+   ]
+  },
+  "OrdSunday2": {
+   "A": [
+    "calling",
+    "light",
+    "mission"
+   ],
+   "B": [
+    "calling",
+    "word",
+    "faith"
+   ],
+   "C": [
+    "joy",
+    "faith",
+    "family"
+   ]
+  },
+  "OrdSunday3": {
+   "A": [
+    "calling",
+    "light",
+    "conversion"
+   ],
+   "B": [
+    "calling",
+    "conversion",
+    "mission"
+   ],
+   "C": [
+    "word",
+    "mission",
+    "joy"
+   ]
+  },
+  "OrdSunday4": {
+   "A": [
+    "humility",
+    "justice",
+    "kingdom"
+   ],
+   "B": [
+    "word",
+    "healing",
+    "calling"
+   ],
+   "C": [
+    "calling",
+    "love",
+    "trust"
+   ]
+  },
+  "OrdSunday5": {
+   "A": [
+    "light",
+    "justice",
+    "mission"
+   ],
+   "B": [
+    "healing",
+    "prayer",
+    "mission"
+   ],
+   "C": [
+    "calling",
+    "mission",
+    "faith"
+   ]
+  },
+  "OrdSunday6": {
+   "A": [
+    "justice",
+    "love",
+    "forgiveness"
+   ],
+   "B": [
+    "healing",
+    "mercy",
+    "faith"
+   ],
+   "C": [
+    "trust",
+    "kingdom",
+    "justice"
+   ]
+  },
+  "OrdSunday7": {
+   "A": [
+    "love",
+    "forgiveness",
+    "mercy"
+   ],
+   "B": [
+    "healing",
+    "forgiveness",
+    "faith"
+   ],
+   "C": [
+    "love",
+    "mercy",
+    "forgiveness"
+   ]
+  },
+  "OrdSunday8": {
+   "A": [
+    "trust",
+    "creation",
+    "kingdom"
+   ],
+   "B": [
+    "love",
+    "joy",
+    "conversion"
+   ],
+   "C": [
+    "word",
+    "conversion",
+    "humility"
+   ]
+  },
+  "OrdSunday9": {
+   "A": [
+    "word",
+    "faith",
+    "trust"
+   ],
+   "B": [
+    "healing",
+    "justice",
+    "mercy"
+   ],
+   "C": [
+    "faith",
+    "humility",
+    "healing"
+   ]
+  },
+  "OrdSunday10": {
+   "A": [
+    "mercy",
+    "calling",
+    "conversion"
+   ],
+   "B": [
+    "family",
+    "faith",
+    "conversion"
+   ],
+   "C": [
+    "resurrection",
+    "mercy",
+    "healing"
+   ]
+  },
+  "OrdSunday11": {
+   "A": [
+    "mission",
+    "calling",
+    "shepherd"
+   ],
+   "B": [
+    "kingdom",
+    "hope",
+    "creation"
+   ],
+   "C": [
+    "forgiveness",
+    "love",
+    "mercy"
+   ]
+  },
+  "OrdSunday12": {
+   "A": [
+    "trust",
+    "mission",
+    "faith"
+   ],
+   "B": [
+    "faith",
+    "trust",
+    "creation"
+   ],
+   "C": [
+    "cross",
+    "faith",
+    "calling"
+   ]
+  },
+  "OrdSunday13": {
+   "A": [
+    "calling",
+    "cross",
+    "service"
+   ],
+   "B": [
+    "healing",
+    "faith",
+    "resurrection"
+   ],
+   "C": [
+    "calling",
+    "mission",
+    "cross"
+   ]
+  },
+  "OrdSunday14": {
+   "A": [
+    "humility",
+    "peace",
+    "trust"
+   ],
+   "B": [
+    "faith",
+    "calling",
+    "humility"
+   ],
+   "C": [
+    "mission",
+    "peace",
+    "joy"
+   ]
+  },
+  "OrdSunday15": {
+   "A": [
+    "word",
+    "creation",
+    "faith"
+   ],
+   "B": [
+    "mission",
+    "calling",
+    "trust"
+   ],
+   "C": [
+    "love",
+    "mercy",
+    "service"
+   ]
+  },
+  "OrdSunday16": {
+   "A": [
+    "kingdom",
+    "mercy",
+    "justice"
+   ],
+   "B": [
+    "shepherd",
+    "mercy",
+    "peace"
+   ],
+   "C": [
+    "prayer",
+    "word",
+    "service"
+   ]
+  },
+  "OrdSunday17": {
+   "A": [
+    "kingdom",
+    "joy",
+    "faith"
+   ],
+   "B": [
+    "eucharist",
+    "thanksgiving",
+    "trust"
+   ],
+   "C": [
+    "prayer",
+    "trust",
+    "mercy"
+   ]
+  },
+  "OrdSunday18": {
+   "A": [
+    "eucharist",
+    "mercy",
+    "thanksgiving"
+   ],
+   "B": [
+    "eucharist",
+    "faith",
+    "trust"
+   ],
+   "C": [
+    "humility",
+    "justice",
+    "kingdom"
+   ]
+  },
+  "OrdSunday19": {
+   "A": [
+    "faith",
+    "trust",
+    "prayer"
+   ],
+   "B": [
+    "eucharist",
+    "faith",
+    "hope"
+   ],
+   "C": [
+    "waiting",
+    "faith",
+    "trust"
+   ]
+  },
+  "OrdSunday20": {
+   "A": [
+    "faith",
+    "mercy",
+    "unity"
+   ],
+   "B": [
+    "eucharist",
+    "faith",
+    "thanksgiving"
+   ],
+   "C": [
+    "faith",
+    "cross",
+    "calling"
+   ]
+  },
+  "OrdSunday21": {
+   "A": [
+    "faith",
+    "calling",
+    "unity"
+   ],
+   "B": [
+    "faith",
+    "eucharist",
+    "trust"
+   ],
+   "C": [
+    "kingdom",
+    "unity",
+    "conversion"
+   ]
+  },
+  "OrdSunday22": {
+   "A": [
+    "cross",
+    "calling",
+    "conversion"
+   ],
+   "B": [
+    "word",
+    "justice",
+    "conversion"
+   ],
+   "C": [
+    "humility",
+    "service",
+    "justice"
+   ]
+  },
+  "OrdSunday23": {
+   "A": [
+    "forgiveness",
+    "unity",
+    "prayer"
+   ],
+   "B": [
+    "healing",
+    "faith",
+    "justice"
+   ],
+   "C": [
+    "calling",
+    "cross",
+    "faith"
+   ]
+  },
+  "OrdSunday24": {
+   "A": [
+    "forgiveness",
+    "mercy",
+    "love"
+   ],
+   "B": [
+    "cross",
+    "faith",
+    "service"
+   ],
+   "C": [
+    "mercy",
+    "forgiveness",
+    "joy"
+   ]
+  },
+  "OrdSunday25": {
+   "A": [
+    "justice",
+    "mercy",
+    "kingdom"
+   ],
+   "B": [
+    "service",
+    "humility",
+    "peace"
+   ],
+   "C": [
+    "justice",
+    "service",
+    "prayer"
+   ]
+  },
+  "OrdSunday26": {
+   "A": [
+    "conversion",
+    "humility",
+    "justice"
+   ],
+   "B": [
+    "spirit",
+    "unity",
+    "justice"
+   ],
+   "C": [
+    "justice",
+    "mercy",
+    "conversion"
+   ]
+  },
+  "OrdSunday27": {
+   "A": [
+    "kingdom",
+    "justice",
+    "peace"
+   ],
+   "B": [
+    "family",
+    "love",
+    "creation"
+   ],
+   "C": [
+    "faith",
+    "service",
+    "humility"
+   ]
+  },
+  "OrdSunday28": {
+   "A": [
+    "kingdom",
+    "joy",
+    "calling"
+   ],
+   "B": [
+    "calling",
+    "word",
+    "trust"
+   ],
+   "C": [
+    "thanksgiving",
+    "healing",
+    "faith"
+   ]
+  },
+  "OrdSunday29": {
+   "A": [
+    "justice",
+    "kingdom",
+    "faith"
+   ],
+   "B": [
+    "service",
+    "humility",
+    "cross"
+   ],
+   "C": [
+    "prayer",
+    "faith",
+    "justice"
+   ]
+  },
+  "OrdSunday30": {
+   "A": [
+    "love",
+    "justice",
+    "mercy"
+   ],
+   "B": [
+    "healing",
+    "faith",
+    "joy"
+   ],
+   "C": [
+    "prayer",
+    "humility",
+    "mercy"
+   ]
+  },
+  "OrdSunday31": {
+   "A": [
+    "humility",
+    "service",
+    "justice"
+   ],
+   "B": [
+    "love",
+    "word",
+    "faith"
+   ],
+   "C": [
+    "conversion",
+    "mercy",
+    "joy"
+   ]
+  },
+  "OrdSunday32": {
+   "A": [
+    "waiting",
+    "hope",
+    "light"
+   ],
+   "B": [
+    "humility",
+    "trust",
+    "service"
+   ],
+   "C": [
+    "resurrection",
+    "hope",
+    "faith"
+   ]
+  },
+  "OrdSunday33": {
+   "A": [
+    "service",
+    "calling",
+    "hope"
+   ],
+   "B": [
+    "hope",
+    "waiting",
+    "light"
+   ],
+   "C": [
+    "hope",
+    "trust",
+    "justice"
+   ]
+  },
+  "Lent1": {
+   "A": [
+    "conversion",
+    "word",
+    "trust"
+   ],
+   "B": [
+    "conversion",
+    "baptism",
+    "hope"
+   ],
+   "C": [
+    "conversion",
+    "word",
+    "faith"
+   ]
+  },
+  "Lent2": {
+   "A": [
+    "light",
+    "calling",
+    "faith"
+   ],
+   "B": [
+    "light",
+    "trust",
+    "faith"
+   ],
+   "C": [
+    "light",
+    "faith",
+    "hope"
+   ]
+  },
+  "Lent3": {
+   "A": [
+    "baptism",
+    "faith",
+    "mission"
+   ],
+   "B": [
+    "word",
+    "conversion",
+    "cross"
+   ],
+   "C": [
+    "conversion",
+    "mercy",
+    "calling"
+   ]
+  },
+  "Lent4": {
+   "A": [
+    "light",
+    "healing",
+    "faith"
+   ],
+   "B": [
+    "light",
+    "love",
+    "mercy"
+   ],
+   "C": [
+    "mercy",
+    "forgiveness",
+    "joy"
+   ]
+  },
+  "Lent5": {
+   "A": [
+    "resurrection",
+    "faith",
+    "spirit"
+   ],
+   "B": [
+    "cross",
+    "resurrection",
+    "service"
+   ],
+   "C": [
+    "mercy",
+    "forgiveness",
+    "hope"
+   ]
+  },
+  "PalmSun": {
+   "A": [
+    "cross",
+    "humility",
+    "trust"
+   ],
+   "B": [
+    "cross",
+    "humility",
+    "trust"
+   ],
+   "C": [
+    "cross",
+    "humility",
+    "trust"
+   ]
+  },
+  "HolyThursChrism": {
+   "A": [
+    "spirit",
+    "mission",
+    "service"
+   ],
+   "B": [
+    "spirit",
+    "mission",
+    "service"
+   ],
+   "C": [
+    "spirit",
+    "mission",
+    "service"
+   ]
+  },
+  "HolyThurs": {
+   "A": [
+    "eucharist",
+    "service",
+    "love"
+   ],
+   "B": [
+    "eucharist",
+    "service",
+    "love"
+   ],
+   "C": [
+    "eucharist",
+    "service",
+    "love"
+   ]
+  },
+  "GoodFri": {
+   "A": [
+    "cross",
+    "love",
+    "mercy"
+   ],
+   "B": [
+    "cross",
+    "love",
+    "mercy"
+   ],
+   "C": [
+    "cross",
+    "love",
+    "mercy"
+   ]
+  },
+  "EasterVigil": {
+   "A": [
+    "resurrection",
+    "light",
+    "baptism"
+   ],
+   "B": [
+    "resurrection",
+    "light",
+    "baptism"
+   ],
+   "C": [
+    "resurrection",
+    "light",
+    "baptism"
+   ]
+  },
+  "Easter": {
+   "A": [
+    "resurrection",
+    "joy",
+    "faith"
+   ],
+   "B": [
+    "resurrection",
+    "joy",
+    "faith"
+   ],
+   "C": [
+    "resurrection",
+    "joy",
+    "faith"
+   ]
+  },
+  "Easter2": {
+   "A": [
+    "faith",
+    "mercy",
+    "unity"
+   ],
+   "B": [
+    "faith",
+    "mercy",
+    "unity"
+   ],
+   "C": [
+    "faith",
+    "mercy",
+    "healing"
+   ]
+  },
+  "Easter3": {
+   "A": [
+    "resurrection",
+    "eucharist",
+    "word"
+   ],
+   "B": [
+    "resurrection",
+    "peace",
+    "conversion"
+   ],
+   "C": [
+    "resurrection",
+    "love",
+    "calling"
+   ]
+  },
+  "Easter4": {
+   "A": [
+    "shepherd",
+    "calling",
+    "baptism"
+   ],
+   "B": [
+    "shepherd",
+    "love",
+    "unity"
+   ],
+   "C": [
+    "shepherd",
+    "trust",
+    "mission"
+   ]
+  },
+  "Easter5": {
+   "A": [
+    "faith",
+    "trust",
+    "service"
+   ],
+   "B": [
+    "unity",
+    "love",
+    "faith"
+   ],
+   "C": [
+    "love",
+    "unity",
+    "mission"
+   ]
+  },
+  "Easter6": {
+   "A": [
+    "spirit",
+    "love",
+    "hope"
+   ],
+   "B": [
+    "love",
+    "joy",
+    "unity"
+   ],
+   "C": [
+    "spirit",
+    "peace",
+    "unity"
+   ]
+  },
+  "Easter7": {
+   "A": [
+    "prayer",
+    "unity",
+    "mary"
+   ],
+   "B": [
+    "prayer",
+    "unity",
+    "word"
+   ],
+   "C": [
+    "unity",
+    "prayer",
+    "faith"
+   ]
+  },
+  "Ascension": {
+   "A": [
+    "mission",
+    "baptism",
+    "hope"
+   ],
+   "B": [
+    "mission",
+    "faith",
+    "hope"
+   ],
+   "C": [
+    "mission",
+    "joy",
+    "spirit"
+   ]
+  },
+  "Pentecost": {
+   "A": [
+    "spirit",
+    "unity",
+    "mission"
+   ],
+   "B": [
+    "spirit",
+    "unity",
+    "mission"
+   ],
+   "C": [
+    "spirit",
+    "unity",
+    "mission"
+   ]
+  },
+  "Trinity": {
+   "A": [
+    "love",
+    "mercy",
+    "faith"
+   ],
+   "B": [
+    "mission",
+    "baptism",
+    "faith"
+   ],
+   "C": [
+    "spirit",
+    "creation",
+    "hope"
+   ]
+  },
+  "JesusChristEternalHighPriest": {
+   "A": [
+    "prayer",
+    "cross",
+    "trust"
+   ],
+   "B": [
+    "eucharist",
+    "love",
+    "cross"
+   ],
+   "C": [
+    "prayer",
+    "unity",
+    "calling"
+   ]
+  },
+  "CorpusChristi": {
+   "A": [
+    "eucharist",
+    "word",
+    "unity"
+   ],
+   "B": [
+    "eucharist",
+    "thanksgiving",
+    "unity"
+   ],
+   "C": [
+    "eucharist",
+    "thanksgiving",
+    "service"
+   ]
+  },
+  "SacredHeart": {
+   "A": [
+    "love",
+    "humility",
+    "trust"
+   ],
+   "B": [
+    "love",
+    "mercy",
+    "cross"
+   ],
+   "C": [
+    "love",
+    "shepherd",
+    "mercy"
+   ]
+  },
+  "ChristKing": {
+   "A": [
+    "kingdom",
+    "service",
+    "justice"
+   ],
+   "B": [
+    "kingdom",
+    "faith",
+    "justice"
+   ],
+   "C": [
+    "kingdom",
+    "mercy",
+    "hope"
+   ]
+  },
+  "AllSaints": {
+   "A": [
+    "kingdom",
+    "joy",
+    "hope"
+   ],
+   "B": [
+    "kingdom",
+    "joy",
+    "hope"
+   ],
+   "C": [
+    "kingdom",
+    "joy",
+    "hope"
+   ]
+  },
+  "Assumption": {
+   "A": [
+    "mary",
+    "praise",
+    "hope"
+   ],
+   "B": [
+    "mary",
+    "praise",
+    "hope"
+   ],
+   "C": [
+    "mary",
+    "praise",
+    "hope"
+   ]
+  },
+  "ImmaculateConception": {
+   "A": [
+    "mary",
+    "hope",
+    "calling"
+   ],
+   "B": [
+    "mary",
+    "hope",
+    "calling"
+   ],
+   "C": [
+    "mary",
+    "hope",
+    "calling"
+   ]
+  },
+  "StJoseph": {
+   "A": [
+    "family",
+    "trust",
+    "faith"
+   ],
+   "B": [
+    "family",
+    "trust",
+    "faith"
+   ],
+   "C": [
+    "family",
+    "trust",
+    "faith"
+   ]
+  },
+  "Annunciation": {
+   "A": [
+    "mary",
+    "calling",
+    "trust"
+   ],
+   "B": [
+    "mary",
+    "calling",
+    "trust"
+   ],
+   "C": [
+    "mary",
+    "calling",
+    "trust"
+   ]
+  },
+  "NativityJohnBaptist": {
+   "A": [
+    "calling",
+    "mission",
+    "joy"
+   ],
+   "B": [
+    "calling",
+    "mission",
+    "joy"
+   ],
+   "C": [
+    "calling",
+    "mission",
+    "joy"
+   ]
+  },
+  "StsPeterPaulAp": {
+   "A": [
+    "faith",
+    "mission",
+    "unity"
+   ],
+   "B": [
+    "faith",
+    "mission",
+    "unity"
+   ],
+   "C": [
+    "faith",
+    "mission",
+    "unity"
+   ]
+  },
+  "Transfiguration": {
+   "A": [
+    "light",
+    "faith",
+    "calling"
+   ],
+   "B": [
+    "light",
+    "faith",
+    "calling"
+   ],
+   "C": [
+    "light",
+    "faith",
+    "calling"
+   ]
+  },
+  "ExaltationCross": {
+   "A": [
+    "cross",
+    "love",
+    "mercy"
+   ],
+   "B": [
+    "cross",
+    "love",
+    "mercy"
+   ],
+   "C": [
+    "cross",
+    "love",
+    "mercy"
+   ]
+  },
+  "DedicationLateran": {
+   "A": [
+    "unity",
+    "praise",
+    "baptism"
+   ],
+   "B": [
+    "unity",
+    "praise",
+    "baptism"
+   ],
+   "C": [
+    "unity",
+    "praise",
+    "baptism"
+   ]
+  },
+  "Presentation": {
+   "A": [
+    "light",
+    "family",
+    "faith"
+   ],
+   "B": [
+    "light",
+    "family",
+    "faith"
+   ],
+   "C": [
+    "light",
+    "family",
+    "faith"
+   ]
+  },
+  "VerjaardagWijdingKerken": {
+   "A": [
+    "unity",
+    "praise",
+    "prayer"
+   ],
+   "B": [
+    "unity",
+    "praise",
+    "prayer"
+   ],
+   "C": [
+    "unity",
+    "praise",
+    "prayer"
+   ]
+  },
+  "Willibrord": {
+   "A": [
+    "mission",
+    "calling",
+    "faith"
+   ],
+   "B": [
+    "mission",
+    "calling",
+    "faith"
+   ],
+   "C": [
+    "mission",
+    "calling",
+    "faith"
+   ]
+  }
+ }
+}

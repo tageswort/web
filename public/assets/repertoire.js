@@ -6,6 +6,10 @@
 export const repertoireFormat = "tageswort.repertoire/1";
 export const songParts = ["entrance", "gifts", "communion", "closing"];
 export const seasons = ["ADVENT", "CHRISTMAS", "LENT", "EASTER_TRIDUUM", "EASTER", "ORDINARY_TIME"];
+/** Themes that describe both songs and the readings of a day, as in api/reading-themes.json. */
+export const themeVocabulary = ["hope", "waiting", "light", "joy", "peace", "faith", "trust", "love", "mercy", "forgiveness",
+  "conversion", "healing", "calling", "mission", "service", "word", "prayer", "eucharist", "baptism", "shepherd", "kingdom",
+  "justice", "humility", "praise", "thanksgiving", "creation", "cross", "resurrection", "spirit", "unity", "family", "mary"];
 // Account sync stores a document of up to 64 KB, and the database writes JSON a little longer.
 export const limits = { bytes: 50000, songs: 1000, songbooks: 20, name: 120, title: 120, number: 12, note: 200, short: 12, tag: 60 };
 
@@ -76,7 +80,10 @@ export function validateRepertoire(data) {
           if (typeof key !== "string" || !eventKey.test(key)) throw new InvalidList(`${at} must be a calendar event key such as Epiphany.`);
           return key;
         }),
-        themes: list(song.themes, `${path}.themes`, (theme, at) => text(theme, at, limits.tag)),
+        themes: list(song.themes, `${path}.themes`, (theme, at) => {
+          if (!themeVocabulary.includes(theme)) throw new InvalidList(`${at} must be one of the themes listed in docs/song-lists.md, such as hope or mercy.`);
+          return theme;
+        }),
         note: text(song.note, `${path}.note`, limits.note, false),
       };
     });
@@ -94,20 +101,26 @@ export function songLabel(song, repertoire) {
   return `${song.title} (${book.short ?? book.id.toUpperCase()} ${song.number})`;
 }
 
+const strongSeasons = new Set(["ADVENT", "CHRISTMAS", "LENT", "EASTER_TRIDUUM", "EASTER"]);
+
 /**
- * Suggests songs for one part of Mass: first those for the celebration, then those
- * for the season, then those for any time. The order in the list breaks ties.
+ * Suggests songs for one part of Mass. A song for the day's celebration comes first.
+ * Songs for the season or for any time follow, ranked by the themes they share with
+ * the readings. The great seasons outweigh three shared themes, Ordinary Time two.
+ * The order in the list breaks ties. `describe` explains a match by shared themes.
  */
-export function suggestSongs(repertoire, part, { key, season }, limit = 5) {
+export function suggestSongs(repertoire, part, { key, season, themes = [] }, limit = 5, describe) {
   const scored = [];
   repertoire?.songs.forEach((song, index) => {
     if (!song.parts.includes(part)) return;
     const forCelebration = song.celebrations.includes(key);
     const forSeason = song.seasons.includes(season);
-    const anyTime = !song.celebrations.length && !song.seasons.length;
-    const score = forCelebration ? 3 : forSeason ? 2 : anyTime ? 1 : 0;
-    if (score) scored.push({ score, index, song });
+    if (!forCelebration && !forSeason && (song.celebrations.length || song.seasons.length)) return;
+    const shared = song.themes.filter((theme) => themes.includes(theme));
+    const score = (forCelebration ? 100 : 0) + (forSeason ? (strongSeasons.has(season) ? 40 : 15) : 0) + Math.min(shared.length, 3) * 10;
+    scored.push({ score, index, song, shared });
   });
   scored.sort((a, b) => b.score - a.score || a.index - b.index);
-  return scored.slice(0, limit).map(({ song }) => [songLabel(song, repertoire), song.note ?? ""]);
+  return scored.slice(0, limit).map(({ song, shared }) =>
+    [songLabel(song, repertoire), song.note ?? (shared.length && describe ? describe(shared) : "")]);
 }

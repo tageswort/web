@@ -28,12 +28,16 @@ Every list uses the same format, whether it is built into Tageswort, published f
 | `parts` | `entrance`, `gifts`, `communion`, or `closing` |
 | `seasons` | `ADVENT`, `CHRISTMAS`, `LENT`, `EASTER_TRIDUUM`, `EASTER`, or `ORDINARY_TIME` |
 | `celebrations` | Event keys from the calendar files, such as `Epiphany`, `Pentecost`, `ChristKing`, or `OrdSunday5` |
-| `themes` | Optional and reserved for matching songs to the day's readings |
+| `themes` | Optional. Themes from the list below, matched with the themes of the day's readings |
 | `note` | Optional. Why the song fits, in up to 200 characters |
 
 ## How suggestions are chosen
 
-For each part of Mass, the Liturgy Helper suggests up to five songs: first those for the day's celebration, then those for its season, then songs without a season or celebration, which fit any time. Songs that name another season or celebration are left out. Within each group the order of the list decides. The team can always change the suggestions by hand.
+For each part of Mass, the Liturgy Helper suggests up to five songs. Songs for the day's celebration come first. Songs for the season and songs without a season or celebration, which fit any time, follow, ranked by the themes they share with the day's readings. A song for Advent, Christmas, Lent, or Easter stays ahead of any song for any time. In Ordinary Time, a song for any time that shares three themes with the readings comes before a song for Ordinary Time that shares none. Songs that name another season or celebration are left out, and the order of the list breaks ties. The team can always change the suggestions by hand.
+
+`public/api/reading-themes.json` gives the themes of the readings for every Sunday and feast in the three-year cycle. The Liturgy Helper shows them above the readings. These are the themes:
+
+`hope`, `waiting`, `light`, `joy`, `peace`, `faith`, `trust`, `love`, `mercy`, `forgiveness`, `conversion`, `healing`, `calling`, `mission`, `service`, `word`, `prayer`, `eucharist`, `baptism`, `shepherd`, `kingdom`, `justice`, `humility`, `praise`, `thanksgiving`, `creation`, `cross`, `resurrection`, `spirit`, `unity`, `family`, `mary`
 
 ## Using a list
 
@@ -44,7 +48,7 @@ For each part of Mass, the Liturgy Helper suggests up to five songs: first those
 
 ## From a spreadsheet
 
-A community can collect its songs in a spreadsheet with the columns `approved`, `book`, `number`, `title`, `parts`, `seasons`, `celebrations`, and `note`. Several parts, seasons, or celebrations are separated by spaces. Only rows marked `yes` in `approved` are used, if that column exists. Save it as CSV and convert it:
+A community can collect its songs in a spreadsheet with the columns `approved`, `book`, `number`, `title`, `parts`, `seasons`, `celebrations`, `themes`, and `note`. Several parts, seasons, celebrations, or themes are separated by spaces. Only rows marked `yes` in `approved` are used, if that column exists. Save it as CSV and convert it:
 
 ```sh
 node tools/song-list-from-csv.mjs songs.csv --id kki-auckland --name "KKI Auckland" \

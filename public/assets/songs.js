@@ -1,6 +1,6 @@
-import { language } from "./i18n.js?v=9";
-import { validateRepertoire } from "./repertoire.js?v=9";
-import { importedListKey, readLocal } from "./storage.js?v=9";
+import { language } from "./i18n.js?v=10";
+import { validateRepertoire } from "./repertoire.js?v=10";
+import { importedListKey, readLocal } from "./storage.js?v=10";
 
 const downloads = new Map();
 
@@ -22,6 +22,13 @@ export async function hostedLists() {
 
 export function importedList() {
   return validateRepertoire(readLocal(importedListKey, null) ?? {}).repertoire ?? null;
+}
+
+/** The themes of a celebration's readings in the given Sunday cycle, such as ["calling", "word"]. */
+export async function readingThemes(key, cycle) {
+  const data = await fetchJSON("/api/reading-themes.json");
+  const themes = data?.celebrations?.[key]?.[cycle];
+  return Array.isArray(themes) ? themes : [];
 }
 
 /** The list the Liturgy Helper suggests from. It falls back to the built-in list of the language. */

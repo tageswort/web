@@ -12,6 +12,10 @@
       "seasons": [
         "ADVENT"
       ],
+      "themes": [
+        "waiting",
+        "hope"
+      ],
       "note": "O apelo repetido pelo Emanuel exprime a espera do Advento."
     },
     {
@@ -21,6 +25,11 @@
       ],
       "seasons": [
         "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope",
+        "mercy"
       ],
       "note": "A súplica pela vinda do Salvador é própria do Advento."
     },
@@ -32,6 +41,10 @@
       "seasons": [
         "ADVENT"
       ],
+      "themes": [
+        "hope",
+        "waiting"
+      ],
       "note": "O canto retoma a profecia de Isaías sobre o Messias."
     },
     {
@@ -41,6 +54,10 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "praise"
       ],
       "note": "O convite a adorar Cristo combina com o tempo do Natal."
     },
@@ -52,6 +69,10 @@
       "seasons": [
         "CHRISTMAS"
       ],
+      "themes": [
+        "peace",
+        "joy"
+      ],
       "note": "Um canto que toda a assembleia conhece para acolher o nascimento de Jesus."
     },
     {
@@ -61,6 +82,10 @@
       ],
       "seasons": [
         "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "praise"
       ],
       "note": "O canto anuncia a alegria do nascimento de Cristo."
     },
@@ -72,6 +97,10 @@
       "seasons": [
         "LENT"
       ],
+      "themes": [
+        "conversion",
+        "forgiveness"
+      ],
       "note": "O canto apresenta o sentido da Quaresma."
     },
     {
@@ -81,6 +110,10 @@
       ],
       "seasons": [
         "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "mercy"
       ],
       "note": "O apelo à conversão é próprio da Quaresma."
     },
@@ -92,6 +125,11 @@
       "seasons": [
         "LENT"
       ],
+      "themes": [
+        "love",
+        "cross",
+        "service"
+      ],
       "note": "O canto une o mandamento do amor à entrega de Cristo."
     },
     {
@@ -101,6 +139,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "joy"
       ],
       "note": "O canto proclama diretamente a ressurreição."
     },
@@ -112,6 +154,10 @@
       "seasons": [
         "EASTER"
       ],
+      "themes": [
+        "resurrection",
+        "joy"
+      ],
       "note": "O canto exprime a alegria pascal da assembleia."
     },
     {
@@ -121,6 +167,10 @@
       ],
       "seasons": [
         "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "praise"
       ],
       "note": "A aclamação celebra a vitória de Cristo."
     },
@@ -132,6 +182,10 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "calling",
+        "service"
+      ],
       "note": "O canto exprime a disponibilidade de quem se reúne para escutar a Deus."
     },
     {
@@ -141,6 +195,10 @@
       ],
       "seasons": [
         "ORDINARY_TIME"
+      ],
+      "themes": [
+        "conversion",
+        "justice"
       ],
       "note": "O canto prepara a assembleia para entrar na casa de Deus."
     },
@@ -152,12 +210,20 @@
       "seasons": [
         "ORDINARY_TIME"
       ],
+      "themes": [
+        "trust",
+        "hope"
+      ],
       "note": "O canto une a caminhada do povo de Deus à da comunidade."
     },
     {
       "title": "Sabes, Senhor",
       "parts": [
         "gifts"
+      ],
+      "themes": [
+        "service",
+        "humility"
       ],
       "note": "O canto oferece a Deus o pouco que temos."
     },
@@ -166,12 +232,21 @@
       "parts": [
         "gifts"
       ],
+      "themes": [
+        "calling",
+        "faith",
+        "service"
+      ],
       "note": "O canto une as oferendas à entrega da própria vida."
     },
     {
       "title": "Eu vim para que todos tenham vida",
       "parts": [
         "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "love"
       ],
       "note": "O canto une a comunhão à vida que Cristo oferece."
     },
@@ -180,6 +255,11 @@
       "parts": [
         "communion"
       ],
+      "themes": [
+        "unity",
+        "eucharist",
+        "joy"
+      ],
       "note": "O canto fala da alegria de partilhar a mesa do Senhor."
     },
     {
@@ -187,12 +267,21 @@
       "parts": [
         "closing"
       ],
+      "themes": [
+        "calling",
+        "mission"
+      ],
       "note": "O canto leva para a semana a resposta ao chamado de Deus."
     },
     {
       "title": "Pelas estradas da vida",
       "parts": [
         "closing"
+      ],
+      "themes": [
+        "mary",
+        "trust",
+        "mission"
       ],
       "note": "O canto pede a companhia de Maria no caminho de cada dia."
     }
