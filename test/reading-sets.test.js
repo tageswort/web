@@ -9,10 +9,10 @@ const mass = { first_reading: "Acts 2:1-11", responsorial_psalm: "Psalm 104:1", 
 test("a day has one set of readings, or one for each of its Masses", () => {
   assert.deepEqual(readingSets(mass), { "": mass });
   assert.deepEqual(readingSets({ vigil: { ...mass, gospel: "John 7:37-39" }, day: mass }), { vigil: { ...mass, gospel: "John 7:37-39" }, day: mass });
-  // A Mass without all its readings can't be planned, and a procession isn't part of a plan yet.
+  // A Mass without all its readings can't be planned. Further readings, as on Palm Sunday, are listed as well.
   const { gospel, ...incomplete } = mass;
   assert.deepEqual(readingSets({ vigil: incomplete, day: mass }), { day: mass });
-  assert.deepEqual(readingSets({ ...mass, palm_gospel: "Mark 11:1-10" }), {});
+  assert.deepEqual(readingSets({ palm_gospel: "Mark 11:1-10", ...mass }), { "": { palm_gospel: "Mark 11:1-10", ...mass } });
   assert.deepEqual(readingSets(undefined), {});
 });
 
@@ -23,9 +23,9 @@ test("every Sunday can be planned, except those listed here", () => {
       for (const day of JSON.parse(readFileSync(new URL(`../public/api/calendar/${year}/${calendar}.json`, import.meta.url))).days) {
         if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0) continue;
         const main = day.events.reduce((best, event) => !best || event.rank > best.rank ? event : best, null);
-        if (!Object.keys(readingSets(main.readings)).length) missing.add(main.key === "PalmSun" ? "PalmSun" : `${calendar} ${day.date}`);
+        if (!Object.keys(readingSets(main.readings)).length) missing.add(`${calendar} ${day.date}`);
       }
     }
   }
-  assert.deepEqual([...missing].sort(), ["PalmSun", "nl 2026-10-25", "nl 2027-11-07", "pt 2027-02-07"]);
+  assert.deepEqual([...missing].sort(), ["nl 2026-10-25", "nl 2027-11-07", "pt 2027-02-07"]);
 });

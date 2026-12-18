@@ -43,6 +43,13 @@ export function formatDate(date) {
   return dateFormat.format(new Date(`${date}T00:00:00Z`));
 }
 
+const timeFormat = new Intl.DateTimeFormat(dateLocale, { timeStyle: "short", timeZone: "UTC" });
+
+/** A time such as "18:30" in the form the reader is used to. */
+export function formatTime(time) {
+  return timeFormat.format(new Date(`1970-01-01T${time}:00Z`));
+}
+
 export const privacyURL = language === "de" ? "/datenschutz/" : "/privacy/";
 export const termsURL = language === "de" ? "/nutzungsbedingungen/" : "/terms/";
 export const aboutURL = { de: "/ueber/", id: "/tentang/" }[language] ?? "/about/";

@@ -1,5 +1,6 @@
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=22";
 import { formatCitation, readingLabel } from "./citations.js?v=22";
-import { formatDate, language, locale, t } from "./i18n.js?v=22";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=22";
 import { feedbackLink } from "./feedback.js?v=22";
 import { newsIntentions, validSource } from "./intentions.js?v=22";
 import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=22";
@@ -10,9 +11,9 @@ import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?
 import { songLabel, songLanguages } from "./repertoire.js?v=22";
 import { loadRepertoire, readingThemes } from "./songs.js?v=22";
 import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=22";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=22";
 
-const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
-const requiredReadings = sundayReadings.filter((key) => key !== "gospel_acclamation");
+const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
 function node(tag, text = "", className = "") {
   const element = document.createElement(tag);
@@ -71,7 +72,7 @@ function suggestMore(label, options, apply, report) {
   return details;
 }
 
-function editField(label, entry, save, { options, multiline = false, name, report } = {}) {
+function editField(label, entry, save, { options, multiline = false, name, report, limit } = {}) {
   const group = node("div", "", "plan-field");
   const caption = node("label", label);
   const input = node(multiline ? "textarea" : "input");
@@ -81,6 +82,7 @@ function editField(label, entry, save, { options, multiline = false, name, repor
   input.spellcheck = multiline;
   if (name) input.dataset.planField = name;
   if (multiline) input.rows = 2;
+  if (limit) input.maxLength = limit;
   input.value = entry.text;
   input.addEventListener("input", () => {
     entry.text = input.value;
@@ -194,10 +196,10 @@ function readingFields(readings, draft, save) {
   return group;
 }
 
-/** Whether these are the readings of a usual Sunday Mass, and nothing else, such as a procession. */
+/** Whether these are the readings of one Mass, with all that a Sunday needs. */
 function isComplete(readings) {
   return Boolean(readings) && typeof readings === "object" && requiredReadings.every((key) => readings[key])
-    && Object.entries(readings).every(([key, value]) => sundayReadings.includes(key) && typeof value === "string" && value.trim());
+    && Object.values(readings).every((value) => typeof value === "string" && value.trim());
 }
 
 /**
@@ -267,6 +269,7 @@ function makeDraft(context, saved) {
   const readingSet = context.readingSets.includes(saved?.readingSet) ? saved.readingSet : context.usualSet;
   const { readings, suggestions, musicFor } = context.forSet(readingSet);
   const songLanguage = context.songLanguages.includes(saved?.songLanguage) ? saved.songLanguage : "";
+  const additions = validAdditions(saved?.additions);
   return {
     songLanguage,
     ...(context.readingSets.length ? { readingSet } : {}),
@@ -281,13 +284,19 @@ function makeDraft(context, saved) {
     reflection: draftEntry(saved?.reflection, suggestions.reflection),
     music: draftMusic(musicFor(songLanguage), saved?.music),
     intentions: Object.fromEntries(intentionParts.map((key) => [key, draftEntry(saved?.intentions?.[key], suggestions.intentions[key])])),
+    additions,
+    timeline: validTimeline(saved?.timeline, additions),
   };
 }
 
 function exportData(context, draft) {
   const { date, calendar, celebration, themes } = context;
-  const { acknowledged, ...plan } = draft;
-  return { schema_version: 1, date, language, calendar, celebration, themes, ...plan };
+  const { acknowledged, additions, timeline, ...plan } = draft;
+  const { rows, ends } = schedule(timeline, additions);
+  const times = timeline.on ? Object.fromEntries(rows.map(({ key, begins, minutes }) => [key, { begins, minutes }])) : {};
+  const parts = Object.fromEntries(rows.filter(({ addition }) => !addition).map(({ key }) => [key, times[key]]));
+  return { schema_version: 1, date, language, calendar, celebration, themes, ...plan, additions: writtenAdditions(additions, times),
+    ...(timeline.on ? { timeline: { start: timeline.start, ends, parts } } : {}) };
 }
 
 /** Notes for the team before a plan leaves the browser, each with the field it concerns. */
@@ -329,13 +338,19 @@ function planForSharing(plan) {
   const music = (key) => plan.music[key].text.trim() && `${t(`plan.${key}`)} — ${plan.music[key].text.trim()}`;
   const lectionary = Object.entries(plan.readings).map(([key, reference]) => `${readingLabel(key)} — ${formatCitation(reference)}`);
   const intents = Object.values(plan.intentions).map(({ text }) => text.trim()).filter(Boolean);
+  const at = (begins, text) => begins ? `${formatTime(begins)} · ${text}` : text;
+  const added = (place) => plan.additions.filter((item) => item.place === place).map(({ title, text, begins }) => at(begins, [title, text].filter(Boolean).join(" — ")));
+  const part = (place) => at(plan.timeline?.parts[place]?.begins, t(`plan.${place}`));
   const sections = [
-    [t("plan.introductory"), [music("entrance"), t("plan.introductoryParts")]],
-    [t("plan.word"), [plan.themes?.length && `${t("plan.themes")} — ${themeNames(plan.themes).join(", ")}`, ...lectionary, t("plan.wordParts"), plan.reflection.text.trim() && `${t("plan.reflection")} — ${plan.reflection.text.trim()}`]],
-    [t("plan.faithful"), intents],
-    [t("plan.eucharist"), [music("gifts"), t("plan.eucharistParts"), music("communion"), t("plan.afterCommunion")]],
-    [t("plan.concluding"), [t("plan.concludingParts"), music("closing")]],
-  ];
+    [t("plan.before"), added("before")],
+    [part("introductory"), [music("entrance"), t("plan.introductoryParts"), ...added("introductory")]],
+    [part("word"), [plan.themes?.length && `${t("plan.themes")} — ${themeNames(plan.themes).join(", ")}`, ...lectionary, t("plan.wordParts"), plan.reflection.text.trim() && `${t("plan.reflection")} — ${plan.reflection.text.trim()}`, ...added("word")]],
+    [part("faithful"), [...intents, ...added("faithful")]],
+    [part("eucharist"), [music("gifts"), t("plan.eucharistParts"), music("communion"), t("plan.afterCommunion"), ...added("eucharist")]],
+    [part("concluding"), [t("plan.concludingParts"), music("closing"), ...added("concluding")]],
+    [t("plan.after"), added("after")],
+    [t("plan.timeline"), plan.timeline ? [t("plan.ends", { time: formatTime(plan.timeline.ends) })] : []],
+  ].filter(([, lines]) => lines.length);
   if (plan.ministers.text.trim()) sections.push([t("plan.ministers"), [plan.ministers.text.trim()]]);
   return {
     title: plan.celebration.name,
@@ -445,6 +460,106 @@ function shareControls(getPlan, { review, acknowledged, acknowledge, focusField,
   return { card, prepareMessage };
 }
 
+const placeLabel = (place) => t(`plan.${place}`);
+
+/** One item of free text with its place in the celebration. */
+function additionField(item, number, edit, save, remove) {
+  const group = node("div", "", "plan-addition");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", `${t("plan.additions")} ${number}`);
+  const caption = node("label", t("plan.itemPlace"));
+  const select = node("select");
+  select.dataset.additionPlace = "";
+  select.append(...additionPlaces.map((place) => new Option(placeLabel(place), place)));
+  select.value = item.place;
+  select.addEventListener("change", () => {
+    item.place = select.value;
+    save();
+  });
+  caption.append(select);
+  const actions = node("div", "", "actions");
+  const control = button(t("plan.removeItem"), () => {
+    const title = item.title.text.trim() || item.notes.text.trim();
+    if (!title || confirm(t("plan.removeItemConfirm", { title: title.slice(0, 60) }))) remove();
+  });
+  control.setAttribute("aria-label", `${t("plan.removeItem")} · ${t("plan.additions")} ${number}`);
+  actions.append(control);
+  group.append(caption, edit("title", t("plan.itemTitle"), { limit: additionLimits.title }),
+    edit("notes", t("plan.itemText"), { limit: additionLimits.notes, multiline: true }), actions);
+  return group;
+}
+
+/** When each part begins, for a team that wants it. The minutes can be changed, the times follow. */
+function timelineFields(draft, save, toggle) {
+  const { timeline } = draft;
+  const box = node("div", "", "plan-field");
+  const caption = node("label", "", "check-label");
+  const check = node("input");
+  check.type = "checkbox";
+  check.dataset.showTimeline = "";
+  check.checked = timeline.on;
+  check.addEventListener("change", () => toggle(check.checked));
+  caption.append(check, t("plan.showTimeline"));
+  box.append(caption);
+  if (!timeline.on) return { box, refresh() {} };
+  const startLabel = node("label", t("plan.start"));
+  const start = node("input");
+  start.type = "time";
+  start.dataset.timelineStart = "";
+  start.addEventListener("input", () => {
+    if (!start.value) return;
+    timeline.start = start.value;
+    save();
+  });
+  startLabel.append(start);
+  const list = node("ol", "", "timeline");
+  const end = node("p", "", "timeline-end");
+  let drawn = "";
+  let inputs = new Map();
+  const titleOf = ({ key, place, addition }) => {
+    const item = addition && draft.additions.find(({ id }) => id === key);
+    return item ? item.title.text.trim() || item.notes.text.trim().split("\n")[0].slice(0, 60) : t(`plan.${place}`);
+  };
+  function refresh() {
+    const { rows, ends } = schedule(timeline, draft.additions);
+    const keys = rows.map(({ key }) => key).join();
+    if (keys !== drawn) {
+      drawn = keys;
+      inputs = new Map(rows.map(({ key }) => {
+        const minutes = node("input");
+        minutes.type = "number";
+        minutes.min = 0;
+        minutes.max = 300;
+        minutes.inputMode = "numeric";
+        minutes.dataset.timelineMinutes = key;
+        minutes.addEventListener("input", () => {
+          const value = Number(minutes.value);
+          if (minutes.value === "" || !minutes.checkValidity() || !Number.isInteger(value)) return;
+          timeline.minutes[key] = value;
+          save();
+        });
+        const row = node("li");
+        row.append(node("span", "", "timeline-time"), node("span"), minutes, node("span", "min", "quiet"));
+        return [key, { row, minutes }];
+      }));
+      list.replaceChildren(...[...inputs.values()].map(({ row }) => row));
+    }
+    for (const entry of rows) {
+      const { row, minutes } = inputs.get(entry.key);
+      const title = titleOf(entry);
+      row.children[0].textContent = formatTime(entry.begins);
+      row.children[1].textContent = title;
+      minutes.setAttribute("aria-label", `${title} · ${t("plan.minutes")}`);
+      if (document.activeElement !== minutes) minutes.value = entry.minutes;
+    }
+    if (document.activeElement !== start) start.value = timeline.start;
+    end.textContent = t("plan.ends", { time: formatTime(ends) });
+  }
+  refresh();
+  box.append(node("p", t("plan.timelineHint"), "quiet"), startLabel, list, end);
+  return { box, refresh };
+}
+
 /** `redraw` draws the plan again in place of this drawing, for a change that gives the fields other suggestions. */
 function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   const { readings, suggestions } = context;
@@ -458,8 +573,10 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     },
     focusField: (name) => target.querySelector(`[data-plan-field="${name}"]`)?.focus(),
   });
+  let timeline;
   const save = () => {
     saveDraft();
+    timeline?.refresh();
     sharing.prepareMessage();
   };
   const heading = node("h2", t("plan.title"));
@@ -512,6 +629,38 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),
     section(t("plan.concluding"), parts("concludingParts"), music("closing")),
   ];
+  const redrawAt = (selector) => {
+    save();
+    redraw();
+    target.querySelector(selector)?.focus();
+  };
+  const additions = draft.additions.map((item, index) => additionField(item, index + 1, (key, label, options) => {
+    const group = editField(label, item[key], save, { name: `additions.${item.id}.${key}`, ...options });
+    fields.push((next) => group.takeOver(next.additions[index][key]));
+    return group;
+  }, save, () => {
+    draft.additions.splice(index, 1);
+    redrawAt("[data-add-item]");
+  }));
+  const add = button(t("plan.addItem"), () => {
+    const item = newAddition();
+    draft.additions.push(item);
+    redrawAt(`[data-plan-field="additions.${item.id}.title"]`);
+  });
+  add.dataset.addItem = "";
+  add.disabled = draft.additions.length >= additionLimits.items;
+  const addActions = node("div", "", "actions");
+  addActions.append(add);
+  timeline = timelineFields(draft, save, (on) => {
+    // The first time, the Mass begins when the service details say so.
+    if (on && draft.timeline.start === validTimeline().start) draft.timeline.start = timeIn(draft.service.text) ?? draft.timeline.start;
+    draft.timeline.on = on;
+    redrawAt("[data-show-timeline]");
+  });
+  liturgySections.push(
+    section(t("plan.additions"), node("p", t("plan.additionsHint"), "quiet"), ...additions, addActions),
+    section(t("plan.timeline"), timeline.box),
+  );
   const report = node("p", "", "quiet");
   report.append(feedbackLink({
     ...about, topic: t("plan.title"),
@@ -523,9 +672,13 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     heading,
     /** Updates the fields in place, or returns false when the plan has to be drawn again. */
     takeOver(next) {
+      const places = (plan) => plan.additions.map(({ id, place }) => `${id} ${place}`).join();
+      if (places(next) !== places(draft) || next.timeline.on !== draft.timeline.on) return false;
       if (next.songLanguage !== draft.songLanguage || next.readingSet !== draft.readingSet || JSON.stringify(next.readings) !== JSON.stringify(draft.readings)) return false;
       draft.acknowledged = next.acknowledged;
       for (const field of fields) field(next);
+      Object.assign(draft.timeline, next.timeline);
+      timeline.refresh();
       sharing.prepareMessage();
       return true;
     },
