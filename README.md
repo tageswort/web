@@ -1,6 +1,6 @@
 # Tageswort web
 
-The public website uses static HTML, CSS, and JavaScript. Verse supplies the Bible edition and liturgical calendar snapshot. Published reflection and planning JSON contain the material for readers. The production selection job and its inputs live in the private recipes repository.
+The public website uses static HTML, CSS, and JavaScript. Verse supplies the Bible edition and liturgical calendar snapshot. Published reflection and planning JSON contain the material for readers. The job that selects and drafts it lives in the [recipes repository](https://github.com/tageswort/recipes), and its private inputs stay on the computer that runs it.
 
 ## Preview on Delphi
 
@@ -28,7 +28,7 @@ The translations, prayers, and hymn suggestions need a review by a native speake
 
 ### Song lists
 
-The Liturgy Helper suggests songs from a [song list](docs/song-lists.md): titles and songbook numbers with the parts of Mass, seasons, and celebrations they suit, never lyrics. Each language has a built-in list in `public/repertoires`. The Indonesian list names songs from Puji Syukur by title and number. A parish can import its own list in Settings, and published lists appear there for everyone.
+The Liturgy Helper suggests songs from a [song list](docs/song-lists.md): titles and songbook numbers with the parts of Mass, seasons, and celebrations they suit, never lyrics. Each language has a built-in list in `public/repertoires`. The Indonesian list names songs from Puji Syukur by title and number. Published lists appear in Settings for everyone; [docs/song-lists.md](docs/song-lists.md) describes how a community's songbook gets there. Any other song can be typed into a plan.
 
 ### Communities abroad
 
@@ -44,7 +44,7 @@ Liturgy Helper shows the celebration from the Sunday that begins the selected se
 
 ## Daily reflection
 
-The home page looks for the reflection of the reader's date, calendar, and language, such as `/api/reflections/nz/en/2027-01-03.json`, and shows its verse with the reason it was chosen. The private recipes repository publishes these files. Without one for the day, the page shows the featured verse in `/api/reflection.json` or `/api/reflection.<language>.json`.
+The home page looks for the reflection of the reader's date, calendar, and language, such as `/api/reflections/nz/en/2027-01-03.json`, and shows its verse with the reason it was chosen. The recipes publish these files. Without one for the day, the page shows the featured verse in `/api/reflection.json` or `/api/reflection.<language>.json`.
 
 The browser can generate a draft for a regular Sunday Mass with bundled readings. It uses built-in seasonal suggestions and keeps the draft in browser storage by calendar and date. The completed plan can be printed, exported as versioned JSON, or opened as a draft in the user's email app.
 
@@ -70,15 +70,9 @@ The public Cloudflare tunnel points at the Delphi static origin on port 8805. Th
 /opt/homebrew/bin/python3 "$HOME/Library/Application Support/Tageswort/serve.py" --port 8805 --bind 127.0.0.1 --directory "$HOME/Library/Application Support/Tageswort/site"
 ```
 
-Update the live site from this repository with these two commands. The first one leaves the published JSON alone. The second one adds files the live site doesn't have yet.
+Update the live site from this repository with `tools/deploy.sh`. It leaves the published JSON alone, above all the dated reflections and intentions, and adds files the live site doesn't have yet. Build `public/bible` first if it is missing ([docs/bible-texts.md](docs/bible-texts.md)).
 
-```sh
-SITE="$HOME/Library/Application Support/Tageswort/site"
-rsync -a --exclude '/api/account.json' --exclude '/api/reflection*.json' public/ "$SITE/"
-rsync -a --ignore-existing public/api/ "$SITE/api/"
-```
-
-After changing `serve.py`, copy it next to the site and restart the server with `launchctl kickstart -k gui/$(id -u)/com.tageswort.public-origin`. Neither command deletes anything. Pages that were opened before an update still use the older `/api/liturgy-2027.json` and `/api/sundays-2026.json`.
+After changing `serve.py`, copy it next to the site and restart the server with `launchctl kickstart -k gui/$(id -u)/com.tageswort.public-origin`. The script deletes nothing. Pages that were opened before an update still use the older `/api/liturgy-2027.json` and `/api/sundays-2026.json`.
 
 ## License
 

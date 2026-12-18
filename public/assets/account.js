@@ -1,6 +1,6 @@
 import { privacyURL, t, termsURL } from "./i18n.js?v=16";
-import { isSynced, markSynced, onStorageChange, readLocal, removeLocal, settingsKey, syncedDocuments, writeLocal } from "./storage.js?v=16";
-import { reconcile } from "./sync.js?v=16";
+import { isSynced, markSynced, onStorageChange, readLocal, removeLocal, saveAgain, settingsKey, syncedDocuments, writeLocal } from "./storage.js?v=16";
+import { reconcile, sameValue } from "./sync.js?v=16";
 
 const library = "/assets/vendor/supabase-js-2.120.1.js";
 const sessionKey = "tageswort.auth";
@@ -112,11 +112,20 @@ export async function initAccount(section) {
     sync();
   }
 
+  // The documents as the account is known to hold them since the last sync began.
+  const confirmed = new Map();
+
   function clearDocuments({ includeSettings }) {
     for (const key of syncedDocuments().keys()) {
       if (includeSettings || key !== settingsKey) removeLocal(key);
     }
     markSynced(settingsKey, null);
+  }
+
+  /** Progress and plans edited since the account last received them, or that never reached it. */
+  function unconfirmed() {
+    return [...syncedDocuments()].filter(([key, { value }]) => key !== settingsKey
+      && !(confirmed.has(key) && sameValue(confirmed.get(key), value))).map(([key]) => key);
   }
 
   /** Runs one sync at a time and resolves to whether the account is up to date. */
@@ -144,21 +153,35 @@ export async function initAccount(section) {
   }
 
   async function syncOnce(userId) {
+    confirmed.clear();
+    const savedHere = saveAgain();
     const documents = client.from("user_documents");
     const { data: rows, error } = await documents.select("key,value,modified_at");
     if (error) throw error;
     if (user?.id !== userId) throw new Error("The account changed during sync");
     const { apply, settle, push } = reconcile(syncedDocuments(), rows.filter(({ key }) => isSynced(key)));
-    for (const { key, modified_at: modified } of settle) markSynced(key, modified);
-    for (const { key, value, modified_at: modified } of apply) writeLocal(key, value, { modified, source: "sync" });
-    if (!push.length) return;
+    for (const { key, value, modified_at: modified } of settle) {
+      markSynced(key, modified);
+      confirmed.set(key, value);
+    }
+    let applied = true;
+    for (const { key, value, modified_at: modified } of apply) {
+      if (writeLocal(key, value, { modified, source: "sync" })) confirmed.set(key, value);
+      else applied = false;
+    }
+    if (push.length) await upload(push);
+    // The devices match only if this one could save everything, too.
+    if (!applied || !savedHere) throw new Error("This browser couldn't save a document");
+  }
 
+  async function upload(push) {
     const { data: saved, error: pushError } = await client.from("user_documents")
       .upsert(push, { onConflict: "user_id,key" }).select("key,modified_at");
     if (pushError) throw pushError;
     const sent = new Map(push.map((row) => [row.key, row.value]));
     const current = syncedDocuments();
     for (const { key, modified_at: modified } of saved) {
+      confirmed.set(key, sent.get(key));
       // Keep the local time if the reader edited the document during the request.
       if (JSON.stringify(current.get(key)?.value) === JSON.stringify(sent.get(key))) markSynced(key, modified);
     }
@@ -184,15 +207,25 @@ export async function initAccount(section) {
   }
 
   async function signOut() {
-    const saved = await sync();
+    // An edit made during the last upload, here or in another tab, needs one more.
+    let synced = await sync();
+    for (let attempt = 0; synced && unconfirmed().length && attempt < 3; attempt++) synced = await sync();
     const { error } = await client.auth.signOut({ scope: "local" });
     if (error) {
       status.textContent = t("account.signOutFailed");
       return;
     }
+    clearTimeout(timer);
+    timer = undefined;
     setUser(null);
+    // Only what the account holds in this very version leaves the browser.
+    const pending = new Set(unconfirmed());
+    const saved = synced && !pending.size;
+    if (synced) {
+      for (const key of syncedDocuments().keys()) if (key !== settingsKey && !pending.has(key)) removeLocal(key);
+    }
     if (saved) {
-      clearDocuments({ includeSettings: false });
+      markSynced(settingsKey, null);
       writeLocal(ownerKey, null);
     }
     status.textContent = t(saved ? "account.signedOut" : "account.signedOutPending");

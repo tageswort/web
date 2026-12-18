@@ -9,7 +9,7 @@ import { settings } from "./preferences.js?v=16";
 import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=16";
 import { songLabel, songLanguages } from "./repertoire.js?v=16";
 import { loadRepertoire, readingThemes } from "./songs.js?v=16";
-import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=16";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=16";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 
@@ -504,8 +504,9 @@ export function initLiturgyPlan(section) {
     if (key !== first) {
       actions.append(button(t("plan.removeMass"), () => {
         const mass = key;
-        if (!confirm(t("plan.removeMassConfirm", { mass: massLabel(mass, all.indexOf(mass)) })) || !writeLocal(mass, removedMass)) return;
+        if (!confirm(t("plan.removeMassConfirm", { mass: massLabel(mass, all.indexOf(mass)) }))) return;
         visitDrafts.delete(mass);
+        writeLocal(mass, removedMass);
         openMass(first);
         showDraft(true);
       }));
@@ -547,6 +548,8 @@ export function initLiturgyPlan(section) {
   }
   onStorageChange(({ key: changed, source }) => {
     if (source === "user" || !changed.startsWith(planPrefix)) return;
+    // An edit that still waits to be saved is newer than what another tab or device wrote.
+    if (unsavedKeys().includes(changed)) return;
     visitDrafts.delete(changed);
     if (!context || !isMassOf(first, changed)) return;
     if (!masses().includes(key)) openMass(first);

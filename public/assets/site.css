@@ -158,6 +158,9 @@ button:disabled { opacity: 0.48; cursor: default; }
 .reading-text summary { cursor: pointer; color: var(--accent); }
 .reading-verses { margin: 0.6rem 0; line-height: 1.7; }
 .reading-verses sup { color: var(--muted); font-size: 0.7em; margin-right: 0.1em; }
+.save-notice { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; padding: 0.8rem 1.25rem; border-top: 3px solid var(--accent); background: var(--card); }
+.save-notice[hidden] { display: none; }
+.save-notice p { margin: 0; max-width: 42rem; }
 .mass-tools { display: grid; gap: 0.6rem; margin: 1.2rem 0; }
 .mass-tools[hidden] { display: none; }
 .mass-tools p { margin: 0; }

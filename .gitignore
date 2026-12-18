@@ -3,5 +3,8 @@
 /secrets/
 /public/api/liturgy-2027.json
 /public/api/calendar/
+# Published by the recipes into the live site, never from here.
+/public/api/reflections/
+/public/api/intentions/
 # Built by tools/bible-texts.sh from open translations; see docs/bible-texts.md.
 /public/bible/

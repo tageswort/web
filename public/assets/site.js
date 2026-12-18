@@ -6,6 +6,7 @@ import { initNovena, initRosary } from "./devotions.js?v=16";
 import { language, t, translatePage } from "./i18n.js?v=16";
 import { initSettings, settings } from "./preferences.js?v=16";
 import { profileLabel } from "./profiles.js?v=16";
+import { initSaveNotice } from "./save-notice.js?v=16";
 import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=16";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
@@ -16,9 +17,12 @@ const homeCelebration = document.querySelector("#home [data-week-celebration]");
 const showUpcomingSunday = homeCelebration && initUpcomingSunday(homeCelebration);
 let selectService;
 let novena;
+// The day's reflection that is shown, and the one last asked for.
 let shownReflection;
+let askedFor = {};
 
 translatePage();
+initSaveNotice(document.querySelector("[data-save-notice]"));
 document.querySelector("[data-feedback]").href = feedbackHref();
 initSettings(({ profile }) => {
   controls.forEach((applyProfile) => applyProfile(profile));
@@ -39,10 +43,17 @@ function showHome() {
 async function showReflection() {
   const today = `/api/reflections/${settings().profile}/${language}/${dateKey()}.json`;
   if (shownReflection === today) return;
-  shownReflection = today;
+  // A reflection can be published late, so a page that shows the featured verse asks again after a while.
+  if (askedFor.url === today && Date.now() - askedFor.time < 5 * 60000) return;
+  const request = { url: today, time: Date.now() };
+  askedFor = request;
   for (const url of [today, language !== "en" && `/api/reflection.${language}.json`, "/api/reflection.json"]) {
     const data = url && await fetch(url).then((response) => response.ok ? response.json() : null).catch(() => null);
-    if (shownReflection !== today || showVerse(data)) return;
+    if (askedFor !== request) return;
+    if (!showVerse(data)) continue;
+    if (url === today) shownReflection = today;
+    else shownReflection = undefined;
+    return;
   }
 }
 

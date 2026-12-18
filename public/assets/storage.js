@@ -6,6 +6,9 @@ export const rosaryKey = "tageswort.rosary";
 export const planPrefix = "tageswort.liturgy-plan.v1.";
 const modifiedKey = "tageswort.modified";
 const listeners = new Set();
+// Edits this page couldn't save, by key. They stay here until a later attempt succeeds.
+const unsaved = new Map();
+const unsavedListeners = new Set();
 
 /** Documents that follow the reader to other devices when they sign in. */
 export function isSynced(key) {
@@ -13,6 +16,10 @@ export function isSynced(key) {
 }
 
 export function readLocal(key, fallback) {
+  return unsaved.has(key) ? unsaved.get(key) : readStored(key, fallback);
+}
+
+function readStored(key, fallback) {
   try {
     return JSON.parse(localStorage.getItem(key)) ?? fallback;
   } catch {
@@ -42,24 +49,68 @@ function editTime(key) {
   return new Date(Math.max(Date.now(), previous + 1)).toISOString();
 }
 
+/** Reports when edits start or stop waiting to be saved, with the keys that wait. */
+export function onUnsavedChange(listener) {
+  unsavedListeners.add(listener);
+}
+
+export function unsavedKeys() {
+  return [...unsaved.keys()];
+}
+
+function setUnsaved(key, waiting, value) {
+  if (!waiting && !unsaved.has(key)) return;
+  if (waiting) unsaved.set(key, value);
+  else unsaved.delete(key);
+  for (const listener of unsavedListeners) listener(unsavedKeys());
+}
+
+/** Tries to save the waiting edits again and returns whether none is left. */
+export function saveAgain() {
+  for (const [key, value] of [...unsaved]) writeLocal(key, value);
+  return !unsaved.size;
+}
+
 /**
- * Saves a value. Sync compares the time of the reader's last edit, so pass
- * `modified: null` for generated content that should yield to a saved edit.
+ * Saves a value and returns whether that worked. Sync compares the time of the reader's
+ * last edit, so pass `modified: null` for generated content that should yield to a saved
+ * edit. The value and its time are saved together or not at all. An edit that can't be
+ * saved waits for another attempt, except for settings, which report it themselves.
  */
 export function writeLocal(key, value, { modified = editTime(key), source = "user" } = {}) {
+  let previous;
   try {
     const content = JSON.stringify(value);
-    if (source === "user" && content === localStorage.getItem(key)) return true;
-    localStorage.setItem(key, content);
-    if (isSynced(key)) setModified(key, modified);
+    const stored = localStorage.getItem(key);
+    if (source !== "user" || content !== stored) {
+      localStorage.setItem(key, content);
+      previous = { stored };
+      if (isSynced(key)) setModified(key, modified);
+    } else {
+      setUnsaved(key, false);
+      return true;
+    }
   } catch {
+    if (previous) restore(key, previous.stored);
+    if (source === "user" && modified && isSynced(key) && key !== settingsKey) setUnsaved(key, true, value);
     return false;
   }
+  if (source === "user") setUnsaved(key, false);
   notify(key, source);
   return true;
 }
 
+function restore(key, content) {
+  try {
+    if (content === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, content);
+  } catch {
+    // The storage refuses everything, so it keeps what it has.
+  }
+}
+
 export function removeLocal(key) {
+  setUnsaved(key, false);
   try {
     localStorage.removeItem(key);
     if (isSynced(key)) setModified(key, null);
@@ -84,7 +135,7 @@ export function syncedDocuments() {
     const times = readLocal(modifiedKey, {});
     for (const key of Object.keys(localStorage)) {
       if (!isSynced(key)) continue;
-      const value = readLocal(key, null);
+      const value = readStored(key, null);
       if (value !== null) documents.set(key, { value, modified: times[key] });
     }
   } catch {
