@@ -16,7 +16,10 @@ The texts come from eBible.org through the [Free Use Bible API](https://bible.he
 
 ```sh
 tools/bible-texts.sh
+npm test
 ```
+
+The script checks every download against a checksum and stops when a source has changed. With the texts built, the tests look up every reading of the bundled calendars in every edition; the few that an edition can't match are listed in `test/bible-text.test.js`, and any other fails the test. On GitHub the workflow "Bible texts" does both when the texts, the calendars' revision, or the tests change.
 
 ## Numbering
 

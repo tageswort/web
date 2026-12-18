@@ -41,7 +41,9 @@ async function calendarDay(profileId, date) {
     return { ...event, title: translated ?? event.name, titleLanguage: translated ? language : "en" };
   });
   const scope = calendar.scope === "national_baseline" ? "scope.national" : "scope.regional";
-  return { day: { ...day, events }, scope: t(scope), sourceURL: sourcesURL };
+  // What a shared plan needs to be checked later: the kind of calendar, its revision, and the bishops' own.
+  const provenance = { scope: calendar.scope, citation_revision: calendar.citation_revision, review: calendar.review_url };
+  return { day: { ...day, events }, scope: t(scope), sourceURL: sourcesURL, provenance };
 }
 
 /** Writes the reader's local date as YYYY-MM-DD. */
@@ -272,7 +274,7 @@ export function initCalendar(section, forService) {
       result.replaceChildren(onlineCard(profileId, date, forService, chooseDate));
       return;
     }
-    const { day, scope, sourceURL } = service.value;
+    const { day, scope, sourceURL, provenance } = service.value;
     const source = element("p", "", "quiet");
     source.append(`${scope} · `, link(t("readings.sources"), sourceURL), " · ",
       link(t("readings.license"), "/data/liturgical-calendar.LICENSE"), " · ", onlineReadings(profileId, date));
@@ -280,7 +282,7 @@ export function initCalendar(section, forService) {
     result.replaceChildren(...cards, source);
     if (setLiturgy) {
       const event = primaryEvent(day);
-      setLiturgy({ profileId, calendar: profileLabel(profileId), day, event, sourceURL });
+      setLiturgy({ profileId, calendar: profileLabel(profileId), day, event, sourceURL, provenance });
     }
     if (plan && language === "en") {
       const published = await loadJSON("/api/plans.json").catch(() => null);

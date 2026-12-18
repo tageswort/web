@@ -1,0 +1,45 @@
+name: Bible texts
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/bible.yml
+      - tools/bible-texts.*
+      - public/assets/bible-text.js
+      - test/bible-text.test.js
+  pull_request:
+    paths:
+      - .github/workflows/bible.yml
+      - tools/bible-texts.*
+      - public/assets/bible-text.js
+      - test/bible-text.test.js
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # The calendar files come from the verse repository, as in the README.
+      - uses: actions/checkout@v7
+        with:
+          repository: tageswort/verse
+          # A fixed revision, so a change in Verse is taken over on purpose.
+          ref: 990e5a01df3caa02cd107d65f5c38b9671bc3bec
+          path: verse
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: verse/go.mod
+          cache-dependency-path: verse/go.mod
+      - name: Export the calendars
+        run: cd verse && go run ./cmd/calendar-export -out ../public/api/calendar
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Build every edition from its checked sources
+        run: tools/bible-texts.sh
+      - run: npm test

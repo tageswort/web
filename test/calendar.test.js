@@ -73,15 +73,26 @@ test("calendar time zones are valid and belong to one country", () => {
   for (const timeZone of zones) assert.doesNotThrow(() => new Intl.DateTimeFormat("en", { timeZone }), timeZone);
 });
 
-for (const year of [2026, 2027]) {
-  const calendars = new URL(`../public/api/calendar/${year}/`, import.meta.url);
+const exports = new URL("../public/api/calendar/", import.meta.url);
+const years = existsSync(exports) ? readdirSync(exports).filter((name) => /^\d{4}$/.test(name)).map(Number).sort() : [];
+
+test("the reader offers exactly the exported years", { skip: !years.length && "export the calendar first" }, () => {
+  const source = readFileSync(new URL("../public/assets/calendar.js", import.meta.url), "utf8");
+  const [first, last] = ["firstYear", "lastYear"].map((name) => Number(source.match(new RegExp(`const ${name} = (\\d{4});`))[1]));
+  assert.deepEqual(years, Array.from({ length: last - first + 1 }, (_, index) => first + index));
+});
+
+for (const year of years) {
+  const calendars = new URL(`${year}/`, exports);
   const skip = !existsSync(calendars) && "export the calendar first";
   test(`every exported ${year} calendar can be shown in every language`, { skip }, () => {
     const exported = readdirSync(calendars).filter((name) => name.endsWith(".json")).map((name) => name.replace(".json", ""));
     assert.deepEqual(exported.sort(), Object.keys(profiles).sort());
     for (const id of exported) {
-      const { country, days } = JSON.parse(readFileSync(new URL(`${id}.json`, calendars)));
+      const { country, days, citation_revision: revision, review_url: review } = JSON.parse(readFileSync(new URL(`${id}.json`, calendars)));
       assert.equal(country, profiles[id].country);
+      assert.match(revision, /^[0-9a-f]{40}$/, `${id} names the revision of its citations`);
+      assert.match(review, /^https:/, id);
       for (const { events } of days) for (const { readings } of events) checkReadings(readings ?? {});
     }
   });

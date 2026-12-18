@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
-import { citationSpans, editionChoices, selectVerses } from "../public/assets/bible-text.js";
-import { hebrewPsalm, lectionaryNumber, mapping, verseText } from "../tools/bible-texts.mjs";
+import { bibleEditions, citationSpans, editionChoices, selectVerses } from "../public/assets/bible-text.js";
+import { hebrewPsalm, lectionaryChapters, lectionaryNumber, mapping, verseText } from "../tools/bible-texts.mjs";
 
 const index = JSON.parse(readFileSync(new URL("../public/data/bible-index.json", import.meta.url)));
 const codes = Object.fromEntries(index.books.map((book) => [book.name, book.id]));
@@ -64,10 +64,29 @@ test("the build renumbers verses as the lectionary does", () => {
   assert.equal(verseText(["[Miserere ", { text: "mei,", poem: 1 }, { noteId: 3 }, " Deus]"]), "Miserere mei, Deus");
 });
 
-// With the texts built, every reading of the bundled calendars must be found in the default English translation.
-const built = new URL("../public/bible/web-catholic/JHN/3.json", import.meta.url);
-test("every reading of the calendars has its text in the World English Bible", { skip: !existsSync(built) && "public/bible isn't built" }, () => {
-  const folder = new URL("../public/api/calendar/", import.meta.url);
+// The numbers that readers meet in their Bible and in the lectionary, through the whole build.
+test("a verse keeps its words when its number changes", () => {
+  const edition = (book, chapter, verses) => ({ books: [{ id: book, chapters: [{ chapter: { number: chapter,
+    content: Object.entries(verses).map(([number, text]) => ({ type: "verse", number: Number(number), content: [text] })) } }] }] });
+  const english = mapping({ "PSA 34:1-22": "PSA 34:2-23", "PSA 46:1-11": "PSA 46:2-12" });
+  const built = (...parts) => lectionaryChapters(edition(...parts), english).get(parts[0]).get(parts[1]);
+  assert.equal(built("PSA", 46, { 10: "Be still, and know that I am God." })[11], "Be still, and know that I am God.");
+  assert.equal(built("PSA", 34, { 18: "The LORD is near" })[19], "The LORD is near");
+  assert.equal(built("JHN", 3, { 16: "For God so loved the world" })[16], "For God so loved the world");
+});
+
+// Citations that no free edition can match, read one by one. Anything new on these lists needs a look:
+// the first holds forms the site can't read, the others readings whose verses an edition numbers differently.
+const unreadable = ["Esther C:12, 14-16, 23-25"];
+const unmatched = {
+  "web-catholic": [],
+  "douay-rheims": ["1 Thessalonians 4:13-18", "2 Thessalonians 2:1-3a, 14-17", "Job 42:1-3, 5-6, 12-16", "Psalm 56:10c-12, 13-14"],
+  vulgate: ["Job 42:1-3, 5-6, 12-16", "Psalm 16:1-2, 5, 7-8, 11", "Psalm 16:1-2, 5, 7-8, 9-10, 11", "Psalm 16:1-2a and 5, 7-8, 9-10, 11", "Psalm 16:1-2a, 5, 7-8, 11",
+    "Psalm 16:1b-2a, 5, 7-8, 11", "Psalm 16:1b-2ab, 4, 5ab, 8, 11", "Psalm 16:5, 8, 9-10, 11", "Psalm 56:10c-12, 13-14"],
+};
+
+const calendars = new URL("../public/api/calendar/", import.meta.url);
+function bundledCitations() {
   const citations = new Set();
   const walk = (value) => {
     if (Array.isArray(value)) value.forEach(walk);
@@ -82,23 +101,36 @@ test("every reading of the calendars has its text in the World English Bible", {
       }
     }
   };
-  for (const year of readdirSync(folder)) {
-    for (const file of readdirSync(new URL(`${year}/`, folder)).filter((name) => name.endsWith(".json"))) walk(JSON.parse(readFileSync(new URL(`${year}/${file}`, folder))));
-  }
-  const missing = [];
-  const repeated = [];
-  for (const citation of citations) {
-    const found = citationSpans(citation, codes);
-    if (!found) continue;
-    const chapters = new Map(found.map(({ book, chapter }) => {
-      const file = new URL(`../public/bible/web-catholic/${book}/${chapter}.json`, import.meta.url);
-      return [`${book} ${chapter}`, existsSync(file) ? JSON.parse(readFileSync(file)) : null];
-    }));
-    const verses = selectVerses(found, chapters);
-    if (!verses) missing.push(citation);
-    else if (new Set(verses.map(({ book, chapter, verse }) => `${book} ${chapter}:${verse}`)).size < verses.length) repeated.push(citation);
+  for (const year of readdirSync(calendars)) {
+    for (const file of readdirSync(new URL(`${year}/`, calendars)).filter((name) => name.endsWith(".json"))) walk(JSON.parse(readFileSync(new URL(`${year}/${file}`, calendars))));
   }
   assert.ok(citations.size > 1500);
-  assert.deepEqual(missing, []);
-  assert.deepEqual(repeated, [], "no reading shows a verse twice");
+  return citations;
+}
+
+test("every citation of the calendars can be read", { skip: !existsSync(calendars) && "export the calendar first" }, () => {
+  assert.deepEqual([...bundledCitations()].filter((citation) => !citationSpans(citation, codes)).sort(), unreadable);
 });
+
+for (const edition of Object.keys(bibleEditions)) {
+  const folder = new URL(`../public/bible/${edition}/`, import.meta.url);
+  test(`${edition} shows every reading it can, each verse once`, { skip: !existsSync(folder) && "public/bible isn't built" }, () => {
+    const missing = [];
+    const repeated = [];
+    const files = new Map();
+    const chapterOf = (book, chapter) => {
+      const name = `${book}/${chapter}.json`;
+      if (!files.has(name)) files.set(name, existsSync(new URL(name, folder)) ? JSON.parse(readFileSync(new URL(name, folder))) : null);
+      return files.get(name);
+    };
+    for (const citation of bundledCitations()) {
+      const found = citationSpans(citation, codes);
+      if (!found) continue;
+      const verses = selectVerses(found, new Map(found.map(({ book, chapter }) => [`${book} ${chapter}`, chapterOf(book, chapter)])));
+      if (!verses) missing.push(citation);
+      else if (new Set(verses.map(({ book, chapter, verse }) => `${book} ${chapter}:${verse}`)).size < verses.length) repeated.push(citation);
+    }
+    assert.deepEqual(missing.sort(), unmatched[edition].toSorted());
+    assert.deepEqual(repeated, []);
+  });
+}

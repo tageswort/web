@@ -143,7 +143,7 @@ function readingFields(readings, draft, save) {
   return group;
 }
 
-function makeContext({ profileId, calendar, day, event, sourceURL }, repertoire, themes = [], news) {
+function makeContext({ profileId, calendar, day, event, sourceURL, provenance }, repertoire, themes = [], news) {
   if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0 || !event?.readings) return null;
   const citations = Object.entries(event.readings);
   if (citations.some(([key, value]) => !sundayReadings.includes(key) || typeof value !== "string" || !value.trim())) return null;
@@ -154,7 +154,7 @@ function makeContext({ profileId, calendar, day, event, sourceURL }, repertoire,
   const suggestions = suggest();
   return {
     date: day.date,
-    calendar: { id: profileId, label: calendar, source: sourceURL },
+    calendar: { id: profileId, label: calendar, source: sourceURL, ...provenance },
     celebration: { id: event.key, name: event.title, season },
     readings,
     themes,
