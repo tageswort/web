@@ -174,3 +174,16 @@ test("built-in lists mark songs in another language", () => {
   assert.deepEqual(latin("default-id.json"), ["Salve Regina", "Regina Caeli", "Ave Maria", "Ave Regina Caelorum", "Alma Redemptoris Mater"]);
   assert.deepEqual(latin("default-nl.json"), ["Ubi caritas", "Adoro te devote"]);
 });
+
+test("a spreadsheet with semicolons and without songbook titles can be converted", async () => {
+  const { songListFromCSV } = await import("../tools/song-list-from-csv.mjs");
+  const csv = "Titel;Book;Number;Parts;Language\r\nGroßer Gott, wir loben dich;GL;380;closing;\r\n\"Ubi caritas; et amor\";gl;445;communion;la\r\n";
+  const list = songListFromCSV(csv.replace("Titel", "title"), { id: "imported", name: "St. Marien", language: "de" });
+  assert.deepEqual(list.songbooks, [{ id: "gl", title: "GL", short: "GL" }]);
+  assert.deepEqual(list.songs.map((song) => [song.title, song.book, song.number, song.language]), [
+    ["Großer Gott, wir loben dich", "gl", "380", undefined],
+    ["Ubi caritas; et amor", "gl", "445", "la"],
+  ]);
+  assert.ok(validateRepertoire(list).repertoire);
+  assert.equal(songLabel(validateRepertoire(list).repertoire.songs[0], list), "Großer Gott, wir loben dich (GL 380)");
+});

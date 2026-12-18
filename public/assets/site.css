@@ -152,7 +152,9 @@ button:disabled { opacity: 0.48; cursor: default; }
 .plan-suggestions li button { min-height: 2rem; margin-top: 0.35rem; }
 .readings .plan-suggestions { margin-top: 0.3rem; }
 .site-footer { width: min(calc(100% - 2.5rem), 68rem); margin: auto; padding: 1.25rem 0 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
-.site-footer p { margin: 0; }
+.site-footer p { margin: 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.4rem 1.5rem; }
+/* The links keep to the right, also on their own line on a narrow screen. */
+.site-footer .footer-links { margin-left: auto; text-align: right; }
 .document h1 { font-size: clamp(1.8rem, 7vw, 3rem); hyphens: auto; overflow-wrap: break-word; }
 .document h2 { margin-top: 2rem; }
 .document li + li { margin-top: 0.4rem; }

@@ -10,7 +10,7 @@ export const seasons = ["ADVENT", "CHRISTMAS", "LENT", "EASTER_TRIDUUM", "EASTER
 export const themeVocabulary = ["hope", "waiting", "light", "joy", "peace", "faith", "trust", "love", "mercy", "forgiveness",
   "conversion", "healing", "calling", "mission", "service", "word", "prayer", "eucharist", "baptism", "shepherd", "kingdom",
   "justice", "humility", "praise", "thanksgiving", "creation", "cross", "resurrection", "spirit", "unity", "family", "mary"];
-// Account sync stores a document of up to 64 KB, and the database writes JSON a little longer.
+// A list of titles and numbers stays small; the size limit keeps lyrics out.
 export const limits = { bytes: 50000, songs: 1000, songbooks: 20, name: 120, title: 120, number: 12, note: 200, short: 12, tag: 60 };
 
 const identifier = /^[a-z0-9][a-z0-9-]{0,59}$/;

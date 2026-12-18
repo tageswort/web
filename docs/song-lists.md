@@ -2,7 +2,7 @@
 
 The Liturgy Helper suggests songs from a song list. A list names songs by title and songbook number and says where they fit: the part of Mass, the season, and particular celebrations. **A list never holds lyrics, melodies, or scans.** Those belong to their publishers, and the format rejects any field it doesn't know.
 
-Every list uses the same format, whether it is built into Tageswort, published for a community, imported by a parish team, or used in a fork. [`public/repertoires/schema.json`](../public/repertoires/schema.json) describes it as a JSON Schema, and [`public/assets/repertoire.js`](../public/assets/repertoire.js) checks it.
+Every list uses the same format, whether it is built into Tageswort, published on request, or used in a fork. [`public/repertoires/schema.json`](../public/repertoires/schema.json) describes it as a JSON Schema, and [`public/assets/repertoire.js`](../public/assets/repertoire.js) checks it.
 
 ## Example
 
@@ -45,13 +45,13 @@ Songs in the list's own language come first. When a list has songs in more than 
 ## Using a list
 
 - **Built in:** `default-<language>.json` holds the suggestions for each language.
-- **Imported:** In Settings, a team can import a list from a file. It stays in their browser, and in their account if they sign in, so it can stay private. A list can hold up to 1,000 songs in 50 KB, enough for several hundred songs with short notes.
+- **On request:** Lists stay at the level of a songbook, such as Puji Syukur. A community whose songbook is missing writes to admin@tageswort.com, and the list is published for everyone if it fits. Any other song, such as one the community likes from elsewhere, is typed into the plan. A list can hold up to 1,000 songs in 50 KB.
 - **Published:** Lists named in `public/repertoires/index.json` appear in Settings for everyone, and a community link can select one with `&repertoire=<id>`.
 - **Forks:** A fork can put its own lists in `public/repertoires`.
 
 ## From a spreadsheet
 
-A community can collect its songs in a spreadsheet with the columns `approved`, `book`, `number`, `title`, `language`, `parts`, `seasons`, `celebrations`, `themes`, and `note`. Several parts, seasons, celebrations, or themes are separated by spaces. Only rows marked `yes` in `approved` are used, if that column exists. Save it as CSV and convert it:
+A community can collect its songs in a spreadsheet with the columns `approved`, `book`, `number`, `title`, `language`, `parts`, `seasons`, `celebrations`, `themes`, and `note`. Several parts, seasons, celebrations, or themes are separated by spaces. Only rows marked `yes` in `approved` are used, if that column exists. Commas or semicolons can separate the columns. Save it as CSV and convert it:
 
 ```sh
 node tools/song-list-from-csv.mjs songs.csv --id kki-auckland --name "KKI Auckland" \

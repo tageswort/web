@@ -141,8 +141,9 @@
           <select name="repertoire">
             <option value="default" data-i18n="settings.songsDefault">Tageswort suggestions</option>
           </select>
-          <span class="quiet" data-i18n="settings.songsHint">The Liturgy Helper suggests songs from this list.</span>
+          <span class="quiet" data-i18n="settings.songsHint">The Liturgy Helper suggests songs from this list. Any other song can be typed into the plan.</span>
         </label>
+        <p class="quiet"><span data-i18n="settings.songsRequest">Is your community’s songbook missing? Write to us and we’ll consider adding it for everyone:</span> <!--email_off--><a href="mailto:admin@tageswort.com">admin@tageswort.com</a><!--/email_off--></p>
         <label><span data-i18n="settings.appearance">Appearance</span>
           <select name="appearance">
             <option value="system" data-i18n="settings.device">Follow this device</option>
@@ -160,13 +161,6 @@
         <button class="secondary" type="button" data-share-copy data-i18n="settings.copy">Copy link</button>
         <p class="quiet" role="status" data-share-status></p>
       </section>
-      <section class="card settings" aria-labelledby="songs-title">
-        <h2 id="songs-title" data-i18n="settings.songsImport">Import a song list</h2>
-        <p class="quiet" data-i18n="settings.songsImportHint">A JSON file with titles and songbook numbers. It stays in this browser and in your account.</p>
-        <input type="file" accept=".json,application/json" data-songs-file aria-labelledby="songs-title">
-        <button class="secondary" type="button" data-songs-remove data-i18n="settings.songsRemove" hidden>Remove imported list</button>
-        <p class="quiet" role="status" data-songs-status></p>
-      </section>
       <section class="card settings" id="account" aria-labelledby="account-title" hidden>
         <h2 id="account-title" data-i18n="account.title">Use Tageswort on your other devices</h2>
         <div data-account-content></div>
@@ -175,7 +169,7 @@
     </section>
   </main>
   <footer class="site-footer">
-    <p><span data-i18n="footer.about">A free website with daily Scripture, Mass readings, and prayer.</span> <a href="/privacy/" data-privacy data-i18n="footer.privacy">Privacy notice</a> · <a href="/terms/" data-terms data-i18n="footer.terms">Terms of service</a> · <a href="/about/" data-about data-i18n="footer.aboutLink">About</a></p>
+    <p><span data-i18n="footer.about">A free website with daily Scripture, Mass readings, and prayer.</span> <span class="footer-links"><a href="/privacy/" data-privacy data-i18n="footer.privacy">Privacy notice</a> · <a href="/terms/" data-terms data-i18n="footer.terms">Terms of service</a> · <a href="/about/" data-about data-i18n="footer.aboutLink">About</a></span></p>
   </footer>
 </body>
 </html>

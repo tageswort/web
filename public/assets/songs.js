@@ -1,6 +1,5 @@
 import { language } from "./i18n.js?v=11";
 import { validateRepertoire } from "./repertoire.js?v=11";
-import { importedListKey, readLocal } from "./storage.js?v=11";
 
 const downloads = new Map();
 
@@ -20,10 +19,6 @@ export async function hostedLists() {
   return Array.isArray(index?.lists) ? index.lists.filter((item) => typeof item?.id === "string" && typeof item?.name === "string") : [];
 }
 
-export function importedList() {
-  return validateRepertoire(readLocal(importedListKey, null) ?? {}).repertoire ?? null;
-}
-
 /** The themes of a celebration's readings in the given Sunday cycle, such as ["calling", "word"]. */
 export async function readingThemes(key, cycle) {
   const data = await fetchJSON("/api/reading-themes.json");
@@ -31,12 +26,12 @@ export async function readingThemes(key, cycle) {
   return Array.isArray(themes) ? themes : [];
 }
 
-/** The list the Liturgy Helper suggests from. It falls back to the built-in list of the language. */
+/**
+ * The list the Liturgy Helper suggests from: a songbook-level list published with the site,
+ * or else the built-in list of the language. Any other song is typed into the plan.
+ */
 export async function loadRepertoire(choice) {
-  if (choice === "imported") {
-    const imported = importedList();
-    if (imported) return imported;
-  } else if (choice && choice !== "default" && /^[a-z0-9-]{1,60}$/.test(choice)) {
+  if (choice && choice !== "default" && /^[a-z0-9-]{1,60}$/.test(choice)) {
     const hosted = validateRepertoire(await fetchJSON(`/repertoires/${choice}.json`) ?? {}).repertoire;
     if (hosted) return hosted;
   }
