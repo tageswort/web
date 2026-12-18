@@ -20,6 +20,7 @@
         "en": "Novena to Our Lady of Lourdes",
         "de": "Novene zu Unserer Lieben Frau von Lourdes",
         "es": "Novena a Nuestra Señora de Lourdes",
+        "fil": "Nobena sa Mahal na Birhen ng Lourdes",
         "fr": "Neuvaine à Notre-Dame de Lourdes",
         "id": "Novena Bunda Maria dari Lourdes",
         "it": "Novena alla Madonna di Lourdes",
@@ -51,6 +52,7 @@
         "en": "Novena to St. Joseph",
         "de": "Novene zum heiligen Josef",
         "es": "Novena a San José",
+        "fil": "Nobena kay San Jose",
         "fr": "Neuvaine à saint Joseph",
         "id": "Novena Santo Yusuf",
         "it": "Novena a san Giuseppe",
@@ -82,6 +84,7 @@
         "en": "Novena to St. Rita of Cascia",
         "de": "Novene zur heiligen Rita von Cascia",
         "es": "Novena a Santa Rita de Casia",
+        "fil": "Nobena kay Santa Rita de Cascia",
         "fr": "Neuvaine à sainte Rita de Cascia",
         "id": "Novena Santa Rita dari Cascia",
         "it": "Novena a santa Rita da Cascia",
@@ -112,6 +115,7 @@
         "en": "Novena to the Holy Spirit",
         "de": "Pfingstnovene zum Heiligen Geist",
         "es": "Novena al Espíritu Santo",
+        "fil": "Nobena sa Espiritu Santo",
         "fr": "Neuvaine au Saint-Esprit",
         "id": "Novena Roh Kudus",
         "it": "Novena allo Spirito Santo",
@@ -137,7 +141,8 @@
           "en",
           "de",
           "id",
-          "nl"
+          "nl",
+          "fil"
         ],
         "calendars": []
       },
@@ -145,6 +150,7 @@
         "en": "Novena to St. Anthony of Padua",
         "de": "Novene zum heiligen Antonius von Padua",
         "es": "Novena a San Antonio de Padua",
+        "fil": "Nobena kay San Antonio de Padua",
         "fr": "Neuvaine à saint Antoine de Padoue",
         "id": "Novena Santo Antonius dari Padua",
         "it": "Novena a sant’Antonio di Padova",
@@ -170,7 +176,8 @@
           "es",
           "pt",
           "fr",
-          "it"
+          "it",
+          "fil"
         ],
         "calendars": []
       },
@@ -178,6 +185,7 @@
         "en": "Novena to the Sacred Heart of Jesus",
         "de": "Novene zum Heiligsten Herzen Jesu",
         "es": "Novena al Sagrado Corazón de Jesús",
+        "fil": "Nobena sa Kamahal-mahalang Puso ni Hesus",
         "fr": "Neuvaine au Sacré-Cœur de Jésus",
         "id": "Novena Hati Kudus Yesus",
         "it": "Novena al Sacro Cuore di Gesù",
@@ -197,7 +205,8 @@
       },
       "popular": {
         "languages": [
-          "id"
+          "id",
+          "fil"
         ],
         "calendars": [
           "ph",
@@ -208,6 +217,7 @@
         "en": "Novena to Our Lady of Perpetual Help",
         "de": "Novene zur Mutter von der Immerwährenden Hilfe",
         "es": "Novena a Nuestra Señora del Perpetuo Socorro",
+        "fil": "Nobena sa Ina ng Laging Saklolo",
         "fr": "Neuvaine à Notre-Dame du Perpétuel Secours",
         "id": "Novena Bunda Penolong Abadi",
         "it": "Novena alla Madonna del Perpetuo Soccorso",
@@ -229,7 +239,8 @@
         "languages": [
           "en",
           "es",
-          "id"
+          "id",
+          "fil"
         ],
         "calendars": []
       },
@@ -237,6 +248,7 @@
         "en": "Novena to St. Jude",
         "de": "Novene zum heiligen Judas Thaddäus",
         "es": "Novena a San Judas Tadeo",
+        "fil": "Nobena kay San Judas Tadeo",
         "fr": "Neuvaine à saint Jude",
         "id": "Novena Santo Yudas Tadeus",
         "it": "Novena a san Giuda Taddeo",
@@ -259,7 +271,8 @@
           "en",
           "es",
           "pt",
-          "it"
+          "it",
+          "fil"
         ],
         "calendars": [
           "ph",
@@ -271,6 +284,7 @@
         "en": "Novena to the Immaculate Conception",
         "de": "Novene zur Unbefleckten Empfängnis",
         "es": "Novena a la Inmaculada Concepción",
+        "fil": "Nobena sa Kalinis-linisang Paglilihi",
         "fr": "Neuvaine à l’Immaculée Conception",
         "id": "Novena Maria Dikandung Tanpa Noda",
         "it": "Novena all’Immacolata Concezione",
@@ -296,6 +310,7 @@
         "en": "Three Hail Marys Novena",
         "de": "Novene der drei Ave Maria",
         "es": "Novena de las Tres Avemarías",
+        "fil": "Nobena ng Tatlong Aba Ginoong Maria",
         "fr": "Neuvaine des trois Je vous salue Marie",
         "id": "Novena Tiga Salam Maria",
         "it": "Novena delle tre Ave Maria",

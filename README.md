@@ -17,12 +17,14 @@ The site uses the time zone and browser locale to suggest a calendar, and the br
 
 ## Languages and calendars
 
-The site is available in Dutch, English, French, German, Indonesian, Italian, Portuguese, and Spanish. `public/assets/locales/en.js` is the template for a translation.
+The site is available in Dutch, English, French, German, Indonesian, Italian, Portuguese, Spanish, and Tagalog. `public/assets/locales/en.js` is the template for a translation.
 
 1. Copy `en.js`, translate it, and add `books` and `citation` as in the other locales. `citation` sets the separator and the Psalm numbering: `hebrew`, `hebrew-vulgate` for 72 (71), or `vulgate` for 71 (72).
 2. Add the language to `languages` in `i18n.js`.
 3. Add the language to `cmd/calendar-snapshot/names.json` in Verse and rebuild the event names there.
 4. Add `public/api/reflection.<language>.json` with the featured verse from a Bible edition that permits it.
+5. Add `public/repertoires/default-<language>.json` with song titles and the names in `public/novenas/index.json`.
+6. Count the language in `home.intro` of every locale and in the previews of `index.html`.
 
 The translations, prayers, and hymn suggestions need a review by a native speaker who knows the local liturgy. Citations are the English calendar citations written the way each language prints them. Verse numbers can differ from a local lectionary in books such as Sirach.
 

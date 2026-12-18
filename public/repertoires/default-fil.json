@@ -1,0 +1,450 @@
+{
+  "format": "tageswort.repertoire/1",
+  "id": "default-fil",
+  "name": "Mga mungkahi ng Tageswort",
+  "language": "fil",
+  "songs": [
+    {
+      "title": "Halina, Hesus",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
+      ]
+    },
+    {
+      "title": "Ang Panginoon ay Darating",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope",
+        "joy"
+      ]
+    },
+    {
+      "title": "Pasko ng Paglaya",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "praise"
+      ]
+    },
+    {
+      "title": "Purihi’t Pasalamatan",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "CHRISTMAS",
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise",
+        "thanksgiving"
+      ]
+    },
+    {
+      "title": "Buksan ang Aming Puso",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Alay sa Kapwa",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "service",
+        "love"
+      ]
+    },
+    {
+      "title": "Sumigaw sa Galak",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "joy",
+        "praise"
+      ]
+    },
+    {
+      "title": "Magsiawit sa Panginoon",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "praise",
+        "joy"
+      ]
+    },
+    {
+      "title": "Pagmamahal sa Panginoon",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "love",
+        "trust"
+      ]
+    },
+    {
+      "title": "Sa Hapag ng Panginoon",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "eucharist",
+        "unity"
+      ]
+    },
+    {
+      "title": "Bayan, Magsiawit Na!",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise",
+        "joy"
+      ]
+    },
+    {
+      "title": "Buklod ng Pag-ibig",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "love",
+        "unity"
+      ]
+    },
+    {
+      "title": "Unang Alay",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "thanksgiving",
+        "service"
+      ]
+    },
+    {
+      "title": "Paghahandog ng Sarili",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "service",
+        "trust"
+      ]
+    },
+    {
+      "title": "Ang Tanging Alay Ko",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "thanksgiving",
+        "love"
+      ]
+    },
+    {
+      "title": "Narito Ako, Panginoon",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "calling",
+        "service"
+      ]
+    },
+    {
+      "title": "Panalangin sa Pagiging Bukas Palad",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "service",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Panahon Na",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope"
+      ]
+    },
+    {
+      "title": "Isang Sanggol",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "family"
+      ]
+    },
+    {
+      "title": "Maging Akin Muli",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "forgiveness",
+        "mercy"
+      ]
+    },
+    {
+      "title": "Manatili Ka",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "trust",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Ang Mabuting Pastol",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "shepherd",
+        "trust"
+      ]
+    },
+    {
+      "title": "Tinapay ng Buhay",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "eucharist"
+      ]
+    },
+    {
+      "title": "Isang Pagkain, Isang Katawan, Isang Bayan",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "unity"
+      ]
+    },
+    {
+      "title": "Huwag Kang Mangamba",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "trust",
+        "hope"
+      ]
+    },
+    {
+      "title": "O Hesus, Hilumin Mo",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "healing",
+        "mercy"
+      ]
+    },
+    {
+      "title": "Ang Panginoon ay Aking Pastol",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "shepherd",
+        "trust"
+      ]
+    },
+    {
+      "title": "Panginoon, Aking Tanglaw",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "light",
+        "trust"
+      ]
+    },
+    {
+      "title": "Liwanag ng Aming Puso",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "light",
+        "spirit"
+      ]
+    },
+    {
+      "title": "Awit ng Paghahangad",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "prayer",
+        "trust"
+      ]
+    },
+    {
+      "title": "Diyos ay Pag-ibig",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "love",
+        "unity"
+      ]
+    },
+    {
+      "title": "Ang Tawag sa Panahon",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "calling",
+        "mission"
+      ]
+    },
+    {
+      "title": "Humayo’t Ihayag",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "EASTER",
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "mission",
+        "resurrection",
+        "praise"
+      ]
+    },
+    {
+      "title": "Pananagutan",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "service",
+        "unity",
+        "love"
+      ]
+    },
+    {
+      "title": "Ang Tawag",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "calling",
+        "mission"
+      ]
+    },
+    {
+      "title": "Tanda ng Kaharian ng Diyos",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "kingdom",
+        "mission"
+      ]
+    },
+    {
+      "title": "Magpasalamat Kayo sa Panginoon",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "thanksgiving",
+        "praise"
+      ]
+    },
+    {
+      "title": "Awit sa Ina ng Santo Rosaryo",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "mary",
+        "prayer"
+      ]
+    }
+  ]
+}

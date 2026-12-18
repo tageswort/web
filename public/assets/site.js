@@ -1,14 +1,14 @@
-import { initAccount } from "./account.js?v=18";
-import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=18";
-import { formatCitation } from "./citations.js?v=18";
-import { feedbackHref } from "./feedback.js?v=18";
-import { initNovena, initRosary } from "./devotions.js?v=18";
-import { language, t, translatePage } from "./i18n.js?v=18";
-import { lectionaryReference, loadNumbering } from "./numbering.js?v=18";
-import { initSettings, settings } from "./preferences.js?v=18";
-import { profileLabel } from "./profiles.js?v=18";
-import { initSaveNotice } from "./save-notice.js?v=18";
-import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=18";
+import { initAccount } from "./account.js?v=19";
+import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=19";
+import { formatCitation } from "./citations.js?v=19";
+import { feedbackHref } from "./feedback.js?v=19";
+import { initNovena, initRosary } from "./devotions.js?v=19";
+import { language, t, translatePage } from "./i18n.js?v=19";
+import { lectionaryReference, loadNumbering } from "./numbering.js?v=19";
+import { initSettings, settings } from "./preferences.js?v=19";
+import { profileLabel } from "./profiles.js?v=19";
+import { initSaveNotice } from "./save-notice.js?v=19";
+import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=19";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
 // The two views with a date, by the name of their section.
@@ -122,6 +122,9 @@ function displayView(focus) {
 }
 
 document.querySelector("[data-more-feedback]").href = feedbackHref({ topic: t("home.more") });
+// English is the original; every other language was translated with AI.
+document.querySelector("[data-translation-note]").hidden = language === "en";
+document.querySelector("[data-translation-feedback]").href = feedbackHref({ topic: t("footer.translatedLink") });
 document.querySelector("[data-beta-feedback]").href = feedbackHref({ topic: t("nav.liturgy") });
 // These open the coming Sunday and today, also after someone looked at another date.
 document.querySelector("[data-open-sunday]").addEventListener("click", () => calendars.get("liturgy")?.follow());

@@ -1,10 +1,11 @@
-import { readLocal, settingsKey } from "./storage.js?v=18";
-import english from "./locales/en.js?v=18";
+import { readLocal, settingsKey } from "./storage.js?v=19";
+import english from "./locales/en.js?v=19";
 
 export const languages = {
   de: "Deutsch",
   en: "English",
   es: "Español",
+  fil: "Filipino (Tagalog)",
   fr: "Français",
   id: "Bahasa Indonesia",
   it: "Italiano",
@@ -14,7 +15,8 @@ export const languages = {
 
 /** Picks the first supported language: the URL, the saved setting, then the browser. */
 export function chooseLanguage(requested, saved, preferred) {
-  const choices = [requested, saved, ...preferred.map((tag) => tag.split("-")[0].toLowerCase())];
+  // Some browsers call Filipino by its older code, "tl".
+  const choices = [requested, saved, ...preferred.map((tag) => tag.split("-")[0].toLowerCase())].map((code) => code === "tl" ? "fil" : code);
   return choices.find((code) => Object.hasOwn(languages, code ?? "")) ?? "en";
 }
 
@@ -23,7 +25,7 @@ const browserLanguages = globalThis.navigator?.languages ?? [];
 const requested = new URLSearchParams(globalThis.location?.search).get("lang");
 const chosen = chooseLanguage(requested, readLocal(settingsKey, {}).language, browserLanguages);
 export const locale = chosen === "en" ? english
-  : await import(`./locales/${chosen}.js?v=18`).then((module) => module.default, () => english);
+  : await import(`./locales/${chosen}.js?v=19`).then((module) => module.default, () => english);
 export const language = locale.code;
 
 const dateLocale = browserLanguages.find((tag) => tag.split("-")[0].toLowerCase() === language)

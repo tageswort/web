@@ -60,7 +60,7 @@ test("the published lists are valid", () => {
 });
 
 test("each built-in list covers every part of a Sunday Mass", () => {
-  for (const language of ["de", "en", "es", "fr", "id", "it", "nl", "pt"]) {
+  for (const language of ["de", "en", "es", "fil", "fr", "id", "it", "nl", "pt"]) {
     const { repertoire } = validateRepertoire(read(`default-${language}.json`));
     for (const season of ["ADVENT", "CHRISTMAS", "LENT", "EASTER", "ORDINARY_TIME"]) {
       for (const part of songParts) {

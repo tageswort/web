@@ -41,7 +41,7 @@ test("novenas often prayed in the reader's community come first, then by date", 
 });
 
 test("every novena has its names and valid texts", () => {
-  const languages = ["de", "en", "es", "fr", "id", "it", "nl", "pt"];
+  const languages = ["de", "en", "es", "fil", "fr", "id", "it", "nl", "pt"];
   assert.equal(index.novenas.length, 10);
   assert.ok(!index.novenas.some((novena) => novena.id === "divine-mercy"), "only texts that need no permission");
   for (const novena of index.novenas) {
