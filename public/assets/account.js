@@ -1,6 +1,6 @@
-import { privacyURL, t, termsURL } from "./i18n.js?v=13";
-import { isSynced, markSynced, onStorageChange, readLocal, removeLocal, settingsKey, syncedDocuments, writeLocal } from "./storage.js?v=13";
-import { reconcile } from "./sync.js?v=13";
+import { privacyURL, t, termsURL } from "./i18n.js?v=14";
+import { isSynced, markSynced, onStorageChange, readLocal, removeLocal, settingsKey, syncedDocuments, writeLocal } from "./storage.js?v=14";
+import { reconcile } from "./sync.js?v=14";
 
 const library = "/assets/vendor/supabase-js-2.120.1.js";
 const sessionKey = "tageswort.auth";

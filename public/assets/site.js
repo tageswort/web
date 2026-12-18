@@ -1,10 +1,12 @@
-import { initAccount } from "./account.js?v=13";
-import { dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=13";
-import { formatCitation } from "./citations.js?v=13";
-import { initNovena, initRosary } from "./devotions.js?v=13";
-import { language, translatePage } from "./i18n.js?v=13";
-import { initSettings, settings } from "./preferences.js?v=13";
-import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=13";
+import { initAccount } from "./account.js?v=14";
+import { dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=14";
+import { formatCitation } from "./citations.js?v=14";
+import { feedbackHref } from "./feedback.js?v=14";
+import { initNovena, initRosary } from "./devotions.js?v=14";
+import { language, t, translatePage } from "./i18n.js?v=14";
+import { initSettings, settings } from "./preferences.js?v=14";
+import { profileLabel } from "./profiles.js?v=14";
+import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=14";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
 const controls = [];
@@ -17,6 +19,7 @@ let novena;
 let shownReflection;
 
 translatePage();
+document.querySelector("[data-feedback]").href = feedbackHref();
 initSettings(({ profile }) => {
   controls.forEach((applyProfile) => applyProfile(profile));
   if (!sections.get("home").hidden) showHome();
@@ -56,6 +59,10 @@ function showVerse(data) {
   const why = document.getElementById("verse-why");
   why.textContent = typeof verse.why === "string" ? verse.why : "";
   why.hidden = !why.textContent;
+  document.getElementById("verse-feedback").href = feedbackHref({
+    topic: t("feedback.verse"), date: dateKey(), calendar: profileLabel(settings().profile),
+    quote: [`${verse.reference}: ${verse.text}`, why.textContent].filter(Boolean).join("\n"),
+  });
   return true;
 }
 

@@ -1,7 +1,7 @@
-import { chooseLanguage, language, languages, t } from "./i18n.js?v=13";
-import { browserProfile, profileLabel, profiles } from "./profiles.js?v=13";
-import { hostedLists } from "./songs.js?v=13";
-import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=13";
+import { chooseLanguage, language, languages, t } from "./i18n.js?v=14";
+import { browserProfile, profileLabel, profiles } from "./profiles.js?v=14";
+import { hostedLists } from "./songs.js?v=14";
+import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=14";
 
 let visitSettings;
 

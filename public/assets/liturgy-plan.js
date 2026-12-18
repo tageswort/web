@@ -1,13 +1,14 @@
-import { formatCitation, readingLabel } from "./citations.js?v=13";
-import { formatDate, language, locale, t } from "./i18n.js?v=13";
-import { newsIntentions } from "./intentions.js?v=13";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=13";
-import { songIndex, songProblems } from "./plan-check.js?v=13";
-import { settings } from "./preferences.js?v=13";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=13";
-import { songLabel, songLanguages } from "./repertoire.js?v=13";
-import { loadRepertoire, readingThemes } from "./songs.js?v=13";
-import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=13";
+import { formatCitation, readingLabel } from "./citations.js?v=14";
+import { formatDate, language, locale, t } from "./i18n.js?v=14";
+import { feedbackLink } from "./feedback.js?v=14";
+import { newsIntentions } from "./intentions.js?v=14";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=14";
+import { songIndex, songProblems } from "./plan-check.js?v=14";
+import { settings } from "./preferences.js?v=14";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=14";
+import { songLabel, songLanguages } from "./repertoire.js?v=14";
+import { loadRepertoire, readingThemes } from "./songs.js?v=14";
+import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=14";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 
@@ -25,7 +26,7 @@ function button(text, action, className = "secondary") {
   return control;
 }
 
-function suggestMore(label, options, apply) {
+function suggestMore(label, options, apply, report) {
   const details = node("details", "", "plan-suggestions");
   const summary = node("summary", t("plan.suggest"));
   summary.setAttribute("aria-label", `${t("plan.suggest")} · ${label}`);
@@ -41,6 +42,7 @@ function suggestMore(label, options, apply) {
       report.target = "_blank";
       reason.append(" ", report);
     }
+    if (url && report) reason.append(" · ", report(value, url));
     item.append(reason);
     const choose = button(t("plan.use"), () => apply(value, why));
     choose.setAttribute("aria-label", t("plan.useNamed", { name: value }));
@@ -51,7 +53,7 @@ function suggestMore(label, options, apply) {
   return details;
 }
 
-function editField(label, entry, save, { options, multiline = false, name } = {}) {
+function editField(label, entry, save, { options, multiline = false, name, report } = {}) {
   const group = node("div", "", "plan-field");
   const caption = node("label", label);
   const input = node(multiline ? "textarea" : "input");
@@ -76,7 +78,7 @@ function editField(label, entry, save, { options, multiline = false, name } = {}
       entry.reason = reason;
       save();
       input.focus();
-    }));
+    }, report));
   }
   return group;
 }
@@ -373,8 +375,11 @@ function renderDraft(target, context, draft, saveDraft) {
   };
   const heading = node("h2", t("plan.title"));
   heading.tabIndex = -1;
+  const about = { date: context.date, calendar: context.calendar.label };
+  // A news draft can be reported on its own, with the report it came from.
+  const reportNews = (text, url) => feedbackLink({ ...about, topic: t("feedback.intention"), quote: `${text}\n${url}` });
   const field = (kind, key, multiline) =>
-    editField(t(`plan.${key}`), draft[kind][key], save, { options: suggestions[kind][key], multiline });
+    editField(t(`plan.${key}`), draft[kind][key], save, { options: suggestions[kind][key], multiline, report: kind === "intentions" ? reportNews : undefined });
   const musicOptions = context.musicFor(draft.songLanguage);
   const music = (key) => editField(t(`plan.${key}`), draft.music[key], save, { options: musicOptions[key], name: `music.${key}` });
   const changeSongLanguage = (value) => {
@@ -402,7 +407,13 @@ function renderDraft(target, context, draft, saveDraft) {
     section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),
     section(t("plan.concluding"), parts("concludingParts"), music("closing")),
   ];
-  target.replaceChildren(heading, ...liturgySections, sharing.card);
+  const report = node("p", "", "quiet");
+  report.append(feedbackLink({
+    ...about, topic: t("plan.title"),
+    quote: [context.celebration.name, context.themes.length && `${t("plan.themes")}: ${themeNames(context.themes).join(", ")}`,
+      ...musicParts.map((key) => draft.music[key].text.trim() && `${t(`plan.${key}`)}: ${draft.music[key].text.trim()}`)].filter(Boolean).join("\n"),
+  }, t("feedback.draft")));
+  target.replaceChildren(heading, ...liturgySections, sharing.card, report);
   return heading;
 }
 
