@@ -1,19 +1,20 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=24";
-import { formatCitation, readingLabel } from "./citations.js?v=24";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=24";
-import { feedbackLink } from "./feedback.js?v=24";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=24";
-import { newsIntentions, validSource } from "./intentions.js?v=24";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=24";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=24";
-import { songIndex, songProblems } from "./plan-check.js?v=24";
-import { settings } from "./preferences.js?v=24";
-import { readingText } from "./reading-text.js?v=24";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=24";
-import { songLabel, songLanguages } from "./repertoire.js?v=24";
-import { loadRepertoire, readingThemes } from "./songs.js?v=24";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=24";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=24";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=25";
+import { formatCitation, readingLabel } from "./citations.js?v=25";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=25";
+import { feedbackLink } from "./feedback.js?v=25";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=25";
+import { newsIntentions, validSource } from "./intentions.js?v=25";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=25";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=25";
+import { songIndex, songProblems } from "./plan-check.js?v=25";
+import { planOutline } from "./plan-outline.js?v=25";
+import { settings } from "./preferences.js?v=25";
+import { readingText } from "./reading-text.js?v=25";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=25";
+import { songLabel, songLanguages } from "./repertoire.js?v=25";
+import { loadRepertoire, readingThemes } from "./songs.js?v=25";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=25";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=25";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -594,9 +595,17 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     focusField: (name) => target.querySelector(`[data-plan-field="${name}"]`)?.focus(),
   });
   let timeline;
+  let outline;
+  const showTimes = () => {
+    timeline?.refresh();
+    const rows = draft.timeline.on ? schedule(draft.timeline, draft.additions).rows : [];
+    const begins = (place) => rows.find(({ key }) => key === place)?.begins;
+    // In the order of the sections; the first holds the details of the service.
+    outline?.showTimes([undefined, "introductory", "word", "faithful", "eucharist", "concluding"].map(begins).map((time) => time && formatTime(time)));
+  };
   const save = () => {
     saveDraft();
-    timeline?.refresh();
+    showTimes();
     sharing.prepareMessage();
   };
   const heading = node("h2", t("plan.title"));
@@ -722,7 +731,10 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     quote: [context.celebration.name, context.themes.length && `${t("plan.themes")}: ${themeNames(context.themes).join(", ")}`,
       ...musicParts.map((key) => draft.music[key].text.trim() && `${t(`plan.${key}`)}: ${draft.music[key].text.trim()}`)].filter(Boolean).join("\n"),
   }, t("feedback.draft")));
-  target.replaceChildren(heading, occasion, ...liturgySections, sharing.card, report);
+  outline = planOutline(t("plan.outline"), [...liturgySections, sharing.card]);
+  showTimes();
+  target.replaceChildren(outline.nav, heading, occasion, ...liturgySections, sharing.card, report);
+  outline.follow();
   return {
     heading,
     /** Updates the fields in place, or returns false when the plan has to be drawn again. */
@@ -733,7 +745,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
       draft.acknowledged = next.acknowledged;
       for (const field of fields) field(next);
       Object.assign(draft.timeline, next.timeline);
-      timeline.refresh();
+      showTimes();
       sharing.prepareMessage();
       return true;
     },

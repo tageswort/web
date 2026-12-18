@@ -219,6 +219,7 @@ export default {
     "plan.faithfulHint": "El orden habitual. Cambie, quite o añada lo que su comunidad necesite.",
     "plan.addIntention": "Añadir una intención",
     "plan.furtherIntention": "Otra intención",
+    "plan.outline": "Secciones del plan",
     "plan.themes": "Temas de las lecturas",
     "plan.themesMatch": "Encaja con los temas del día: {themes}.",
     "plan.newsReason": "Borrador de IA a partir de las noticias de esta semana ({outlet}). Revíselo junto con la noticia antes de usarlo.",

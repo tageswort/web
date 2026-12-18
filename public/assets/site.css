@@ -146,6 +146,18 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 .plan-actions { margin-bottom: 0.8rem; }
 .plan-actions p:empty { display: none; }
 .mass-plan:not(:empty) { margin: 1.35rem 0; }
+.mass-plan .card { scroll-margin-top: 1rem; }
+.plan-outline { display: none; }
+/* Beside the plan, where the centered column leaves room for it. */
+@media (min-width: 75rem) {
+  .mass-plan { position: relative; }
+  .plan-outline { display: block; position: absolute; top: 0; bottom: 0; right: calc(100% + 1.25rem); width: 13.25rem; }
+  .plan-outline ol { position: sticky; top: 1.5rem; max-height: calc(100vh - 3rem); overflow-y: auto; margin: 0; padding: 0; list-style: none; border-inline-start: 1px solid var(--line); }
+  .plan-outline button { width: 100%; min-height: 2.2rem; padding: 0.35rem 0.8rem; border: 0; border-inline-start: 3px solid transparent; border-radius: 0; background: transparent; color: var(--muted); font-size: 0.92rem; line-height: 1.35; text-align: start; }
+  .plan-outline button:hover { color: var(--ink); }
+  .plan-outline button[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  .outline-time { font-variant-numeric: tabular-nums; }
+}
 .plan-fields { display: grid; gap: 0.9rem; min-width: 0; }
 .plan-fields h4, .plan-fields p, .plan-fields .actions { margin: 0; }
 .plan-fields textarea { width: 100%; resize: vertical; }

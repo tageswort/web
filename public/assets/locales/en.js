@@ -206,6 +206,7 @@ export default {
     "plan.faithfulHint": "The usual order. Change, leave out, or add whatever your community needs.",
     "plan.addIntention": "Add an intention",
     "plan.furtherIntention": "Another intention",
+    "plan.outline": "Sections of the plan",
     "plan.themes": "Themes of the readings",
     "plan.themesMatch": "Fits today’s themes: {themes}.",
     "plan.newsReason": "AI draft from this week’s news ({outlet}). Check it and the report before use.",

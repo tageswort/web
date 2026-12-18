@@ -1,4 +1,4 @@
-import { locale, t } from "./i18n.js?v=24";
+import { locale, t } from "./i18n.js?v=25";
 
 const singleChapter = new Set(["Obadiah", "Philemon", "2 John", "3 John", "Jude"]);
 const reference = /^(Cf\. )?((?:[1-3] )?[A-Z][a-z]+(?: of Songs)?)(?: (.+))?$/;

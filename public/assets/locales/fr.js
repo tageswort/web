@@ -219,6 +219,7 @@ export default {
     "plan.faithfulHint": "L’ordre habituel. Modifiez, retirez ou ajoutez ce dont votre communauté a besoin.",
     "plan.addIntention": "Ajouter une intention",
     "plan.furtherIntention": "Autre intention",
+    "plan.outline": "Sections du plan",
     "plan.themes": "Thèmes des lectures",
     "plan.themesMatch": "Correspond aux thèmes du jour : {themes}.",
     "plan.newsReason": "Brouillon d’IA à partir de l’actualité de la semaine ({outlet}). Vérifiez-le avec l’article avant de l’utiliser.",

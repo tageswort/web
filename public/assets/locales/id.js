@@ -208,6 +208,7 @@ export default {
     "plan.faithfulHint": "Urutan yang lazim. Ubah, hapus, atau tambahkan sesuai kebutuhan komunitas Anda.",
     "plan.addIntention": "Tambah ujud",
     "plan.furtherIntention": "Ujud lain",
+    "plan.outline": "Bagian-bagian rencana",
     "plan.themes": "Tema bacaan",
     "plan.themesMatch": "Sesuai dengan tema hari ini: {themes}.",
     "plan.newsReason": "Rancangan AI dari berita pekan ini ({outlet}). Periksa rancangan ini dan beritanya sebelum dipakai.",

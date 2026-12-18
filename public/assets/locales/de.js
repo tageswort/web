@@ -219,6 +219,7 @@ export default {
     "plan.faithfulHint": "Die übliche Reihenfolge. Ändern, streichen oder ergänzen Sie, was Ihre Gemeinde braucht.",
     "plan.addIntention": "Fürbitte hinzufügen",
     "plan.furtherIntention": "Weitere Fürbitte",
+    "plan.outline": "Abschnitte des Plans",
     "plan.themes": "Themen der Lesungen",
     "plan.themesMatch": "Passt zu den Themen des Tages: {themes}.",
     "plan.newsReason": "KI-Entwurf aus den Nachrichten dieser Woche ({outlet}). Bitte vor der Verwendung mit der Meldung abgleichen.",

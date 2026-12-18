@@ -219,6 +219,7 @@ export default {
     "plan.faithfulHint": "De gebruikelijke volgorde. Wijzig, schrap of voeg toe wat uw gemeenschap nodig heeft.",
     "plan.addIntention": "Voorbede toevoegen",
     "plan.furtherIntention": "Nog een voorbede",
+    "plan.outline": "Onderdelen van het plan",
     "plan.themes": "Thema’s van de lezingen",
     "plan.themesMatch": "Past bij de thema’s van vandaag: {themes}.",
     "plan.newsReason": "AI-ontwerp op basis van het nieuws van deze week ({outlet}). Controleer het en het bericht vóór gebruik.",

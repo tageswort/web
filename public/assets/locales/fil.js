@@ -209,6 +209,7 @@ export default {
     "plan.faithfulHint": "Ito ang karaniwang ayos. Baguhin, alisin, o dagdagan ayon sa pangangailangan ng inyong pamayanan.",
     "plan.addIntention": "Magdagdag ng panalangin",
     "plan.furtherIntention": "Isa pang panalangin",
+    "plan.outline": "Mga bahagi ng plano",
     "plan.themes": "Mga tema ng mga pagbasa",
     "plan.themesMatch": "Tugma sa mga tema ngayon: {themes}.",
     "plan.newsReason": "Burador ng AI mula sa balita ngayong linggo ({outlet}). Suriin ito at ang ulat bago gamitin.",
