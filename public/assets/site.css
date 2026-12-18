@@ -149,6 +149,8 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 .plan-fields { display: grid; gap: 0.9rem; min-width: 0; }
 .plan-fields h4, .plan-fields p, .plan-fields .actions { margin: 0; }
 .plan-fields textarea { width: 100%; resize: vertical; }
+/* Boxes grow with their text where the browser can do that. */
+.plan-fields textarea:not([readonly]) { field-sizing: content; min-height: 4.2rem; }
 .plan-fields form { margin-top: 0.75rem; }
 .plan-fields form button { justify-self: start; }
 .plan-field { display: grid; gap: 0.4rem; }
@@ -172,6 +174,12 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 .save-notice { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.6rem 1rem; padding: 0.8rem 1.25rem; border-top: 3px solid var(--accent); background: var(--card); }
 .save-notice[hidden] { display: none; }
 .save-notice p { margin: 0; max-width: 42rem; }
+.removable { position: relative; }
+/* A long label wraps beside the button instead of running under it. */
+.removable > label { display: block; padding-top: 0.35rem; }
+.removable > label::before { content: ""; float: right; width: 3rem; height: 2.2rem; }
+.removable > label textarea { display: block; clear: both; margin-top: 0.3rem; }
+.remove-button { position: absolute; top: 0; right: 0; width: 2.5rem; min-height: 2.2rem; padding: 0; line-height: 1; font-size: 1.2rem; }
 .plan-addition { display: grid; gap: 0.7rem; padding-top: 0.9rem; border-top: 1px solid var(--line); }
 .check-label { display: flex; align-items: center; gap: 0.6rem; }
 .check-label input { width: 1.15rem; height: 1.15rem; min-height: 0; margin: 0; accent-color: var(--accent); }

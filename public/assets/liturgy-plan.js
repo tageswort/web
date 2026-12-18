@@ -1,18 +1,19 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=23";
-import { formatCitation, readingLabel } from "./citations.js?v=23";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=23";
-import { feedbackLink } from "./feedback.js?v=23";
-import { newsIntentions, validSource } from "./intentions.js?v=23";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=23";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=23";
-import { songIndex, songProblems } from "./plan-check.js?v=23";
-import { settings } from "./preferences.js?v=23";
-import { readingText } from "./reading-text.js?v=23";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=23";
-import { songLabel, songLanguages } from "./repertoire.js?v=23";
-import { loadRepertoire, readingThemes } from "./songs.js?v=23";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=23";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=23";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=24";
+import { formatCitation, readingLabel } from "./citations.js?v=24";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=24";
+import { feedbackLink } from "./feedback.js?v=24";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=24";
+import { newsIntentions, validSource } from "./intentions.js?v=24";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=24";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=24";
+import { songIndex, songProblems } from "./plan-check.js?v=24";
+import { settings } from "./preferences.js?v=24";
+import { readingText } from "./reading-text.js?v=24";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=24";
+import { songLabel, songLanguages } from "./repertoire.js?v=24";
+import { loadRepertoire, readingThemes } from "./songs.js?v=24";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=24";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=24";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -290,6 +291,8 @@ function makeDraft(context, saved) {
     reflection: draftEntry(saved?.reflection, suggestions.reflection),
     music: draftMusic(musicFor(songLanguage), saved?.music),
     intentions: Object.fromEntries(intentionParts.map((key) => [key, draftEntry(saved?.intentions?.[key], suggestions.intentions[key])])),
+    omittedIntentions: validOmitted(saved?.omittedIntentions, intentionParts),
+    furtherIntentions: validFurther(saved?.furtherIntentions),
     additions,
     timeline: validTimeline(saved?.timeline, additions),
   };
@@ -297,11 +300,13 @@ function makeDraft(context, saved) {
 
 function exportData(context, draft) {
   const { date, calendar, celebration, themes } = context;
-  const { acknowledged, additions, timeline, ...plan } = draft;
+  const { acknowledged, additions, timeline, omittedIntentions, furtherIntentions, ...plan } = draft;
+  const intentions = Object.fromEntries(Object.entries(plan.intentions).filter(([part]) => !omittedIntentions.includes(part)));
   const { rows, ends } = schedule(timeline, additions);
   const times = timeline.on ? Object.fromEntries(rows.map(({ key, begins, minutes }) => [key, { begins, minutes }])) : {};
   const parts = Object.fromEntries(rows.filter(({ addition }) => !addition).map(({ key }) => [key, times[key]]));
-  return { schema_version: 1, date, language, calendar, celebration, themes, ...plan, additions: writtenAdditions(additions, times),
+  return { schema_version: 1, date, language, calendar, celebration, themes, ...plan, intentions,
+    furtherIntentions: furtherIntentions.filter(({ text }) => text.trim()).map(({ id, reason, ...intention }) => intention), additions: writtenAdditions(additions, times),
     ...(timeline.on ? { timeline: { start: timeline.start, ends, parts } } : {}) };
 }
 
@@ -343,7 +348,7 @@ function planForSharing(plan) {
   const date = formatDate(plan.date);
   const music = (key) => plan.music[key].text.trim() && `${t(`plan.${key}`)} — ${plan.music[key].text.trim()}`;
   const lectionary = Object.entries(plan.readings).map(([key, reference]) => `${readingLabel(key)} — ${formatCitation(reference)}`);
-  const intents = Object.values(plan.intentions).map(({ text }) => text.trim()).filter(Boolean);
+  const intents = [...Object.values(plan.intentions), ...plan.furtherIntentions].map(({ text }) => text.trim()).filter(Boolean);
   const at = (begins, text) => begins ? `${formatTime(begins)} · ${text}` : text;
   const added = (place) => plan.additions.filter((item) => item.place === place).map(({ title, text, begins }) => at(begins, [title, text].filter(Boolean).join(" — ")));
   const part = (place) => at(plan.timeline?.parts[place]?.begins, t(`plan.${place}`));
@@ -495,6 +500,15 @@ function additionField(item, number, edit, save, remove) {
   return group;
 }
 
+/** Puts a "−" beside the label of a field. */
+function removable(group, label, remove) {
+  const control = button("−", remove, "secondary remove-button");
+  control.setAttribute("aria-label", `${t("plan.removeItem")} · ${label}`);
+  group.classList.add("removable");
+  group.append(control);
+  return group;
+}
+
 /** When each part begins, for a team that wants it. The minutes can be changed, the times follow. */
 function timelineFields(draft, save, toggle) {
   const { timeline } = draft;
@@ -623,6 +637,46 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     return card;
   };
   const parts = (key) => node("p", t(`plan.${key}`), "quiet");
+  const redrawAt = (selector) => {
+    save();
+    redraw();
+    target.querySelector(selector)?.focus();
+  };
+  // The usual intentions with a "−", the team's own ones, and a "+" for another or for one that was left out.
+  const usualIntentions = intentionParts.filter((key) => !draft.omittedIntentions.includes(key)).map((key) =>
+    removable(field("intentions", key, true), t(`plan.${key}`), () => {
+      draft.omittedIntentions = intentionParts.filter((part) => part === key || draft.omittedIntentions.includes(part));
+      redrawAt(`[data-restore-intention="${key}"]`);
+    }));
+  const everyIntention = intentionParts.flatMap((key) => suggestions.intentions[key]);
+  const furtherIntentions = draft.furtherIntentions.map((item, index) => {
+    const label = draft.furtherIntentions.length > 1 ? `${t("plan.furtherIntention")} ${index + 1}` : t("plan.furtherIntention");
+    const group = editField(label, item, save, { name: `furtherIntentions.${item.id}`, multiline: true, limit: furtherLimits.text, options: everyIntention, report: reportNews });
+    fields.push((next) => group.takeOver(next.furtherIntentions[index]));
+    return removable(group, label, () => {
+      const text = item.text.trim();
+      const isOwn = text && !everyIntention.some(([suggestion]) => suggestion === text);
+      if (isOwn && !confirm(t("plan.removeItemConfirm", { title: text.slice(0, 60) }))) return;
+      draft.furtherIntentions.splice(index, 1);
+      redrawAt("[data-add-intention]");
+    });
+  });
+  const addIntention = button(`+ ${t("plan.addIntention")}`, () => {
+    const item = newIntention();
+    draft.furtherIntentions.push(item);
+    redrawAt(`[data-plan-field="furtherIntentions.${item.id}"]`);
+  });
+  addIntention.dataset.addIntention = "";
+  addIntention.disabled = draft.furtherIntentions.length >= furtherLimits.items;
+  const intentionActions = node("div", "", "actions");
+  intentionActions.append(addIntention, ...draft.omittedIntentions.map((key) => {
+    const restore = button(`+ ${t(`plan.${key}`)}`, () => {
+      draft.omittedIntentions = draft.omittedIntentions.filter((part) => part !== key);
+      redrawAt(`[data-plan-field="intentions.${key}"]`);
+    });
+    restore.dataset.restoreIntention = key;
+    return restore;
+  }));
   const liturgySections = [
     section(t("plan.details"), ...(context.readingSets.length ? [readingSetField(context, draft, changeReadingSet)] : []), edit("service", null, t("plan.parish")), edit("ministers", null, t("plan.ministers"), { multiline: true }),
       ...(context.songLanguages.length > 1 ? [songLanguageField(context, draft, changeSongLanguage)] : [])),
@@ -630,16 +684,11 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
       readingFields(readings, draft, save), parts("wordParts"),
       edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true })),
-    section(t("plan.faithful"), ...(context.news ? [node("p", t("plan.newsHint"), "quiet")] : []),
-      ...intentionParts.map((key) => field("intentions", key, true))),
+    section(t("plan.faithful"), node("p", [t("plan.faithfulHint"), context.news && t("plan.newsHint")].filter(Boolean).join(" "), "quiet"),
+      ...usualIntentions, ...furtherIntentions, intentionActions),
     section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),
     section(t("plan.concluding"), parts("concludingParts"), music("closing")),
   ];
-  const redrawAt = (selector) => {
-    save();
-    redraw();
-    target.querySelector(selector)?.focus();
-  };
   const additions = draft.additions.map((item, index) => additionField(item, index + 1, (key, label, options) => {
     const group = editField(label, item[key], save, { name: `additions.${item.id}.${key}`, ...options });
     fields.push((next) => group.takeOver(next.additions[index][key]));
@@ -678,7 +727,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     heading,
     /** Updates the fields in place, or returns false when the plan has to be drawn again. */
     takeOver(next) {
-      const places = (plan) => plan.additions.map(({ id, place }) => `${id} ${place}`).join();
+      const places = (plan) => [...plan.omittedIntentions, ...plan.furtherIntentions.map(({ id }) => id), ...plan.additions.map(({ id, place }) => `${id} ${place}`)].join();
       if (places(next) !== places(draft) || next.timeline.on !== draft.timeline.on) return false;
       if (next.songLanguage !== draft.songLanguage || next.readingSet !== draft.readingSet || JSON.stringify(next.readings) !== JSON.stringify(draft.readings)) return false;
       draft.acknowledged = next.acknowledged;
