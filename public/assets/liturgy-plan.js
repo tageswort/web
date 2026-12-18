@@ -1,20 +1,21 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=26";
-import { formatCitation, readingLabel } from "./citations.js?v=26";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=26";
-import { feedbackLink } from "./feedback.js?v=26";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=26";
-import { newsIntentions, validSource } from "./intentions.js?v=26";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=26";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=26";
-import { songIndex, songProblems } from "./plan-check.js?v=26";
-import { planOutline } from "./plan-outline.js?v=26";
-import { settings } from "./preferences.js?v=26";
-import { readingText } from "./reading-text.js?v=26";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=26";
-import { songLabel, songLanguages } from "./repertoire.js?v=26";
-import { loadRepertoire, readingThemes } from "./songs.js?v=26";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=26";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=26";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=27";
+import { formatCitation, readingLabel } from "./citations.js?v=27";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=27";
+import { icon } from "./icons.js?v=27";
+import { feedbackLink } from "./feedback.js?v=27";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=27";
+import { newsIntentions, validSource } from "./intentions.js?v=27";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=27";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=27";
+import { songIndex, songProblems } from "./plan-check.js?v=27";
+import { planOutline } from "./plan-outline.js?v=27";
+import { settings } from "./preferences.js?v=27";
+import { readingText } from "./reading-text.js?v=27";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=27";
+import { songLabel, songLanguages } from "./repertoire.js?v=27";
+import { loadRepertoire, readingThemes } from "./songs.js?v=27";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=27";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=27";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -425,50 +426,71 @@ function shareControls(getPlan, { review, acknowledged, acknowledge, focusField,
     check.hidden = false;
     heading.focus();
   }
-  const actions = node("div", "", "actions");
-  actions.append(
-    button(t("plan.print"), () => guard(() => printPlan(getPlan()))),
-    button(t("plan.download"), () => guard(() => downloadJSON(getPlan(), massNumber()))),
-  );
-  const email = node("details", "", "plan-suggestions");
-  email.append(node("summary", t("plan.email")));
-  const form = node("form", "", "plan-fields");
-  const address = node("input");
-  address.type = "email";
-  address.required = true;
-  const recipientLabel = node("label", t("plan.address"));
-  const addressHint = node("span", t("plan.addressHint"), "quiet");
-  addressHint.id = "plan-address-hint";
-  address.setAttribute("aria-describedby", addressHint.id);
-  recipientLabel.append(address, addressHint);
+  // The plan as text, for every way of sharing it. It only shows when copying didn't work.
   const message = node("textarea");
   message.readOnly = true;
   message.rows = 6;
-  const messageLabel = node("label", t("plan.body"));
+  const messageLabel = node("label", t("plan.asText"));
   messageLabel.append(message);
-  const compose = node("button", t("plan.compose"), "secondary");
-  compose.type = "submit";
+  messageLabel.hidden = true;
+  const status = node("p", "", "quiet");
+  status.setAttribute("aria-live", "polite");
   const prepareMessage = () => {
     const { title, meta, sections } = planForSharing(getPlan());
     subject.textContent = `${title} · ${meta}`;
-    message.value = [title, meta, "", ...sections.flatMap(([heading, lines]) => [heading, ...lines, ""])].join("\n");
+    message.value = [title, meta, "", ...sections.flatMap(([heading, lines]) => [heading, ...lines, ""])].join("\n").trimEnd();
   };
-  email.addEventListener("toggle", prepareMessage);
   prepareMessage();
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    guard(() => {
+  const mailSubject = () => {
+    const { celebration, date } = getPlan();
+    return [celebration.name, formatDate(date), t("plan.subject")].join(" · ");
+  };
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(message.value);
+      messageLabel.hidden = true;
+      status.textContent = t("plan.copiedText");
+    } catch {
+      messageLabel.hidden = false;
+      message.focus();
+      message.select();
+      status.textContent = t("plan.copyTextFailed");
+    }
+  }
+  async function shareNatively() {
+    try {
+      await navigator.share({ title: mailSubject(), text: message.value });
+    } catch (error) {
+      // Closing the share menu is no failure. If the browser refuses, the text can still be copied.
+      if (error.name !== "AbortError") copy();
+    }
+  }
+  const way = (name, label, action, className) => {
+    const control = button("", () => guard(() => {
+      status.textContent = "";
       prepareMessage();
-      const plan = getPlan();
-      const to = encodeURIComponent(address.value).replace("%40", "@");
-      const subject = encodeURIComponent(`${plan.celebration.name} · ${plan.date} · ${t("plan.subject")}`);
-      const body = encodeURIComponent(message.value.replace(/\n/g, "\r\n"));
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
-    });
-  });
-  form.append(recipientLabel, messageLabel, node("p", t("plan.copy"), "quiet"), compose);
-  email.append(form);
-  card.append(actions, check, email);
+      action();
+    }), className);
+    control.dataset.share = name;
+    control.append(icon(name), label);
+    return control;
+  };
+  const actions = node("div", "", "actions share-ways");
+  actions.append(
+    ...(navigator.share ? [way("share", t("plan.shareWith"), shareNatively, "")] : []),
+    // Without a recipient, so people choose from their own contacts.
+    way("email", t("plan.email"), () => {
+      const link = node("a");
+      link.href = `mailto:?subject=${encodeURIComponent(mailSubject())}&body=${encodeURIComponent(message.value.replace(/\n/g, "\r\n"))}`;
+      card.append(link);
+      link.click();
+      link.remove();
+    }),
+    way("copy", t("plan.copyText"), copy),
+    way("print", t("plan.print"), () => printPlan(getPlan())),
+    way("download", t("plan.download"), () => downloadJSON(getPlan(), massNumber())),
+  );
+  card.append(actions, check, status, messageLabel, node("p", t("plan.shareHint"), "quiet"));
   return { card, prepareMessage };
 }
 
