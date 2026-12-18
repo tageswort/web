@@ -205,6 +205,9 @@ export default {
     "plan.start": "Simula ng Misa",
     "plan.minutes": "minuto",
     "plan.ends": "Matatapos nang mga {time}",
+    "plan.psalmResponse": "Tugon o himig",
+    "plan.psalmHint": "Mula sa inyong leksiyonaryo",
+    "plan.acclamationText": "Pagbubunyi o himig",
     "plan.response": "Tugon ng bayan",
     "plan.faithfulHint": "Ito ang karaniwang ayos. Baguhin, alisin, o dagdagan ayon sa pangangailangan ng inyong pamayanan.",
     "plan.addIntention": "Magdagdag ng panalangin",
@@ -344,6 +347,8 @@ export default {
       EASTER: "Para sa Simbahan. Nawa’y bigyan tayo ng muling nabuhay na si Kristo ng lakas ng loob na maghatid ng kapayapaan.",
       ORDINARY_TIME: "Para sa Simbahan. Nawa’y pakinggan natin nang buong puso ang Salita ng Diyos at isabuhay ito araw-araw.",
     },
+    // What is sung before the Gospel. In Lent there is no Alleluia; an empty text leaves it to the team.
+    acclamation: { usual: "Aleluya", lent: "" },
     // What people usually answer after each intention. Parishes differ, so a plan can change it.
     response: "Panginoon, dinggin mo ang aming panalangin.",
     churchReason: "Iniuugnay ang panalangin para sa Simbahan sa panahong liturhiko ng Linggong ito.",

@@ -215,6 +215,9 @@ export default {
     "plan.start": "La misa empieza a las",
     "plan.minutes": "minutos",
     "plan.ends": "Termina hacia las {time}",
+    "plan.psalmResponse": "Respuesta o melodía",
+    "plan.psalmHint": "De su leccionario",
+    "plan.acclamationText": "Aclamación o melodía",
     "plan.response": "Respuesta de la asamblea",
     "plan.faithfulHint": "El orden habitual. Cambie, quite o añada lo que su comunidad necesite.",
     "plan.addIntention": "Añadir una intención",
@@ -354,6 +357,8 @@ export default {
       EASTER: "Por la Iglesia, para que la esperanza de Cristo resucitado nos dé valor para llevar la paz a los demás.",
       ORDINARY_TIME: "Por la Iglesia, para que escuchemos la Palabra con el corazón abierto y la vivamos cada día.",
     },
+    // What is sung before the Gospel. In Lent there is no Alleluia; an empty text leaves it to the team.
+    acclamation: { usual: "Aleluya", lent: "Honor y gloria a ti, Señor Jesús." },
     // What people usually answer after each intention. Parishes differ, so a plan can change it.
     response: "Te rogamos, óyenos.",
     churchReason: "Une la intención por la Iglesia con el tiempo litúrgico de este domingo.",

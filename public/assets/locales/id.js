@@ -204,6 +204,9 @@ export default {
     "plan.start": "Misa dimulai pukul",
     "plan.minutes": "menit",
     "plan.ends": "Selesai sekitar pukul {time}",
+    "plan.psalmResponse": "Refren atau lagu",
+    "plan.psalmHint": "Dari buku bacaan Misa Anda",
+    "plan.acclamationText": "Seruan atau lagu",
     "plan.response": "Jawaban umat",
     "plan.faithfulHint": "Urutan yang lazim. Ubah, hapus, atau tambahkan sesuai kebutuhan komunitas Anda.",
     "plan.addIntention": "Tambah ujud",
@@ -343,6 +346,8 @@ export default {
       EASTER: "Bagi Gereja, semoga pengharapan Kristus yang bangkit memberi kita keberanian untuk membawa damai kepada sesama.",
       ORDINARY_TIME: "Bagi Gereja, semoga kita mendengarkan Sabda dengan hati terbuka dan melaksanakannya dalam hidup sehari-hari.",
     },
+    // What is sung before the Gospel. In Lent there is no Alleluia; an empty text leaves it to the team.
+    acclamation: { usual: "Alleluya", lent: "Terpujilah Kristus Tuhan, Raja mulia dan kekal." },
     // What people usually answer after each intention. Parishes differ, so a plan can change it.
     response: "Kabulkanlah doa kami, ya Tuhan.",
     churchReason: "Menghubungkan doa bagi Gereja dengan masa liturgi hari Minggu ini.",

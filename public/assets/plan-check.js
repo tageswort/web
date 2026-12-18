@@ -2,8 +2,8 @@
  * Checks a plan quietly before it is printed, emailed, or downloaded. Everything runs in
  * the browser: songs are compared with the song list, references with the Bible index.
  */
-import { fold } from "./references.js?v=28";
-import { songLabel } from "./repertoire.js?v=28";
+import { fold } from "./references.js?v=29";
+import { songLabel } from "./repertoire.js?v=29";
 
 /** What the song list holds, for comparing typed songs. */
 export function songIndex(repertoire) {

@@ -202,6 +202,9 @@ export default {
     "plan.start": "Mass begins at",
     "plan.minutes": "minutes",
     "plan.ends": "Ends at about {time}",
+    "plan.psalmResponse": "Response or melody",
+    "plan.psalmHint": "From your lectionary",
+    "plan.acclamationText": "Acclamation or melody",
     "plan.response": "People’s response",
     "plan.faithfulHint": "The usual order. Change, leave out, or add whatever your community needs.",
     "plan.addIntention": "Add an intention",
@@ -362,6 +365,8 @@ export default {
       EASTER: "For the Church, that the hope of the risen Christ may give us courage to bring peace to others.",
       ORDINARY_TIME: "For the Church, that we may hear the Word with open hearts and put it into practice in our daily lives.",
     },
+    // What is sung before the Gospel. In Lent there is no Alleluia; an empty text leaves it to the team.
+    acclamation: { usual: "Alleluia", lent: "Praise to you, Lord Jesus Christ, King of endless glory!" },
     // What people usually answer after each intention. Parishes differ, so a plan can change it.
     response: "Lord, hear our prayer.",
     churchReason: "Links the Church’s intention with the season of this Sunday’s celebration.",

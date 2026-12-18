@@ -215,6 +215,9 @@ export default {
     "plan.start": "Begin van de mis",
     "plan.minutes": "minuten",
     "plan.ends": "Eindigt rond {time}",
+    "plan.psalmResponse": "Refrein of melodie",
+    "plan.psalmHint": "Uit uw lectionarium",
+    "plan.acclamationText": "Acclamatie of melodie",
     "plan.response": "Antwoord van allen",
     "plan.faithfulHint": "De gebruikelijke volgorde. Wijzig, schrap of voeg toe wat uw gemeenschap nodig heeft.",
     "plan.addIntention": "Voorbede toevoegen",
@@ -354,6 +357,8 @@ export default {
       EASTER: "Voor de Kerk: dat de hoop van de verrezen Christus ons moed geeft om anderen vrede te brengen.",
       ORDINARY_TIME: "Voor de Kerk: dat wij het Woord met een open hart horen en er elke dag naar leven.",
     },
+    // What is sung before the Gospel. In Lent there is no Alleluia; an empty text leaves it to the team.
+    acclamation: { usual: "Alleluia", lent: "Eer aan U, Christus." },
     // What people usually answer after each intention. Parishes differ, so a plan can change it.
     response: "Heer, onze God, wij bidden U, verhoor ons.",
     churchReason: "Verbindt de voorbede voor de Kerk met de tijd van het liturgisch jaar.",

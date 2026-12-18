@@ -1,21 +1,21 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=28";
-import { formatCitation, readingLabel } from "./citations.js?v=28";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=28";
-import { icon } from "./icons.js?v=28";
-import { feedbackLink } from "./feedback.js?v=28";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=28";
-import { newsIntentions, validSource } from "./intentions.js?v=28";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=28";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=28";
-import { songIndex, songProblems } from "./plan-check.js?v=28";
-import { planOutline } from "./plan-outline.js?v=28";
-import { settings } from "./preferences.js?v=28";
-import { readingText } from "./reading-text.js?v=28";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=28";
-import { songLabel, songLanguages } from "./repertoire.js?v=28";
-import { loadRepertoire, readingThemes } from "./songs.js?v=28";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=28";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=28";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=29";
+import { formatCitation, readingLabel } from "./citations.js?v=29";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=29";
+import { icon } from "./icons.js?v=29";
+import { feedbackLink } from "./feedback.js?v=29";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=29";
+import { newsIntentions, validSource } from "./intentions.js?v=29";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=29";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=29";
+import { songIndex, songProblems } from "./plan-check.js?v=29";
+import { planOutline } from "./plan-outline.js?v=29";
+import { settings } from "./preferences.js?v=29";
+import { readingText } from "./reading-text.js?v=29";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=29";
+import { songLabel, songLanguages } from "./repertoire.js?v=29";
+import { loadRepertoire, readingThemes } from "./songs.js?v=29";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=29";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=29";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -76,7 +76,7 @@ function suggestMore(label, options, apply, report) {
   return details;
 }
 
-function editField(label, entry, save, { options, multiline = false, name, report, limit } = {}) {
+function editField(label, entry, save, { options, multiline = false, name, report, limit, placeholder } = {}) {
   const group = node("div", "", "plan-field");
   const caption = node("label", label);
   const input = node(multiline ? "textarea" : "input");
@@ -87,6 +87,7 @@ function editField(label, entry, save, { options, multiline = false, name, repor
   if (name) input.dataset.planField = name;
   if (multiline) input.rows = 2;
   if (limit) input.maxLength = limit;
+  if (placeholder) input.placeholder = placeholder;
   input.value = entry.text;
   input.addEventListener("input", () => {
     entry.text = input.value;
@@ -177,12 +178,21 @@ function refillMusic(music, options, listSongs) {
   }
 }
 
-function readingFields(readings, draft, save) {
+/** `sung` holds the fields for what people sing at a reading, such as the response of the psalm. */
+function readingFields(readings, draft, save, sung) {
   const group = node("div", "", "plan-field");
   group.append(node("h4", t("plan.appointed")));
   const list = node("dl", "", "readings");
   for (const [key, choices] of Object.entries(readings)) {
     const label = readingLabel(key);
+    // Some days have an acclamation that isn't from the Bible, so the calendar has no reference for it.
+    if (key === "gospel" && !readings.gospel_acclamation) {
+      const acclamation = node("div");
+      const content = node("dd");
+      content.append(sung.gospel_acclamation);
+      acclamation.append(node("dt", readingLabel("gospel_acclamation")), content);
+      list.append(acclamation);
+    }
     const row = node("div");
     const citation = node("dd", formatCitation(draft.readings[key]));
     row.append(node("dt", label), citation);
@@ -198,7 +208,7 @@ function readingFields(readings, draft, save) {
         save();
       }));
     }
-    citation.append(text);
+    citation.append(text, ...(sung[key] ? [sung[key]] : []));
     list.append(row);
   }
   group.append(list);
@@ -293,6 +303,10 @@ function makeDraft(context, saved) {
     reflection: draftEntry(saved?.reflection, suggestions.reflection),
     music: draftMusic(musicFor(songLanguage), saved?.music),
     intentions: Object.fromEntries(intentionParts.map((key) => [key, draftEntry(saved?.intentions?.[key], suggestions.intentions[key])])),
+    sung: {
+      psalm: draftEntry(saved?.sung?.psalm),
+      acclamation: draftEntry(saved?.sung?.acclamation, [[locale.plan.acclamation[context.celebration.season === "LENT" ? "lent" : "usual"]]]),
+    },
     response: draftEntry(saved?.response, [[locale.plan.response]]),
     omittedIntentions: validOmitted(saved?.omittedIntentions, intentionParts),
     furtherIntentions: validFurther(saved?.furtherIntentions),
@@ -350,7 +364,15 @@ function downloadJSON(plan, massNumber) {
 function planForSharing(plan) {
   const date = formatDate(plan.date);
   const music = (key) => plan.music[key].text.trim() && `${t(`plan.${key}`)} — ${plan.music[key].text.trim()}`;
-  const lectionary = Object.entries(plan.readings).map(([key, reference]) => `${readingLabel(key)} — ${formatCitation(reference)}`);
+  const psalm = plan.sung.psalm.text.trim();
+  const acclamation = plan.sung.acclamation.text.trim();
+  const lectionary = Object.entries(plan.readings).flatMap(([key, reference]) => {
+    const line = (name, ...words) => `${readingLabel(name)} — ${words.filter(Boolean).join(" · ")}`;
+    const citation = formatCitation(reference);
+    if (key === "responsorial_psalm") return line(key, citation, psalm);
+    if (key === "gospel_acclamation") return line(key, acclamation, citation);
+    return key === "gospel" && acclamation && !plan.readings.gospel_acclamation ? [line("gospel_acclamation", acclamation), line(key, citation)] : line(key, citation);
+  });
   const intents = [...Object.values(plan.intentions), ...plan.furtherIntentions].map(({ text }) => text.trim()).filter(Boolean);
   const at = (begins, text) => begins ? `${formatTime(begins)} · ${text}` : text;
   const added = (place) => plan.additions.filter((item) => item.place === place).map(({ title, text, begins }) => at(begins, [title, text].filter(Boolean).join(" — ")));
@@ -714,7 +736,10 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
       ...(context.songLanguages.length > 1 ? [songLanguageField(context, draft, changeSongLanguage)] : [])),
     section(t("plan.introductory"), music("entrance"), parts("introductoryParts")),
     section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
-      readingFields(readings, draft, save), parts("wordParts"),
+      readingFields(readings, draft, save, {
+        responsorial_psalm: edit("sung", "psalm", t("plan.psalmResponse"), { multiline: true, limit: 200, placeholder: t("plan.psalmHint") }),
+        gospel_acclamation: edit("sung", "acclamation", t("plan.acclamationText"), { multiline: true, limit: 200 }),
+      }), parts("wordParts"),
       edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true })),
     section(t("plan.faithful"), node("p", [t("plan.faithfulHint"), context.news && t("plan.newsHint")].filter(Boolean).join(" "), "quiet"),
       edit("response", null, t("plan.response"), { multiline: true, limit: 200 }), ...usualIntentions, ...furtherIntentions, intentionActions),
