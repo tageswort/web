@@ -68,3 +68,15 @@ test("novena files in an unexpected shape are refused", () => {
     { ...good, about: 42 },
   ]) assert.equal(validNovena(bad, "anthony", "en"), false);
 });
+
+test("prayers have a source, and none of them was written by AI", () => {
+  for (const novena of index.novenas) {
+    for (const language of novena.languages) {
+      const { source, prayer } = read(`${novena.id}.${language}.json`);
+      assert.ok(source && prayer, `${novena.id}.${language}`);
+      // A translation may have had help, and then says so.
+      if (/\b(AI|KI)\b/.test(source)) assert.match(source, /übersetzt|diterjemahkan/, `${novena.id}.${language}: ${source}`);
+      assert.doesNotMatch(source, /Tageswort/, `${novena.id}.${language}`);
+    }
+  }
+});

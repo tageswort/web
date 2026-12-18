@@ -97,6 +97,7 @@ export default {
     "novena.soon": "Commence le {date}",
     "novena.prayer": "Prière pour chaque jour",
     "novena.then": "Priez ensuite",
+    "novena.thoughts": "La pensée de chaque jour a été écrite avec l’aide de l’IA. Elle suggère seulement une intention de prière.",
     "novena.english": "Cette neuvaine n’est pas encore traduite ; elle est donc affichée en anglais.",
     "novena.reset": "Recommencer",
     "rosary.title": "Rosaire",

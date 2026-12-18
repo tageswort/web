@@ -87,6 +87,7 @@ export default {
     "novena.soon": "Magsisimula sa {date}",
     "novena.prayer": "Panalangin sa bawat araw",
     "novena.then": "Pagkatapos, dasalin ang",
+    "novena.thoughts": "Isinulat sa tulong ng AI ang kaisipan para sa bawat araw. Nagmumungkahi lamang ito kung ano ang ipapanalangin.",
     "novena.english": "Hindi pa naisasalin ang nobenang ito, kaya nasa Ingles ito.",
     "novena.reset": "Magsimulang muli",
     "rosary.title": "Santo Rosaryo",

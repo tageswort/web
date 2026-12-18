@@ -84,6 +84,7 @@ export default {
     "novena.soon": "Begins on {date}",
     "novena.prayer": "Prayer for each day",
     "novena.then": "Then pray",
+    "novena.thoughts": "The thought for each day was written with the help of AI. It only suggests what to pray for.",
     "novena.english": "This novena isn’t translated yet, so it is shown in English.",
     "novena.reset": "Start again",
     "rosary.title": "Rosary",

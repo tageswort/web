@@ -97,6 +97,7 @@ export default {
     "novena.soon": "Beginnt am {date}",
     "novena.prayer": "Gebet für jeden Tag",
     "novena.then": "Anschließend beten Sie",
+    "novena.thoughts": "Der Gedanke für jeden Tag ist mit Hilfe von KI entstanden. Er schlägt nur vor, wofür Sie beten können.",
     "novena.english": "Diese Novene ist noch nicht übersetzt und wird deshalb auf Englisch angezeigt.",
     "novena.reset": "Neu beginnen",
     "rosary.title": "Rosenkranz",

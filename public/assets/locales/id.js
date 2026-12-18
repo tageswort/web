@@ -86,6 +86,7 @@ export default {
     "novena.soon": "Dimulai pada {date}",
     "novena.prayer": "Doa setiap hari",
     "novena.then": "Kemudian doakan",
+    "novena.thoughts": "Renungan singkat untuk setiap hari ditulis dengan bantuan AI. Isinya hanya usulan ujud doa.",
     "novena.english": "Novena ini belum diterjemahkan, sehingga ditampilkan dalam bahasa Inggris.",
     "novena.reset": "Mulai lagi",
     "rosary.title": "Rosario",

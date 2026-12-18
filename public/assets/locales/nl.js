@@ -97,6 +97,7 @@ export default {
     "novena.soon": "Begint op {date}",
     "novena.prayer": "Gebed voor elke dag",
     "novena.then": "Bid daarna",
+    "novena.thoughts": "De gedachte voor elke dag is met hulp van AI geschreven. Ze stelt alleen een gebedsintentie voor.",
     "novena.english": "Deze noveen is nog niet vertaald en wordt daarom in het Engels getoond.",
     "novena.reset": "Opnieuw beginnen",
     "rosary.title": "Rozenkrans",
