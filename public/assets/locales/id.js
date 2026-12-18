@@ -121,7 +121,7 @@ export default {
     "settings.ownSettings": "Kembali ke pengaturan saya",
     "settings.copyFailed": "Peramban tidak mengizinkan penyalinan. Tautan sudah dipilih, jadi Anda dapat menyalinnya sendiri.",
     "readings.textFailed": "Teks tidak dapat dimuat. Periksa koneksi Anda.",
-    "plan.addressHint": "Hanya diperlukan untuk membuka aplikasi email. Teks di bawah dapat disalin tanpa alamat.",
+    "plan.addressHint": "Alamat milis hanya diperlukan untuk membuka aplikasi surel. Anda bisa menyalin teks di bawah ini tanpa mengisi alamat.",
     "settings.appearance": "Tampilan",
     "settings.device": "Ikuti perangkat ini",
     "settings.light": "Terang",

@@ -401,7 +401,8 @@ function shareControls(getPlan, { review, acknowledged, acknowledge, focusField,
   return { card, prepareMessage };
 }
 
-function renderDraft(target, context, draft, saveDraft, massNumber) {
+/** `redraw` draws the plan again in place of this drawing, for a change that gives the fields other suggestions. */
+function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   const { readings, suggestions } = context;
   const sharing = shareControls(() => exportData(context, draft), {
     massNumber,
@@ -438,7 +439,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber) {
     draft.songLanguage = value;
     refillMusic(draft.music, context.musicFor(value), context.listSongs);
     save();
-    renderDraft(target, context, draft, saveDraft, massNumber);
+    redraw();
     target.querySelector("[data-song-language]")?.focus();
   };
   const section = (title, ...children) => {
@@ -489,7 +490,8 @@ async function loadNews({ profileId, day }) {
 
 const openMassKey = "tageswort.liturgy-plan.open";
 
-export function initLiturgyPlan(section) {
+/** `onPlan` hears that a plan is open, which keeps its Sunday on the screen. */
+export function initLiturgyPlan(section, onPlan) {
   const generate = section.querySelector("[data-generate-liturgy]");
   if (!generate) return null;
   const status = section.querySelector("[data-liturgy-plan-status]");
@@ -588,7 +590,10 @@ export function initLiturgyPlan(section) {
       writeLocal(draftKey, draft);
       labelMasses();
     };
-    shown = { key: draftKey, ...renderDraft(target, context, draft, save, massNumber) };
+    // Whatever draws the plan, `shown` has to be that drawing, or changes from another tab reach fields nobody sees.
+    const draw = () => { shown = { key: draftKey, ...renderDraft(target, context, draft, save, massNumber, draw) }; };
+    draw();
+    onPlan();
     showMasses();
     generate.textContent = t("liturgy.open");
     if (focus) shown.heading.focus();

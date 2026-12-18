@@ -52,7 +52,7 @@ export function dateKey(date = new Date()) {
     .map((part, index) => String(part).padStart(index === 0 ? 4 : 2, "0")).join("-");
 }
 
-export function sundayFrom(key, strict = false) {
+function sundayFrom(key, strict = false) {
   const date = new Date(`${key}T00:00:00Z`);
   const offset = (7 - date.getUTCDay()) % 7;
   date.setUTCDate(date.getUTCDate() + (strict && offset === 0 ? 7 : offset));
@@ -237,8 +237,9 @@ export function addressDate(text) {
 
 /**
  * Shows the readings or the Liturgy Helper for a date. Without a choice by the reader the view
- * follows the day or the coming Sunday; a chosen date stays and stands in the address, so a
- * reload or a shared link opens it again.
+ * follows the day or the coming Sunday. A date that was picked, came with the address, or has an
+ * open plan stays, and stands in the address, so a reload or a copied link opens it again, also
+ * when it happens to be today's.
  */
 export function initCalendar(section, forService, startDate) {
   // Both views follow the calendar in Settings.
@@ -248,18 +249,21 @@ export function initCalendar(section, forService, startDate) {
   const input = section.querySelector("[data-date]");
   const result = section.querySelector("[data-calendar-result]");
   const celebration = section.querySelector("[data-week-celebration]");
-  const setLiturgy = forService && initLiturgyPlan(section);
+  let isChosen = false;
+  const setLiturgy = forService && initLiturgyPlan(section, () => {
+    isChosen = true;
+    setAddress();
+  });
   let current = 0;
 
   const usualDate = () => (forService ? sundayFrom(dateKey()) : dateKey());
-  let isChosen = false;
   let failed = false;
   function setAddress() {
     if (location.hash.slice(1).split("/")[0] !== section.id) return;
     const address = `#${section.id}${isChosen && input.value ? `/${input.value}` : ""}`;
     if (location.hash !== address) history.replaceState(null, "", address);
   }
-  function chooseDate(value, stay = value !== usualDate()) {
+  function chooseDate(value, stay = true) {
     input.value = value;
     isChosen = stay;
     setAddress();
@@ -316,27 +320,24 @@ export function initCalendar(section, forService, startDate) {
   if (selector) populateProfiles(selector, profile);
   selector?.addEventListener("change", render);
   input.addEventListener("change", () => chooseDate(input.value));
-  section.querySelector("[data-today]")?.addEventListener("click", () => chooseDate(dateKey()));
+  section.querySelector("[data-today]")?.addEventListener("click", () => chooseDate(dateKey(), false));
   section.querySelector("[data-sunday]")?.addEventListener("click", () => chooseDate(sundayFrom(input.value || dateKey(), true)));
-  // A plan belongs to its Sunday, also after that Sunday has passed.
-  section.querySelector("[data-generate-liturgy]")?.addEventListener("click", () => {
-    isChosen = true;
-    setAddress();
-  });
   window.addEventListener("online", () => { if (failed) render(); });
-  chooseDate(addressDate(startDate) ?? usualDate());
+  const linkedDate = addressDate(startDate);
+  chooseDate(linkedDate ?? usualDate(), Boolean(linkedDate));
   return {
     applyProfile(next) {
       profile = next;
       if (selector) selector.value = next;
       render();
     },
-    /** Opens a date, as from an address or a link on another view. */
+    /** Opens a date from an address. */
     open: chooseDate,
-    /** The reader came back to this view. A page left open overnight moves on, but not away from a plan. */
+    /** Opens today or the coming Sunday and follows it from then on. */
+    follow: () => chooseDate(usualDate(), false),
+    /** The reader came back to this view. A page left open overnight moves on, but not from a chosen date. */
     resume() {
-      const isPlanning = Boolean(section.querySelector("[data-plan-field]"));
-      if (!isChosen && !isPlanning && input.value !== usualDate()) chooseDate(usualDate());
+      if (!isChosen && input.value !== usualDate()) chooseDate(usualDate(), false);
       else setAddress();
     },
   };

@@ -1,5 +1,5 @@
 import { initAccount } from "./account.js?v=18";
-import { addressDate, dateKey, initCalendar, initUpcomingSunday, sundayFrom } from "./calendar.js?v=18";
+import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=18";
 import { formatCitation } from "./citations.js?v=18";
 import { feedbackHref } from "./feedback.js?v=18";
 import { initNovena, initRosary } from "./devotions.js?v=18";
@@ -124,11 +124,9 @@ function displayView(focus) {
 document.querySelector("[data-more-feedback]").href = feedbackHref({ topic: t("home.more") });
 document.querySelector("[data-beta-feedback]").href = feedbackHref({ topic: t("nav.liturgy") });
 // These open the coming Sunday and today, also after someone looked at another date.
-document.querySelector("[data-open-sunday]").addEventListener("click", () => calendars.get("liturgy")?.open(sundayFrom(dateKey())));
-document.querySelector("[data-open-today]").addEventListener("click", () => calendars.get("readings")?.open(dateKey()));
-homeCelebration?.querySelector("a").addEventListener("click", () => {
-  calendars.get("liturgy")?.open(homeCelebration.querySelector("time").dateTime);
-});
+document.querySelector("[data-open-sunday]").addEventListener("click", () => calendars.get("liturgy")?.follow());
+document.querySelector("[data-open-today]").addEventListener("click", () => calendars.get("readings")?.follow());
+homeCelebration?.querySelector("a").addEventListener("click", () => calendars.get("liturgy")?.follow());
 document.querySelector(".skip-link").addEventListener("click", (event) => {
   event.preventDefault();
   document.getElementById("main").focus();
