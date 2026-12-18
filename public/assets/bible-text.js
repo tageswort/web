@@ -69,9 +69,15 @@ export function citationSpans(citation, bookCodes) {
   return spans;
 }
 
-/** The verses of the spans from the chapters loaded, as [{ chapter, verse, text }], or null if any is missing. */
+/**
+ * The verses of the spans from the chapters loaded, as [{ book, chapter, verse, text, skipped }],
+ * or null if any is missing. A verse the lectionary divides between two stanzas, as in "3a, 3b-4",
+ * comes once, since the editions don't mark its halves. `skipped` says that the reading leaves out
+ * verses just before this one; a number the edition itself doesn't have isn't left out.
+ */
 export function selectVerses(spans, chapters) {
   const verses = [];
+  const shown = new Set();
   for (const span of spans) {
     const { book, chapter, from, to } = span;
     const text = chapters.get(`${book} ${chapter}`);
@@ -79,7 +85,15 @@ export function selectVerses(spans, chapters) {
     const numbers = Object.keys(text).map(Number).filter((verse) => verse >= from && verse <= to).sort((a, b) => a - b);
     // A whole psalm needs no verse 1, since some editions don't number its title.
     if (!numbers.length || (to !== Infinity && !numbers.includes(to)) || (!numbers.includes(from) && !span.whole)) return null;
-    for (const verse of numbers) verses.push({ chapter, verse, text: text[verse] });
+    for (const verse of numbers) {
+      const id = `${book} ${chapter}:${verse}`;
+      if (shown.has(id)) continue;
+      shown.add(id);
+      const previous = verses.at(-1);
+      const skipped = Boolean(previous) && (previous.book !== book || (previous.chapter === chapter
+        && (verse < previous.verse || Object.keys(text).some((number) => Number(number) > previous.verse && Number(number) < verse))));
+      verses.push({ book, chapter, verse, text: text[verse], skipped });
+    }
   }
   return verses;
 }

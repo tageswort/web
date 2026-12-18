@@ -1,14 +1,14 @@
-import { formatCitation, readingLabel } from "./citations.js?v=15";
-import { formatDate, language, locale, t } from "./i18n.js?v=15";
-import { feedbackLink } from "./feedback.js?v=15";
-import { newsIntentions } from "./intentions.js?v=15";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=15";
-import { songIndex, songProblems } from "./plan-check.js?v=15";
-import { settings } from "./preferences.js?v=15";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=15";
-import { songLabel, songLanguages } from "./repertoire.js?v=15";
-import { loadRepertoire, readingThemes } from "./songs.js?v=15";
-import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=15";
+import { formatCitation, readingLabel } from "./citations.js?v=16";
+import { formatDate, language, locale, t } from "./i18n.js?v=16";
+import { feedbackLink } from "./feedback.js?v=16";
+import { newsIntentions } from "./intentions.js?v=16";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=16";
+import { songIndex, songProblems } from "./plan-check.js?v=16";
+import { settings } from "./preferences.js?v=16";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=16";
+import { songLabel, songLanguages } from "./repertoire.js?v=16";
+import { loadRepertoire, readingThemes } from "./songs.js?v=16";
+import { onStorageChange, planPrefix, readLocal, writeLocal } from "./storage.js?v=16";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
 

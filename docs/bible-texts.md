@@ -25,4 +25,6 @@ The calendar cites readings as the lectionary numbers them: the Psalms in Hebrew
 - English numbering is mapped with the versification data of the Copenhagen Alliance, the same source as the [Bible index](bible-index.md). The doxology at the end of Romans 14 in some editions moves to Romans 16:25-27.
 - The Vulgate's Psalms follow the Greek numbering, which `hebrewPsalm` converts; its other books use the Copenhagen Alliance's Vulgate mapping.
 
+The lectionary sometimes divides a verse between two stanzas of a Psalm, as in Psalm 23:1-3a, 3b-4. The editions don't mark the halves, so the whole verse is shown, once. An ellipsis marks verses the lectionary leaves out, but not a number the edition doesn't have, such as Acts 8:37 in the World English Bible.
+
 Of the 1,857 readings in the 2026 and 2027 calendars, the World English Bible shows all. The Douay-Rheims and the Vulgate follow the Latin text, whose verses differ slightly in a few places, such as Psalm 16 in the Clementine edition; a reading they can't match says so instead of showing other verses. Esther's lettered chapters, such as Esther C:12, aren't numbered in any free edition and show the reference only.

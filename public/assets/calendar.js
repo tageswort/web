@@ -1,10 +1,10 @@
-import { bibleEditions, loadPassage } from "./bible-text.js?v=15";
-import { formatAlternatives, formatCitation, readingLabel } from "./citations.js?v=15";
-import { formatDate, language, t } from "./i18n.js?v=15";
-import { initLiturgyPlan } from "./liturgy-plan.js?v=15";
-import { populateProfiles, settings } from "./preferences.js?v=15";
-import { profileLabel, profiles } from "./profiles.js?v=15";
-import { loadBibleIndex } from "./references.js?v=15";
+import { bibleEditions, loadPassage } from "./bible-text.js?v=16";
+import { formatAlternatives, formatCitation, readingLabel } from "./citations.js?v=16";
+import { formatDate, language, t } from "./i18n.js?v=16";
+import { initLiturgyPlan } from "./liturgy-plan.js?v=16";
+import { populateProfiles, settings } from "./preferences.js?v=16";
+import { profileLabel, profiles } from "./profiles.js?v=16";
+import { loadBibleIndex } from "./references.js?v=16";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -148,7 +148,7 @@ function readingText(citation) {
       for (const verse of verses) {
         // A reading that continues into the next chapter shows where it does, and skipped verses show as a gap.
         const newChapter = previous && verse.chapter !== previous.chapter;
-        if (previous && !newChapter && verse.verse !== previous.verse + 1) text.append("… ");
+        if (!newChapter && verse.skipped) text.append("… ");
         text.append(element("sup", newChapter ? `${verse.chapter}:${verse.verse}` : String(verse.verse)), ` ${verse.text} `);
         previous = verse;
       }

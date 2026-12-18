@@ -29,6 +29,21 @@ test("verses are taken only when every one is there", () => {
   assert.equal(selectVerses(citationSpans("Psalm 23", codes), new Map([["PSA 23", { 2: "b" }]])).length, 1);
 });
 
+test("a verse divided between stanzas is shown once, and only skipped verses leave a gap", () => {
+  const shown = (citation, chapters) => selectVerses(citationSpans(citation, codes), new Map(Object.entries(chapters)))
+    .map((verse) => `${verse.skipped ? "… " : ""}${verse.verse}`);
+  const psalm = Object.fromEntries(Array.from({ length: 13 }, (_, index) => [index + 1, "text"]));
+  assert.deepEqual(shown("Psalm 23:1-3a, 3b-4, 5, 6", { "PSA 23": psalm }), ["1", "2", "3", "4", "5", "6"]);
+  assert.deepEqual(shown("Psalm 96:1-2, 2-3, 11-12, 13", { "PSA 96": psalm }), ["1", "2", "3", "… 11", "12", "13"]);
+  assert.deepEqual(shown("Psalm 29:1-2, 3-4, 3, 9-10", { "PSA 29": psalm }), ["1", "2", "3", "4", "… 9", "10"]);
+  // The World English Bible has no Acts 8:37, so nothing was left out between 36 and 38.
+  const acts = { 35: "a", 36: "b", 38: "c", 39: "d" };
+  assert.deepEqual(shown("Acts 8:35-39", { "ACT 8": acts }), ["35", "36", "38", "39"]);
+  assert.deepEqual(shown("Acts 8:35, 38", { "ACT 8": acts }), ["35", "… 38"]);
+  // The same chapter and verse number in two books are two verses.
+  assert.deepEqual(shown("John 1:7; Luke 1:7", { "JHN 1": psalm, "LUK 1": psalm }), ["7", "… 7"]);
+});
+
 test("each language offers its own translations first", () => {
   assert.deepEqual(editionChoices("en"), { choices: ["web-catholic", "douay-rheims", "vulgate"], preferred: "web-catholic" });
   assert.deepEqual(editionChoices("id"), { choices: ["web-catholic", "douay-rheims", "vulgate"], preferred: "none" });
@@ -71,6 +86,7 @@ test("every reading of the calendars has its text in the World English Bible", {
     for (const file of readdirSync(new URL(`${year}/`, folder)).filter((name) => name.endsWith(".json"))) walk(JSON.parse(readFileSync(new URL(`${year}/${file}`, folder))));
   }
   const missing = [];
+  const repeated = [];
   for (const citation of citations) {
     const found = citationSpans(citation, codes);
     if (!found) continue;
@@ -78,8 +94,11 @@ test("every reading of the calendars has its text in the World English Bible", {
       const file = new URL(`../public/bible/web-catholic/${book}/${chapter}.json`, import.meta.url);
       return [`${book} ${chapter}`, existsSync(file) ? JSON.parse(readFileSync(file)) : null];
     }));
-    if (!selectVerses(found, chapters)) missing.push(citation);
+    const verses = selectVerses(found, chapters);
+    if (!verses) missing.push(citation);
+    else if (new Set(verses.map(({ book, chapter, verse }) => `${book} ${chapter}:${verse}`)).size < verses.length) repeated.push(citation);
   }
   assert.ok(citations.size > 1500);
   assert.deepEqual(missing, []);
+  assert.deepEqual(repeated, [], "no reading shows a verse twice");
 });
