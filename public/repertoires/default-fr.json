@@ -316,6 +316,69 @@
         "praise"
       ],
       "note": "L’envoi en mission fait écho à la fin de la messe."
+    },
+    {
+      "title": "Viens, Esprit de sainteté",
+      "parts": [
+        "entrance",
+        "communion"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Esprit de Dieu, souffle de vie",
+      "parts": [
+        "entrance",
+        "gifts"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Couronnée d’étoiles",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "praise"
+      ]
+    },
+    {
+      "title": "La première en chemin",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "trust"
+      ]
     }
   ]
 }

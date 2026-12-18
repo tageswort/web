@@ -300,6 +300,55 @@
         "peace"
       ],
       "note": "Het lied sluit aan bij de zegen en de wegzending."
+    },
+    {
+      "title": "Kom, Schepper, Geest",
+      "parts": [
+        "entrance",
+        "gifts"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "creation"
+      ]
+    },
+    {
+      "title": "Wees gegroet, o sterre",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "hope"
+      ]
+    },
+    {
+      "title": "O reinste der schepselen",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "praise"
+      ]
     }
   ]
 }

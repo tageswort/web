@@ -348,6 +348,69 @@
         "calling"
       ],
       "note": "Its language of mission echoes the sending of the assembly after Mass."
+    },
+    {
+      "title": "Come, Holy Ghost",
+      "parts": [
+        "entrance",
+        "gifts"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Come Down, O Love Divine",
+      "parts": [
+        "gifts",
+        "communion"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "love"
+      ]
+    },
+    {
+      "title": "Hail, Holy Queen Enthroned Above",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "praise"
+      ]
+    },
+    {
+      "title": "Immaculate Mary",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "praise"
+      ]
     }
   ]
 }

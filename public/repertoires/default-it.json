@@ -299,6 +299,55 @@
         "calling"
       ],
       "note": "L’invio dei discepoli richiama il congedo della Messa."
+    },
+    {
+      "title": "Vieni, vieni, Spirito d’amore",
+      "parts": [
+        "entrance",
+        "gifts"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "love"
+      ]
+    },
+    {
+      "title": "Dell’aurora tu sorgi più bella",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "praise"
+      ]
+    },
+    {
+      "title": "Santa Maria del cammino",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "trust"
+      ]
     }
   ]
 }

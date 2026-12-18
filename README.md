@@ -13,7 +13,7 @@ python3 -m http.server 8815 --bind 127.0.0.1 --directory public
 
 Each calendar and each language has its own file, so a reader downloads the ones in use. Run `npm test` for the checks. They need Node 22 or later and no packages.
 
-The site uses the time zone and browser locale to suggest a calendar, and the browser language to choose the text. Settings overrides both. `?lang=de` opens the site in a given language. Calendar, language, appearance, rosary position, novena progress, and liturgy plans use browser storage. A chosen date stands in the address, as in `#readings/2026-12-25` or `#liturgy/2027-01-03`; without one, the views follow the day and the coming Sunday. A Sunday can have several Masses: each further one starts as a copy of the open plan without its ministers and notes, and is saved and synced on its own.
+The site uses the time zone and browser locale to suggest a calendar, and the browser language to choose the text. Settings overrides both. `?lang=de` opens the site in a given language. Calendar, language, appearance, rosary position, novena progress, and liturgy plans use browser storage. A chosen date stands in the address, as in `#readings/2026-12-25` or `#liturgy/2027-01-03`; without one, the views follow the day and the coming Sunday. A Sunday can have several Masses: each further one starts as a copy of the open plan without its ministers and notes, and is saved and synced on its own. On a solemnity whose Masses have different readings, such as Pentecost with its vigil Mass, each plan says which Mass it is for.
 
 ## Languages and calendars
 

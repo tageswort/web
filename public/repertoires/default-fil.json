@@ -445,6 +445,72 @@
         "mary",
         "prayer"
       ]
+    },
+    {
+      "title": "O Espiritu Santo",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Aba Ginoong Maria",
+      "parts": [
+        "gifts",
+        "communion"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Mariang Ina Ko",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "trust"
+      ]
+    },
+    {
+      "title": "Stella Maris",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "hope"
+      ]
     }
   ]
 }

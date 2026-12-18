@@ -1,17 +1,18 @@
-import { formatCitation, readingLabel } from "./citations.js?v=21";
-import { formatDate, language, locale, t } from "./i18n.js?v=21";
-import { feedbackLink } from "./feedback.js?v=21";
-import { newsIntentions, validSource } from "./intentions.js?v=21";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=21";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=21";
-import { songIndex, songProblems } from "./plan-check.js?v=21";
-import { settings } from "./preferences.js?v=21";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=21";
-import { songLabel, songLanguages } from "./repertoire.js?v=21";
-import { loadRepertoire, readingThemes } from "./songs.js?v=21";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=21";
+import { formatCitation, readingLabel } from "./citations.js?v=22";
+import { formatDate, language, locale, t } from "./i18n.js?v=22";
+import { feedbackLink } from "./feedback.js?v=22";
+import { newsIntentions, validSource } from "./intentions.js?v=22";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=22";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=22";
+import { songIndex, songProblems } from "./plan-check.js?v=22";
+import { settings } from "./preferences.js?v=22";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=22";
+import { songLabel, songLanguages } from "./repertoire.js?v=22";
+import { loadRepertoire, readingThemes } from "./songs.js?v=22";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=22";
 
 const sundayReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel_acclamation", "gospel"];
+const requiredReadings = sundayReadings.filter((key) => key !== "gospel_acclamation");
 
 function node(tag, text = "", className = "") {
   const element = document.createElement(tag);
@@ -141,6 +142,21 @@ function songLanguageField(context, draft, change) {
   return group;
 }
 
+/** On a day whose Masses have different readings, the team says which one it plans. */
+function readingSetField(context, draft, change) {
+  const group = node("div", "", "plan-field");
+  const caption = node("label", t("plan.whichMass"));
+  const select = node("select");
+  select.dataset.readingSet = "";
+  select.append(...context.readingSets.map((set) => new Option(readingLabel(set), set)));
+  select.value = draft.readingSet;
+  select.addEventListener("change", () => change(select.value));
+  caption.append(select);
+  const hint = [t("plan.whichMassHint"), context.readingSets.includes("vigil") && t("plan.vigilHint")].filter(Boolean).join(" ");
+  group.append(caption, node("p", hint, "quiet"));
+  return group;
+}
+
 /** Songs taken from the list follow the new choice; titles typed by hand stay. */
 function refillMusic(music, options, listSongs) {
   const fromList = (entry) => !entry.text.trim() || listSongs.has(entry.text);
@@ -178,28 +194,54 @@ function readingFields(readings, draft, save) {
   return group;
 }
 
+/** Whether these are the readings of a usual Sunday Mass, and nothing else, such as a procession. */
+function isComplete(readings) {
+  return Boolean(readings) && typeof readings === "object" && requiredReadings.every((key) => readings[key])
+    && Object.entries(readings).every(([key, value]) => sundayReadings.includes(key) && typeof value === "string" && value.trim());
+}
+
+/**
+ * The readings a plan can use, by Mass. A solemnity such as Pentecost has some for the vigil
+ * Mass and others for the Mass during the day; other Sundays have one set, under "".
+ */
+export function readingSets(readings) {
+  if (isComplete(readings)) return { "": readings };
+  return Object.fromEntries(Object.entries(readings ?? {}).filter(([, assigned]) => isComplete(assigned)));
+}
+
 function makeContext({ profileId, calendar, day, event, sourceURL, provenance }, repertoire, themes = [], news) {
-  if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0 || !event?.readings) return null;
-  const citations = Object.entries(event.readings);
-  if (citations.some(([key, value]) => !sundayReadings.includes(key) || typeof value !== "string" || !value.trim())) return null;
-  if (["first_reading", "responsorial_psalm", "second_reading", "gospel"].some((key) => !event.readings[key])) return null;
-  const readings = Object.fromEntries(citations.map(([key, value]) => [key, value.split("|").map((choice) => choice.trim())]));
+  if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0) return null;
+  const sets = readingSets(event?.readings);
+  const names = Object.keys(sets);
+  if (!names.length) return null;
+  const usualSet = names.includes("day") ? "day" : names[0];
   const { season } = day;
-  const suggest = (songLanguage) => liturgySuggestions(season, event, { repertoire, themes, news, songLanguage, date: day.date });
-  const suggestions = suggest();
-  return {
+  const context = {
     date: day.date,
     calendar: { id: profileId, label: calendar, source: sourceURL, ...provenance },
     celebration: { id: event.key, name: event.title, season },
-    readings,
     themes,
     news: Boolean(news?.world.length || news?.needs.length),
-    suggestions,
+    // Only a day with several Masses asks which one is planned.
+    readingSets: names.length > 1 ? names : [],
+    usualSet,
+    /** The same day with the readings and suggestions of one of its Masses. */
+    forSet(set) {
+      const assigned = sets[names.includes(set) ? set : usualSet];
+      const suggest = (songLanguage) => liturgySuggestions(season, { ...event, readings: assigned }, { repertoire, themes, news, songLanguage, date: day.date });
+      const suggestions = suggest();
+      return {
+        ...context,
+        readings: Object.fromEntries(Object.entries(assigned).map(([key, value]) => [key, value.split("|").map((choice) => choice.trim())])),
+        suggestions,
+        musicFor: (songLanguage) => (songLanguage ? suggest(songLanguage).music : suggestions.music),
+      };
+    },
     songLanguages: songLanguages(repertoire),
     listSongs: new Set(repertoire?.songs.map((song) => songLabel(song, repertoire)) ?? []),
     songs: songIndex(repertoire),
-    musicFor: (songLanguage) => (songLanguage ? suggest(songLanguage).music : suggestions.music),
   };
+  return context;
 }
 
 function draftEntry(saved, options = []) {
@@ -222,10 +264,12 @@ function draftMusic(suggested, saved = {}) {
 }
 
 function makeDraft(context, saved) {
-  const { readings, suggestions } = context;
+  const readingSet = context.readingSets.includes(saved?.readingSet) ? saved.readingSet : context.usualSet;
+  const { readings, suggestions, musicFor } = context.forSet(readingSet);
   const songLanguage = context.songLanguages.includes(saved?.songLanguage) ? saved.songLanguage : "";
   return {
     songLanguage,
+    ...(context.readingSets.length ? { readingSet } : {}),
     // The notes the team chose to share anyway, so they aren't shown again.
     ...(typeof saved?.acknowledged === "string" ? { acknowledged: saved.acknowledged } : {}),
     service: draftEntry(saved?.service),
@@ -235,7 +279,7 @@ function makeDraft(context, saved) {
       return [key, choices.includes(prior) ? prior : choices[0]];
     })),
     reflection: draftEntry(saved?.reflection, suggestions.reflection),
-    music: draftMusic(context.musicFor(songLanguage), saved?.music),
+    music: draftMusic(musicFor(songLanguage), saved?.music),
     intentions: Object.fromEntries(intentionParts.map((key) => [key, draftEntry(saved?.intentions?.[key], suggestions.intentions[key])])),
   };
 }
@@ -295,7 +339,7 @@ function planForSharing(plan) {
   if (plan.ministers.text.trim()) sections.push([t("plan.ministers"), [plan.ministers.text.trim()]]);
   return {
     title: plan.celebration.name,
-    meta: [date, plan.calendar.label, plan.service.text.trim()].filter(Boolean).join(" · "),
+    meta: [date, plan.readingSet && readingLabel(plan.readingSet), plan.calendar.label, plan.service.text.trim()].filter(Boolean).join(" · "),
     sections: sections.map(([title, lines]) => [title, lines.filter(Boolean)]),
   };
 }
@@ -420,7 +464,8 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   };
   const heading = node("h2", t("plan.title"));
   heading.tabIndex = -1;
-  const occasion = node("p", `${formatDate(context.date)} · ${context.celebration.name}`, "quiet plan-occasion");
+  const occasion = node("p", [formatDate(context.date), context.celebration.name, draft.readingSet && readingLabel(draft.readingSet)].filter(Boolean).join(" · "),
+    "quiet plan-occasion");
   const fields = [];
   const edit = (kind, key, label, options) => {
     const entry = key ? draft[kind][key] : draft[kind];
@@ -442,6 +487,13 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     redraw();
     target.querySelector("[data-song-language]")?.focus();
   };
+  const changeReadingSet = (set) => {
+    draft.readings = makeDraft(context, { ...draft, readingSet: set }).readings;
+    draft.readingSet = set;
+    save();
+    redraw();
+    target.querySelector("[data-reading-set]")?.focus();
+  };
   const section = (title, ...children) => {
     const card = node("section", "", "card plan-fields");
     card.append(node("h3", title), ...children);
@@ -449,7 +501,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   };
   const parts = (key) => node("p", t(`plan.${key}`), "quiet");
   const liturgySections = [
-    section(t("plan.details"), edit("service", null, t("plan.parish")), edit("ministers", null, t("plan.ministers"), { multiline: true }),
+    section(t("plan.details"), ...(context.readingSets.length ? [readingSetField(context, draft, changeReadingSet)] : []), edit("service", null, t("plan.parish")), edit("ministers", null, t("plan.ministers"), { multiline: true }),
       ...(context.songLanguages.length > 1 ? [songLanguageField(context, draft, changeSongLanguage)] : [])),
     section(t("plan.introductory"), music("entrance"), parts("introductoryParts")),
     section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
@@ -471,7 +523,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     heading,
     /** Updates the fields in place, or returns false when the plan has to be drawn again. */
     takeOver(next) {
-      if (next.songLanguage !== draft.songLanguage || JSON.stringify(next.readings) !== JSON.stringify(draft.readings)) return false;
+      if (next.songLanguage !== draft.songLanguage || next.readingSet !== draft.readingSet || JSON.stringify(next.readings) !== JSON.stringify(draft.readings)) return false;
       draft.acknowledged = next.acknowledged;
       for (const field of fields) field(next);
       sharing.prepareMessage();
@@ -515,7 +567,10 @@ export function initLiturgyPlan(section, onPlan) {
   const massNumber = () => masses().indexOf(key) + 1;
   // The plan on the screen: its key, its heading, and how it takes over another version.
   let shown;
-  const massLabel = (mass, index) => [t("plan.mass", { number: index + 1 }), read(mass)?.service?.text?.trim()].filter(Boolean).join(" · ");
+  const massLabel = (mass, index) => {
+    const { readingSet, service } = read(mass) ?? {};
+    return [t("plan.mass", { number: index + 1 }), context.readingSets.includes(readingSet) && readingLabel(readingSet), service?.text?.trim()].filter(Boolean).join(" · ");
+  };
 
   // After a reload the Mass that was open comes back, so an edit doesn't land in another one.
   function openMass(mass) {
@@ -591,7 +646,7 @@ export function initLiturgyPlan(section, onPlan) {
       labelMasses();
     };
     // Whatever draws the plan, `shown` has to be that drawing, or changes from another tab reach fields nobody sees.
-    const draw = () => { shown = { key: draftKey, ...renderDraft(target, context, draft, save, massNumber, draw) }; };
+    const draw = () => { shown = { key: draftKey, ...renderDraft(target, context.forSet(draft.readingSet), draft, save, massNumber, draw) }; };
     draw();
     onPlan();
     showMasses();

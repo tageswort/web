@@ -329,6 +329,67 @@
         "praise"
       ],
       "note": "Das Danklied schließt die Feier ab und begleitet die Gemeinde nach Hause."
+    },
+    {
+      "title": "Komm, Heilger Geist, der Leben schafft",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Der Geist des Herrn erfüllt das All",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "joy"
+      ]
+    },
+    {
+      "title": "Wunderschön prächtige",
+      "parts": [
+        "entrance"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "praise"
+      ]
+    },
+    {
+      "title": "Segne du, Maria",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "trust"
+      ]
     }
   ]
 }

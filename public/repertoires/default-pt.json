@@ -284,6 +284,55 @@
         "mission"
       ],
       "note": "O canto pede a companhia de Maria no caminho de cada dia."
+    },
+    {
+      "title": "A nós descei, Divina Luz",
+      "parts": [
+        "entrance",
+        "gifts"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "light"
+      ]
+    },
+    {
+      "title": "Imaculada, Maria de Deus",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "trust"
+      ]
+    },
+    {
+      "title": "Com minha Mãe estarei",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "hope"
+      ]
     }
   ]
 }

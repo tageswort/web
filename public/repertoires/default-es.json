@@ -297,6 +297,73 @@
         "calling"
       ],
       "note": "El envío de los discípulos recuerda la despedida de la misa."
+    },
+    {
+      "title": "Oh Señor, envía tu Espíritu",
+      "parts": [
+        "entrance",
+        "gifts"
+      ],
+      "celebrations": [
+        "Pentecost"
+      ],
+      "themes": [
+        "spirit",
+        "creation"
+      ]
+    },
+    {
+      "title": "Santa María del Camino",
+      "parts": [
+        "entrance",
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "trust"
+      ]
+    },
+    {
+      "title": "Salve, Madre",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "love"
+      ]
+    },
+    {
+      "title": "Junto a ti, María",
+      "parts": [
+        "gifts",
+        "closing"
+      ],
+      "celebrations": [
+        "MaryMotherOfGod",
+        "Annunciation",
+        "Assumption",
+        "ImmaculateConception",
+        "OurLadyOfTheRosary"
+      ],
+      "themes": [
+        "mary",
+        "trust"
+      ]
     }
   ]
 }

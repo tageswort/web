@@ -1,7 +1,7 @@
-import { formatCitation } from "./citations.js?v=21";
-import { formatDate, locale, t } from "./i18n.js?v=21";
-import { draftDate } from "./intentions.js?v=21";
-import { songParts, suggestSongs } from "./repertoire.js?v=21";
+import { formatCitation } from "./citations.js?v=22";
+import { formatDate, locale, t } from "./i18n.js?v=22";
+import { draftDate } from "./intentions.js?v=22";
+import { songParts, suggestSongs } from "./repertoire.js?v=22";
 
 // Each locale explains these passages in the same order.
 const reflectionPassages = {
