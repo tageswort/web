@@ -1,8 +1,8 @@
-import { bibleEditions, editionChoices } from "./bible-text.js?v=33";
-import { chooseLanguage, language, languageCode, languages, t } from "./i18n.js?v=33";
-import { browserProfile, profileLabel, profiles } from "./profiles.js?v=33";
-import { hostedLists } from "./songs.js?v=33";
-import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=33";
+import { bibleEditions, editionChoices } from "./bible-text.js?v=34";
+import { chooseLanguage, language, languageCode, languages, t } from "./i18n.js?v=34";
+import { browserProfile, profileLabel, profiles } from "./profiles.js?v=34";
+import { hostedLists } from "./songs.js?v=34";
+import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=34";
 
 let visitSettings;
 
@@ -16,10 +16,11 @@ function linked(name, choices) {
 const linkedProfile = linked("calendar", profiles);
 const linkedLanguage = linked("lang", languages);
 const linkedRepertoire = linked("repertoire");
-if ((linkedProfile || linkedLanguage || linkedRepertoire) && !readLocal(settingsKey, null)) {
+if ((linkedProfile || linkedLanguage || linkedRepertoire) && !readLocal(settingsKey, null)?.profile) {
   // On a first visit the link becomes the reader's own setting, which also keeps it for a
   // home screen icon. A setting saved in the reader's account still takes precedence.
   writeLocal(settingsKey, {
+    ...readLocal(settingsKey, {}),
     profile: linkedProfile ?? browserProfile(), appearance: "system", language: linkedLanguage ?? "system", repertoire: linkedRepertoire ?? "default",
   }, { modified: null });
 }
@@ -43,9 +44,17 @@ function ownSettings() {
     appearance: ["system", "light", "dark"].includes(saved.appearance) ? saved.appearance : "system",
     language: Object.hasOwn(languages, saved.language ?? "") ? saved.language : "system",
     repertoire: typeof saved.repertoire === "string" ? saved.repertoire : "default",
+    // Whether the Prayer of the Faithful offers drafts written with AI. Only a reader who asks for them gets them.
+    intentionDrafts: saved.intentionDrafts === true,
     // The Bible text for the readings: a translation in the reader's language if there is one.
     bible: saved.bible === "none" || Object.hasOwn(bibleEditions, saved.bible ?? "") ? saved.bible : editionChoices(language).preferred,
   };
+}
+
+/** Remembers whether the reader wants drafts for the Prayer of the Faithful, next to the other settings. */
+export function chooseIntentionDrafts(wanted) {
+  const didSave = writeLocal(settingsKey, { ...readLocal(settingsKey, {}), intentionDrafts: wanted });
+  if (visitSettings || !didSave) visitSettings = { ...settings(), intentionDrafts: wanted };
 }
 
 const pageLanguage = (choice) => chooseLanguage(null, choice, navigator.languages);
@@ -123,7 +132,8 @@ export function initSettings(onChange) {
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const next = { profile: profileField.value, appearance: appearanceField.value, language: languageField.value, repertoire: songsField.value, bible: bibleField.value };
+    const next = { profile: profileField.value, appearance: appearanceField.value, language: languageField.value, repertoire: songsField.value, bible: bibleField.value,
+      intentionDrafts: settings().intentionDrafts };
     visitSettings = next;
     const didSave = writeLocal(settingsKey, next);
     show(next);

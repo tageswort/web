@@ -1,21 +1,21 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=33";
-import { formatCitation, readingLabel } from "./citations.js?v=33";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=33";
-import { icon } from "./icons.js?v=33";
-import { feedbackLink } from "./feedback.js?v=33";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=33";
-import { newsIntentions, validSource } from "./intentions.js?v=33";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=33";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=33";
-import { songIndex, songProblems } from "./plan-check.js?v=33";
-import { planOutline } from "./plan-outline.js?v=33";
-import { settings } from "./preferences.js?v=33";
-import { readingText } from "./reading-text.js?v=33";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=33";
-import { songLabel, songLanguages } from "./repertoire.js?v=33";
-import { loadRepertoire, readingThemes } from "./songs.js?v=33";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=33";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=33";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=34";
+import { formatCitation, readingLabel } from "./citations.js?v=34";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=34";
+import { icon } from "./icons.js?v=34";
+import { feedbackLink } from "./feedback.js?v=34";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=34";
+import { newsIntentions, validSource } from "./intentions.js?v=34";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=34";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=34";
+import { songIndex, songProblems } from "./plan-check.js?v=34";
+import { planOutline } from "./plan-outline.js?v=34";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=34";
+import { readingText } from "./reading-text.js?v=34";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=34";
+import { songLabel, songLanguages } from "./repertoire.js?v=34";
+import { loadRepertoire, readingThemes } from "./songs.js?v=34";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=34";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=34";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -286,7 +286,8 @@ function draftMusic(suggested, saved = {}) {
   }));
 }
 
-function makeDraft(context, saved) {
+/** A plan to work on: what was saved, or a new one with the first suggestions. */
+export function makeDraft(context, saved) {
   const readingSet = context.readingSets.includes(saved?.readingSet) ? saved.readingSet : context.usualSet;
   const { readings, suggestions, musicFor } = context.forSet(readingSet);
   const songLanguage = context.songLanguages.includes(saved?.songLanguage) ? saved.songLanguage : "";
@@ -304,7 +305,9 @@ function makeDraft(context, saved) {
     })),
     reflection: draftEntry(saved?.reflection, suggestions.reflection),
     music: draftMusic(musicFor(songLanguage), saved?.music),
-    intentions: Object.fromEntries(intentionParts.map((key) => [key, draftEntry(saved?.intentions?.[key], suggestions.intentions[key])])),
+    // Drafts written with AI only come in when the reader asks for them; otherwise the fields start empty.
+    intentions: Object.fromEntries(intentionParts.map((key) =>
+      [key, draftEntry(saved?.intentions?.[key] ?? (settings().intentionDrafts ? undefined : { text: "" }), suggestions.intentions[key])])),
     sung: {
       psalm: draftEntry(saved?.sung?.psalm),
       acclamation: draftEntry(saved?.sung?.acclamation, [[locale.plan.acclamation[context.celebration.season === "LENT" ? "lent" : "usual"]]]),
@@ -669,8 +672,6 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   const about = { date: context.date, calendar: context.calendar.label };
   // A news draft can be reported on its own, with the report it came from.
   const reportNews = (text, url) => feedbackLink({ ...about, topic: t("feedback.intention"), quote: `${text}\n${url}` });
-  const field = (kind, key, multiline) =>
-    edit(kind, key, t(`plan.${key}`), { options: suggestions[kind][key], multiline, report: kind === "intentions" ? reportNews : undefined });
   const musicOptions = context.musicFor(draft.songLanguage);
   const music = (key) => edit("music", key, t(`plan.${key}`), { options: musicOptions[key] });
   const changeSongLanguage = (value) => {
@@ -699,15 +700,16 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     target.querySelector(selector)?.focus();
   };
   // The usual intentions with a "−", the team's own ones, and a "+" for another or for one that was left out.
+  const { intentionDrafts } = settings();
   const usualIntentions = intentionParts.filter((key) => !draft.omittedIntentions.includes(key)).map((key) =>
-    removable(field("intentions", key, true), t(`plan.${key}`), () => {
+    removable(edit("intentions", key, t(`plan.${key}`), { options: intentionDrafts ? suggestions.intentions[key] : [], multiline: true, report: reportNews }), t(`plan.${key}`), () => {
       draft.omittedIntentions = intentionParts.filter((part) => part === key || draft.omittedIntentions.includes(part));
       redrawAt(`[data-restore-intention="${key}"]`);
     }));
   const everyIntention = intentionParts.flatMap((key) => suggestions.intentions[key]);
   const furtherIntentions = draft.furtherIntentions.map((item, index) => {
     const label = draft.furtherIntentions.length > 1 ? `${t("plan.furtherIntention")} ${index + 1}` : t("plan.furtherIntention");
-    const group = editField(label, item, save, { name: `furtherIntentions.${item.id}`, multiline: true, limit: furtherLimits.text, options: everyIntention, report: reportNews });
+    const group = editField(label, item, save, { name: `furtherIntentions.${item.id}`, multiline: true, limit: furtherLimits.text, options: intentionDrafts ? everyIntention : [], report: reportNews });
     fields.push((next) => group.takeOver(next.furtherIntentions[index]));
     return removable(group, label, () => {
       const text = item.text.trim();
@@ -717,6 +719,22 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
       redrawAt("[data-add-intention]");
     });
   });
+  // A draft as Tageswort wrote it; one the team has changed is theirs.
+  const isDraft = ({ text, source }) => Boolean(text.trim()) && (text === source?.draft || everyIntention.some(([suggestion]) => suggestion === text));
+  const showDrafts = button(t(intentionDrafts ? "plan.removeDrafts" : "plan.suggestDrafts"), () => {
+    chooseIntentionDrafts(!intentionDrafts);
+    for (const key of intentionParts) {
+      const entry = draft.intentions[key];
+      if (intentionDrafts ? isDraft(entry) : !entry.text.trim()) draft.intentions[key] = intentionDrafts ? { text: "" } : draftEntry(undefined, suggestions.intentions[key]);
+    }
+    if (intentionDrafts) draft.furtherIntentions = draft.furtherIntentions.filter((item) => !isDraft(item));
+    redrawAt("[data-intention-drafts]");
+  });
+  showDrafts.dataset.intentionDrafts = "";
+  const draftActions = node("div", "", "actions");
+  draftActions.append(showDrafts);
+  // A plan saved earlier can hold drafts, so the note about AI depends on the texts, too.
+  const holdsDrafts = intentionDrafts || [...Object.values(draft.intentions), ...draft.furtherIntentions].some(isDraft);
   const addIntention = button(`+ ${t("plan.addIntention")}`, () => {
     const item = newIntention();
     draft.furtherIntentions.push(item);
@@ -743,7 +761,8 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
         gospel_acclamation: edit("sung", "acclamation", t("plan.acclamationText"), { multiline: true, limit: 200 }),
       }), parts("wordParts"),
       edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true })),
-    section(t("plan.faithful"), node("p", [t("plan.faithfulHint"), context.news && t("plan.newsHint")].filter(Boolean).join(" "), "quiet"),
+    section(t("plan.faithful"),
+      node("p", [t(holdsDrafts ? "plan.faithfulHint" : "plan.ownIntentions"), intentionDrafts && context.news && t("plan.newsHint")].filter(Boolean).join(" "), "quiet"), draftActions,
       edit("response", null, t("plan.response"), { multiline: true, limit: 200 }), ...usualIntentions, ...furtherIntentions, intentionActions),
     section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),
     section(t("plan.concluding"), parts("concludingParts"), music("closing")),
