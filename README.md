@@ -66,7 +66,7 @@ Accounts are optional and off by default. With an account, settings, prayer prog
 
 The publishable key is meant for browsers. The site refuses a secret key. Use of a prayer site reveals religious belief, so keep the notices in `public/privacy`, `public/terms`, and their German versions in `public/datenschutz` and `public/nutzungsbedingungen` up to date. Readers can delete their account and its data in Settings.
 
-An account can hold 500 documents and 1 MB in total, so a few accounts can't fill the database for everyone. Sync keeps the version of each document that was edited last. Signing out removes prayer progress, plans, and saved prayers from the browser once they are saved to the account.
+An account can hold 500 documents and 1 MB in total, so a few accounts can't fill the database for everyone. Sync keeps the version of each document that was edited last. A change is sent after a moment, and an open page asks every 15 seconds for the times of the edits, until it hasn't been used for 10 minutes. It downloads the documents only when one of them has changed. Signing out removes prayer progress, plans, and saved prayers from the browser once they are saved to the account.
 
 ## Planned: parish accounts
 

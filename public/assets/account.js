@@ -1,6 +1,6 @@
-import { privacyURL, t, termsURL } from "./i18n.js?v=41";
-import { isSynced, markSynced, onStorageChange, readLocal, removeLocal, saveAgain, settingsKey, syncedDocuments, writeLocal } from "./storage.js?v=41";
-import { reconcile, sameValue } from "./sync.js?v=41";
+import { privacyURL, t, termsURL } from "./i18n.js?v=42";
+import { isSynced, markSynced, onStorageChange, readLocal, removeLocal, saveAgain, settingsKey, syncedDocuments, writeLocal } from "./storage.js?v=42";
+import { reconcile, sameValue } from "./sync.js?v=42";
 
 const library = "/assets/vendor/supabase-js-2.120.1.js";
 const sessionKey = "tageswort.auth";
@@ -72,6 +72,10 @@ function loadLibrary() {
   });
 }
 
+// How often an open page asks whether another device changed something, and how long after it was last used.
+const checkEvery = 15 * 1000;
+const checkWhileUsed = 10 * 60 * 1000;
+
 export async function initAccount(section) {
   const config = accountConfig(await fetch("/api/account.json").then((response) => response.ok ? response.json() : null).catch(() => null));
   if (!config) return;
@@ -84,6 +88,11 @@ export async function initAccount(section) {
   let running;
   let runAgain = false;
   let timer;
+  let isLeaving = false;
+  let lastCheck = 0;
+  let lastUse = Date.now();
+  // When each document in the account was edited, as this page last saw it.
+  const seen = new Map();
 
   function connect() {
     return connection ??= loadLibrary().then(({ createClient }) => {
@@ -104,6 +113,8 @@ export async function initAccount(section) {
   function setUser(next) {
     if (next?.id === user?.id) return;
     user = next;
+    isLeaving = false;
+    seen.clear();
     showAccount();
     if (!user) return;
     const owner = readLocal(ownerKey, null);
@@ -159,6 +170,8 @@ export async function initAccount(section) {
     const { data: rows, error } = await documents.select("key,value,modified_at");
     if (error) throw error;
     if (user?.id !== userId) throw new Error("The account changed during sync");
+    lastCheck = Date.now();
+    for (const { key, modified_at: modified } of rows) seen.set(key, modified);
     const { apply, settle, push } = reconcile(syncedDocuments(), rows.filter(({ key }) => isSynced(key)));
     for (const { key, value, modified_at: modified } of settle) {
       markSynced(key, modified);
@@ -182,11 +195,28 @@ export async function initAccount(section) {
     const current = syncedDocuments();
     for (const { key, modified_at: modified } of saved) {
       confirmed.set(key, sent.get(key));
+      seen.set(key, modified);
       // Keep the local time if the reader edited the document during the request.
       if (JSON.stringify(current.get(key)?.value) === JSON.stringify(sent.get(key))) markSynced(key, modified);
     }
     // The server skips a document when another device saved a newer one first.
     if (saved.length < push.length) runAgain = true;
+  }
+
+  /**
+   * Asks only for the times of the edits, and syncs if another device changed something. Not while
+   * someone fills in a form: its text isn't saved yet, and new settings can load the page again.
+   */
+  async function checkForChanges() {
+    const now = Date.now();
+    if (!user || running || isLeaving || document.visibilityState !== "visible") return;
+    if (now - lastCheck < checkEvery || now - lastUse > checkWhileUsed) return;
+    if (document.activeElement?.matches("form :is(input, select, textarea)")) return;
+    lastCheck = now;
+    const { id } = user;
+    const { data: rows, error } = await client.from("user_documents").select("key,modified_at");
+    if (error || user?.id !== id || isLeaving) return;
+    if (rows.some(({ key, modified_at: modified }) => seen.get(key) !== modified)) sync();
   }
 
   async function signIn(provider) {
@@ -207,11 +237,13 @@ export async function initAccount(section) {
   }
 
   async function signOut() {
+    isLeaving = true;
     // An edit made during the last upload, here or in another tab, needs one more.
     let synced = await sync();
     for (let attempt = 0; synced && unconfirmed().length && attempt < 3; attempt++) synced = await sync();
     const { error } = await client.auth.signOut({ scope: "local" });
     if (error) {
+      isLeaving = false;
       status.textContent = t("account.signOutFailed");
       return;
     }
@@ -233,8 +265,10 @@ export async function initAccount(section) {
 
   async function deleteAccount() {
     if (!confirm(t("account.deleteConfirm"))) return;
+    isLeaving = true;
     const { error } = await client.rpc("delete_account");
     if (error) {
+      isLeaving = false;
       status.textContent = t("account.deleteFailed");
       return;
     }
@@ -271,6 +305,15 @@ export async function initAccount(section) {
     if (document.visibilityState === "visible" || timer) sync();
   });
   window.addEventListener("online", sync);
+  // A page that nobody uses stops asking, and asks at once when someone returns to it.
+  for (const use of ["focus", "pointerdown", "pointermove", "keydown"]) {
+    window.addEventListener(use, () => {
+      lastUse = Date.now();
+      checkForChanges();
+    }, { passive: true });
+  }
+  // More often than it asks, or a check that comes a moment too early would cost a whole round.
+  setInterval(checkForChanges, checkEvery / 5);
 
   showAccount();
   section.hidden = false;

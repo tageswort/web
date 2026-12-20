@@ -2,7 +2,7 @@
  * Prayers the reader saves to use in any plan. Each is a document of its own, so that one saved
  * on a phone doesn't replace another saved on a computer.
  */
-import { prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=41";
+import { prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=42";
 
 export const prayerLimits = { items: 100, text: 600 };
 
