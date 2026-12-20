@@ -1,21 +1,21 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=34";
-import { formatCitation, readingLabel } from "./citations.js?v=34";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=34";
-import { icon } from "./icons.js?v=34";
-import { feedbackLink } from "./feedback.js?v=34";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=34";
-import { newsIntentions, validSource } from "./intentions.js?v=34";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=34";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=34";
-import { songIndex, songProblems } from "./plan-check.js?v=34";
-import { planOutline } from "./plan-outline.js?v=34";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=34";
-import { readingText } from "./reading-text.js?v=34";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=34";
-import { songLabel, songLanguages } from "./repertoire.js?v=34";
-import { loadRepertoire, readingThemes } from "./songs.js?v=34";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=34";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=34";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=35";
+import { formatCitation, readingLabel } from "./citations.js?v=35";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=35";
+import { icon } from "./icons.js?v=35";
+import { feedbackLink } from "./feedback.js?v=35";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=35";
+import { newsIntentions, validSource } from "./intentions.js?v=35";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=35";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=35";
+import { songIndex, songProblems } from "./plan-check.js?v=35";
+import { planOutline } from "./plan-outline.js?v=35";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=35";
+import { readingText } from "./reading-text.js?v=35";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=35";
+import { songLabel, songLanguages } from "./repertoire.js?v=35";
+import { loadRepertoire, readingThemes } from "./songs.js?v=35";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=35";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=35";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -762,7 +762,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
       }), parts("wordParts"),
       edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true })),
     section(t("plan.faithful"),
-      node("p", [t(holdsDrafts ? "plan.faithfulHint" : "plan.ownIntentions"), intentionDrafts && context.news && t("plan.newsHint")].filter(Boolean).join(" "), "quiet"), draftActions,
+      node("p", [t(holdsDrafts ? "plan.faithfulHint" : "plan.ownIntentions"), intentionDrafts && context.news && t("plan.newsHint"), intentionDrafts && t("plan.draftsRemembered")].filter(Boolean).join(" "), "quiet"), draftActions,
       edit("response", null, t("plan.response"), { multiline: true, limit: 200 }), ...usualIntentions, ...furtherIntentions, intentionActions),
     section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),
     section(t("plan.concluding"), parts("concludingParts"), music("closing")),

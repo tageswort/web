@@ -223,6 +223,7 @@ export default {
     "plan.faithfulHint": "Deze voorstellen zijn met hulp van AI geschreven. Maak ze u eigen: wijzig ze, schrap er een paar en voeg toe wat uw gemeenschap op het hart heeft.",
     "plan.ownIntentions": "Schrijf de voorbeden in uw eigen woorden en met wat uw gemeenschap op het hart heeft. Als u een beginpunt wilt, kan Tageswort er enkele voorstellen.",
     "plan.suggestDrafts": "Voorbeden voorstellen (met AI geschreven)",
+    "plan.draftsRemembered": "Nieuwe plannen beginnen met zulke voorstellen totdat u ze hier verwijdert.",
     "plan.removeDrafts": "AI-voorstellen verwijderen",
     "plan.addIntention": "Voorbede toevoegen",
     "plan.furtherIntention": "Nog een voorbede",

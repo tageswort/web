@@ -1,6 +1,7 @@
 /**
  * Prayer intentions drafted from the week's news by the private recipe, published as
- * /api/intentions/<calendar>/<language>/<date>.json. Only well-formed entries are shown.
+ * /api/intentions/<calendar>/<language>/<date>.json. Only well-formed entries are shown, and
+ * only from sections marked as checked: no draft is offered that skipped the recipe's check.
  */
 export const validSource = (source) => typeof source?.outlet === "string" && typeof source.title === "string"
   && typeof source.url === "string" && /^https:\/\//.test(source.url);
@@ -18,7 +19,8 @@ export function newsIntentions(data, { calendar, language, date }) {
   const valid = (entry) => typeof entry?.text === "string" && entry.text.length >= 20 && entry.text.length <= 300
     && validSource(entry.source);
   const pick = (name) => {
-    const generated = data.sections?.[name]?.generated ?? data.generated;
+    if (data.sections?.[name]?.checked !== true) return [];
+    const generated = data.sections[name].generated ?? data.generated;
     return (Array.isArray(data[name]) ? data[name].filter(valid) : []).slice(0, 3)
       .map(({ text, source: { outlet, title, url } }) => ({ text, source: { outlet, title, url, ...(draftDate(generated) ? { generated } : {}) } }));
   };

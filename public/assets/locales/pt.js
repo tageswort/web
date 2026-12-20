@@ -223,6 +223,7 @@ export default {
     "plan.faithfulHint": "Estes rascunhos foram escritos com a ajuda da IA. Faça-os seus: altere-os, retire alguns e acrescente o que a sua comunidade traz no coração.",
     "plan.ownIntentions": "Escreva as intenções com suas próprias palavras e com o que a sua comunidade traz no coração. Se quiser um ponto de partida, o Tageswort pode sugerir algumas.",
     "plan.suggestDrafts": "Sugerir intenções (escritas com IA)",
+    "plan.draftsRemembered": "Os novos planos começarão com estes rascunhos até que você os remova aqui.",
     "plan.removeDrafts": "Remover as sugestões da IA",
     "plan.addIntention": "Acrescentar uma intenção",
     "plan.furtherIntention": "Outra intenção",

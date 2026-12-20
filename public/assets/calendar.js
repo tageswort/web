@@ -1,9 +1,9 @@
-import { formatAlternatives, readingLabel } from "./citations.js?v=34";
-import { formatDate, language, t } from "./i18n.js?v=34";
-import { initLiturgyPlan } from "./liturgy-plan.js?v=34";
-import { populateProfiles, settings } from "./preferences.js?v=34";
-import { profileLabel, profiles } from "./profiles.js?v=34";
-import { readingText } from "./reading-text.js?v=34";
+import { formatAlternatives, readingLabel } from "./citations.js?v=35";
+import { formatDate, language, t } from "./i18n.js?v=35";
+import { initLiturgyPlan } from "./liturgy-plan.js?v=35";
+import { populateProfiles, settings } from "./preferences.js?v=35";
+import { profileLabel, profiles } from "./profiles.js?v=35";
+import { readingText } from "./reading-text.js?v=35";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -26,13 +26,13 @@ function loadJSON(url) {
 function eventNames(year) {
   if (language === "en") return {};
   // The calendar stays useful in English if the names can't be loaded.
-  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=34`).catch(() => ({}));
+  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=35`).catch(() => ({}));
 }
 
 async function calendarDay(profileId, date) {
   const year = Number(date.slice(0, 4));
   if (year < firstYear || year > lastYear) return null;
-  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=34`), eventNames(year)]);
+  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=35`), eventNames(year)]);
   const day = calendar.days.find((item) => item.date === date);
   if (!day) return null;
   const events = day.events.map((event) => {
@@ -229,7 +229,8 @@ export function initCalendar(section, forService, startDate) {
     failed = service.status === "rejected";
 
     const sundayEvent = primaryEvent(week.value?.day);
-    if (sundayEvent) showCelebration(celebration, sundayEvent, sunday);
+    // On another day the card would name the Sunday before, above the readings of the day itself.
+    if (sundayEvent && sunday === date) showCelebration(celebration, sundayEvent, sunday);
 
     if (service.status === "rejected") {
       const card = element("article", "", "card");

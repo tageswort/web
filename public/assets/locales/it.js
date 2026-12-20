@@ -223,6 +223,7 @@ export default {
     "plan.faithfulHint": "Queste bozze sono state scritte con l’aiuto dell’IA. Fatele vostre: cambiatele, toglietene qualcuna e aggiungete ciò che la vostra comunità porta nel cuore.",
     "plan.ownIntentions": "Scrivete le intenzioni con parole vostre e con ciò che la vostra comunità porta nel cuore. Se volete un punto di partenza, Tageswort può suggerirne alcune.",
     "plan.suggestDrafts": "Suggerisci intenzioni (scritte con l’IA)",
+    "plan.draftsRemembered": "I nuovi piani inizieranno con bozze come queste finché non le rimuovete qui.",
     "plan.removeDrafts": "Rimuovi i suggerimenti dell’IA",
     "plan.addIntention": "Aggiungi un’intenzione",
     "plan.furtherIntention": "Altra intenzione",

@@ -212,6 +212,7 @@ export default {
     "plan.faithfulHint": "Draf ini ditulis dengan bantuan AI. Jadikan doa Anda sendiri: ubah, hapus sebagian, dan tambahkan apa yang ada di hati komunitas Anda.",
     "plan.ownIntentions": "Tulislah ujud dengan kata-kata Anda sendiri dan dengan apa yang ada di hati komunitas Anda. Jika perlu titik awal, Tageswort dapat mengusulkan beberapa ujud.",
     "plan.suggestDrafts": "Usulkan ujud (ditulis dengan AI)",
+    "plan.draftsRemembered": "Rancangan baru akan dimulai dengan draf seperti ini sampai Anda menghapusnya di sini.",
     "plan.removeDrafts": "Hapus usulan AI",
     "plan.addIntention": "Tambah ujud",
     "plan.furtherIntention": "Ujud lain",

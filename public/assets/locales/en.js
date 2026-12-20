@@ -210,6 +210,7 @@ export default {
     "plan.faithfulHint": "These drafts were written with the help of AI. Make them your own: change them, leave some out, and add what your community carries in its heart.",
     "plan.ownIntentions": "Write the intentions in your own words, with what your community carries in its heart. If you want a starting point, Tageswort can suggest some.",
     "plan.suggestDrafts": "Suggest intentions (written with AI)",
+    "plan.draftsRemembered": "New plans will start with such drafts until you remove them here.",
     "plan.removeDrafts": "Remove AI suggestions",
     "plan.addIntention": "Add an intention",
     "plan.furtherIntention": "Another intention",
