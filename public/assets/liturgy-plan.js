@@ -1,21 +1,21 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=35";
-import { formatCitation, readingLabel } from "./citations.js?v=35";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=35";
-import { icon } from "./icons.js?v=35";
-import { feedbackLink } from "./feedback.js?v=35";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=35";
-import { newsIntentions, validSource } from "./intentions.js?v=35";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=35";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=35";
-import { songIndex, songProblems } from "./plan-check.js?v=35";
-import { planOutline } from "./plan-outline.js?v=35";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=35";
-import { readingText } from "./reading-text.js?v=35";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=35";
-import { songLabel, songLanguages } from "./repertoire.js?v=35";
-import { loadRepertoire, readingThemes } from "./songs.js?v=35";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=35";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=35";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=36";
+import { formatCitation, readingLabel } from "./citations.js?v=36";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=36";
+import { icon } from "./icons.js?v=36";
+import { feedbackLink } from "./feedback.js?v=36";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=36";
+import { newsIntentions, validSource } from "./intentions.js?v=36";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=36";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=36";
+import { songIndex, songProblems } from "./plan-check.js?v=36";
+import { planOutline } from "./plan-outline.js?v=36";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=36";
+import { readingText } from "./reading-text.js?v=36";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=36";
+import { songLabel, songLanguages } from "./repertoire.js?v=36";
+import { loadRepertoire, readingThemes } from "./songs.js?v=36";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=36";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=36";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -231,12 +231,24 @@ export function readingSets(readings) {
 }
 
 const isSunday = (date) => new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
+// Their liturgy has an order of its own; All Souls has neither Gloria nor Creed.
+const ownOrder = new Set(["AshWednesday", "HolyThurs", "GoodFri", "EasterVigil", "AllSouls"]);
+const solemnity = 6;
+// General Instruction of the Roman Missal, no. 137.
+const genuflectionInCreed = new Set(["Christmas", "Annunciation"]);
+
+/** Why a day can't be planned as a usual Mass, as the key of a text, or nothing for Sundays and solemnities with all their readings. */
+export function planObstacle(day, event) {
+  const isComplete = Object.keys(readingSets(event?.readings)).length > 0;
+  if (isSunday(day.date)) return isComplete ? undefined : "liturgy.unavailable";
+  if (ownOrder.has(event?.key)) return "liturgy.ownOrder";
+  return event?.rank >= solemnity && isComplete ? undefined : "liturgy.onlySundays";
+}
 
 function makeContext({ profileId, calendar, day, event, sourceURL, provenance }, repertoire, themes = [], news) {
-  if (!isSunday(day.date)) return null;
-  const sets = readingSets(event?.readings);
+  if (planObstacle(day, event)) return null;
+  const sets = readingSets(event.readings);
   const names = Object.keys(sets);
-  if (!names.length) return null;
   const usualSet = names.includes("day") ? "day" : names[0];
   const { season } = day;
   const context = {
@@ -385,7 +397,7 @@ function planForSharing(plan) {
   const sections = [
     [t("plan.before"), added("before")],
     [part("introductory"), [music("entrance"), t("plan.introductoryParts"), ...added("introductory")]],
-    [part("word"), [plan.themes?.length && `${t("plan.themes")} — ${themeNames(plan.themes).join(", ")}`, ...lectionary, t("plan.wordParts"), plan.reflection.text.trim() && `${t("plan.reflection")} — ${plan.reflection.text.trim()}`, ...added("word")]],
+    [part("word"), [plan.themes?.length && `${t("plan.themes")} — ${themeNames(plan.themes).join(", ")}`, ...lectionary, t("plan.wordParts"), genuflectionInCreed.has(plan.celebration.id) && t("plan.genuflect"), plan.reflection.text.trim() && `${t("plan.reflection")} — ${plan.reflection.text.trim()}`, ...added("word")]],
     [part("faithful"), [plan.response.text.trim() && `${t("plan.response")} — ${plan.response.text.trim()}`, ...intents, ...added("faithful")]],
     [part("eucharist"), [music("gifts"), t("plan.eucharistParts"), music("communion"), t("plan.afterCommunion"), ...added("eucharist")]],
     [part("concluding"), [t("plan.concludingParts"), music("closing"), ...added("concluding")]],
@@ -759,7 +771,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
       readingFields(readings, draft, save, {
         responsorial_psalm: edit("sung", "psalm", t("plan.psalmResponse"), { multiline: true, limit: 200, placeholder: t("plan.psalmHint") }),
         gospel_acclamation: edit("sung", "acclamation", t("plan.acclamationText"), { multiline: true, limit: 200 }),
-      }), parts("wordParts"),
+      }), parts("wordParts"), ...(genuflectionInCreed.has(context.celebration.id) ? [parts("genuflect")] : []),
       edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true })),
     section(t("plan.faithful"),
       node("p", [t(holdsDrafts ? "plan.faithfulHint" : "plan.ownIntentions"), intentionDrafts && context.news && t("plan.newsHint"), intentionDrafts && t("plan.draftsRemembered")].filter(Boolean).join(" "), "quiet"), draftActions,
@@ -996,7 +1008,7 @@ export function initLiturgyPlan(section, onPlan) {
       : [null, [], undefined];
     if (version !== current) return;
     context = selection && makeContext(selection, repertoire, themes, news);
-    status.textContent = selection && !context ? t(isSunday(selection.day.date) ? "liturgy.unavailable" : "liturgy.onlySundays") : "";
+    status.textContent = selection && !context ? t(planObstacle(selection.day, selection.event)) : "";
     // A plan is written in one language, so each language keeps its own draft.
     first = context && planPrefix + [context.calendar.id, context.date, ...(language === "en" ? [] : [language])].join(".");
     key = context && lastOpenMass();

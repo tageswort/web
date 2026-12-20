@@ -78,7 +78,8 @@
     {
       "title": "Noche de paz",
       "parts": [
-        "entrance"
+        "entrance",
+        "communion"
       ],
       "seasons": [
         "CHRISTMAS"
@@ -92,7 +93,8 @@
     {
       "title": "Vamos, pastores, vamos",
       "parts": [
-        "entrance"
+        "entrance",
+        "closing"
       ],
       "seasons": [
         "CHRISTMAS"

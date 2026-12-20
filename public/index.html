@@ -19,8 +19,8 @@
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/site.css?v=35">
-  <script type="module" src="/assets/site.js?v=35"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=36">
+  <script type="module" src="/assets/site.js?v=36"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -45,10 +45,15 @@
         <a class="button" href="#liturgy" data-open-sunday data-i18n="home.plan">Plan this Sunday</a>
         <a class="button secondary" href="#readings" data-open-today data-i18n="home.today">Today’s readings</a>
       </p>
-      <p class="quiet" data-i18n="home.sundays">So far you can plan Sunday Masses only. For other days, including feasts such as Christmas, you’ll find the readings.</p>
+      <p class="quiet" data-i18n="home.sundays">You can plan Sundays and solemnities such as Christmas. For other days, you’ll find the readings.</p>
       <p class="quiet" data-i18n="home.independent">An independent project, not an official Church resource. Suggestions are a starting point for your team.</p>
       <article class="card week-celebration" data-week-celebration aria-live="polite" hidden>
         <p class="meta"><span data-i18n="celebration.label">Sunday celebration</span> · <time></time></p>
+        <h2></h2>
+        <p class="actions"><a href="#liturgy" data-i18n="celebration.view">View in Liturgy Helper</a></p>
+      </article>
+      <article class="card week-celebration" data-feast-celebration aria-live="polite" hidden>
+        <p class="meta"><span data-i18n="celebration.feast">Solemnity</span> · <time></time></p>
         <h2></h2>
         <p class="actions"><a href="#liturgy" data-i18n="celebration.view">View in Liturgy Helper</a></p>
       </article>
@@ -69,11 +74,12 @@
 
     <section id="liturgy" class="view" hidden>
       <div class="title-row"><h1 tabindex="-1" data-i18n="nav.liturgy">Liturgy Helper</h1> <span class="beta" data-i18n="liturgy.beta">Beta</span></div>
-      <p class="intro" data-i18n="liturgy.intro">Prepare a Sunday Mass plan with the appointed readings, music, and prayer intentions.</p>
+      <p class="intro" data-i18n="liturgy.intro">Prepare the Mass of a Sunday or a solemnity with the appointed readings, music, and prayer intentions.</p>
       <p class="quiet"><span data-i18n="liturgy.betaNote">The Liturgy Helper is new.</span> <a href="mailto:feedback@tageswort.com" data-beta-feedback data-i18n="liturgy.betaLink">Tell us what’s missing</a></p>
       <div class="calendar-controls" data-calendar-controls>
         <label><span data-i18n="field.serviceDate">Service date</span> <input type="date" data-date></label>
         <button class="secondary" type="button" data-sunday data-i18n="liturgy.nextSunday">Next Sunday</button>
+        <button class="secondary" type="button" data-feast hidden></button>
       </div>
       <p class="quiet" data-calendar-note></p>
       <article class="card week-celebration" data-week-celebration aria-live="polite" hidden>

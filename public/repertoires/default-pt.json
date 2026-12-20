@@ -50,7 +50,8 @@
     {
       "title": "Cristãos, vinde todos",
       "parts": [
-        "entrance"
+        "entrance",
+        "closing"
       ],
       "seasons": [
         "CHRISTMAS"
@@ -64,7 +65,8 @@
     {
       "title": "Noite feliz",
       "parts": [
-        "entrance"
+        "entrance",
+        "communion"
       ],
       "seasons": [
         "CHRISTMAS"

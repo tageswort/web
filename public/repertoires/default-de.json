@@ -107,7 +107,8 @@
     {
       "title": "Es ist ein Ros entsprungen",
       "parts": [
-        "entrance"
+        "entrance",
+        "gifts"
       ],
       "seasons": [
         "CHRISTMAS"
@@ -122,7 +123,8 @@
     {
       "title": "Lobt Gott, ihr Christen alle gleich",
       "parts": [
-        "entrance"
+        "entrance",
+        "closing"
       ],
       "seasons": [
         "CHRISTMAS"
@@ -389,6 +391,47 @@
       "themes": [
         "mary",
         "trust"
+      ]
+    },
+    {
+      "title": "Ich steh an deiner Krippe hier",
+      "parts": [
+        "gifts",
+        "communion"
+      ],
+      "celebrations": [
+        "Christmas"
+      ],
+      "themes": [
+        "love",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Stille Nacht, heilige Nacht",
+      "parts": [
+        "communion",
+        "closing"
+      ],
+      "celebrations": [
+        "Christmas"
+      ],
+      "themes": [
+        "peace",
+        "joy"
+      ]
+    },
+    {
+      "title": "O du fröhliche",
+      "parts": [
+        "closing"
+      ],
+      "celebrations": [
+        "Christmas"
+      ],
+      "themes": [
+        "joy",
+        "praise"
       ]
     }
   ]

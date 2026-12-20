@@ -44,13 +44,13 @@ The logo is `public/icons/logo.svg`. `favicon.svg` is a simpler version for smal
 
 Every asset is requested with the same `?v=` number. Raise it in all files whenever an asset changes, before publishing. Browsers and Cloudflare keep a versioned asset for up to a year.
 
-Liturgy Helper shows the celebration from the Sunday that begins the selected service week.
+Liturgy Helper opens the coming Sunday and offers the next solemnity on a weekday, such as Christmas, when it is less than two weeks away.
 
 ## Daily reflection
 
 The home page looks for the reflection of the reader's date, calendar, and language, such as `/api/reflections/nz/en/2027-01-03.json`, and shows its verse with the reason it was chosen. The recipes publish these files. Without one for the day, the page shows the featured verse in `/api/reflection.json` or `/api/reflection.<language>.json`.
 
-The browser can generate a draft for a regular Sunday Mass with bundled readings. It uses built-in seasonal suggestions and keeps the draft in browser storage by calendar and date. The completed plan can be printed, exported as versioned JSON, or opened as a draft in the user's email app.
+The browser can draft the Mass of a Sunday or a solemnity with bundled readings. Ash Wednesday, the days from Holy Thursday to the Easter Vigil, and All Souls have an order of their own and can't be planned yet. It uses built-in seasonal suggestions and keeps the draft in browser storage by calendar and date. The completed plan can be printed, exported as versioned JSON, or opened as a draft in the user's email app.
 
 ## Accounts
 

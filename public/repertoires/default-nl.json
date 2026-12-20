@@ -92,7 +92,8 @@
     {
       "title": "Ere zij God",
       "parts": [
-        "entrance"
+        "entrance",
+        "closing"
       ],
       "seasons": [
         "CHRISTMAS"
@@ -348,6 +349,19 @@
       "themes": [
         "mary",
         "praise"
+      ]
+    },
+    {
+      "title": "Stille nacht, heilige nacht",
+      "parts": [
+        "communion"
+      ],
+      "celebrations": [
+        "Christmas"
+      ],
+      "themes": [
+        "peace",
+        "joy"
       ]
     }
   ]

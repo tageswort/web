@@ -79,7 +79,8 @@
     {
       "title": "Tu scendi dalle stelle",
       "parts": [
-        "entrance"
+        "entrance",
+        "closing"
       ],
       "seasons": [
         "CHRISTMAS"
@@ -94,7 +95,8 @@
     {
       "title": "Astro del ciel",
       "parts": [
-        "entrance"
+        "entrance",
+        "communion"
       ],
       "seasons": [
         "CHRISTMAS"

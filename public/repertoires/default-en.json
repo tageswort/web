@@ -126,7 +126,8 @@
     {
       "title": "Angels We Have Heard on High",
       "parts": [
-        "entrance"
+        "entrance",
+        "closing"
       ],
       "seasons": [
         "CHRISTMAS"
@@ -1382,6 +1383,47 @@
         "waiting",
         "justice",
         "hope"
+      ]
+    },
+    {
+      "title": "Silent Night",
+      "parts": [
+        "gifts",
+        "communion"
+      ],
+      "celebrations": [
+        "Christmas"
+      ],
+      "themes": [
+        "peace",
+        "joy"
+      ]
+    },
+    {
+      "title": "O Little Town of Bethlehem",
+      "parts": [
+        "gifts"
+      ],
+      "celebrations": [
+        "Christmas"
+      ],
+      "themes": [
+        "hope",
+        "light"
+      ]
+    },
+    {
+      "title": "Hark! The Herald Angels Sing",
+      "parts": [
+        "communion",
+        "closing"
+      ],
+      "celebrations": [
+        "Christmas"
+      ],
+      "themes": [
+        "joy",
+        "praise"
       ]
     }
   ]

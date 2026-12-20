@@ -1,9 +1,9 @@
-import { formatAlternatives, readingLabel } from "./citations.js?v=35";
-import { formatDate, language, t } from "./i18n.js?v=35";
-import { initLiturgyPlan } from "./liturgy-plan.js?v=35";
-import { populateProfiles, settings } from "./preferences.js?v=35";
-import { profileLabel, profiles } from "./profiles.js?v=35";
-import { readingText } from "./reading-text.js?v=35";
+import { formatAlternatives, readingLabel } from "./citations.js?v=36";
+import { formatDate, language, t } from "./i18n.js?v=36";
+import { initLiturgyPlan, planObstacle } from "./liturgy-plan.js?v=36";
+import { populateProfiles, settings } from "./preferences.js?v=36";
+import { profileLabel, profiles } from "./profiles.js?v=36";
+import { readingText } from "./reading-text.js?v=36";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -26,13 +26,13 @@ function loadJSON(url) {
 function eventNames(year) {
   if (language === "en") return {};
   // The calendar stays useful in English if the names can't be loaded.
-  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=35`).catch(() => ({}));
+  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=36`).catch(() => ({}));
 }
 
 async function calendarDay(profileId, date) {
   const year = Number(date.slice(0, 4));
   if (year < firstYear || year > lastYear) return null;
-  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=35`), eventNames(year)]);
+  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=36`), eventNames(year)]);
   const day = calendar.days.find((item) => item.date === date);
   if (!day) return null;
   const events = day.events.map((event) => {
@@ -80,7 +80,21 @@ function showCelebration(card, event, sunday) {
   card.hidden = false;
 }
 
-export function initUpcomingSunday(card) {
+/** The next solemnity on a weekday within two weeks that can be planned, such as Christmas. */
+async function upcomingFeast(profileId) {
+  const date = new Date(`${dateKey()}T00:00:00Z`);
+  for (let days = 0; days < 14; days += 1, date.setUTCDate(date.getUTCDate() + 1)) {
+    if (date.getUTCDay() === 0) continue;
+    const key = date.toISOString().slice(0, 10);
+    const snapshot = await calendarDay(profileId, key).catch(() => null);
+    const event = primaryEvent(snapshot?.day);
+    if (event && !planObstacle(snapshot.day, event)) return { date: key, event };
+  }
+  return null;
+}
+
+/** On the home page: the coming Sunday, and the next solemnity if there is one soon, the earlier first. */
+export function initUpcomingSunday(card, feastCard) {
   let current = 0;
   return async () => {
     const version = ++current;
@@ -90,6 +104,14 @@ export function initUpcomingSunday(card) {
     const event = primaryEvent(snapshot?.day);
     if (event) showCelebration(card, event, sunday);
     else card.hidden = true;
+    const feast = await upcomingFeast(settings().profile);
+    if (version !== current) return;
+    feastCard.hidden = true;
+    if (!feast) return;
+    showCelebration(feastCard, feast.event, feast.date);
+    feastCard.querySelector("a").href = `#liturgy/${feast.date}`;
+    if (feast.date < sunday) card.before(feastCard);
+    else card.after(feastCard);
   };
 }
 
@@ -208,6 +230,7 @@ export function initCalendar(section, forService, startDate) {
   async function render() {
     const version = ++current;
     const profileId = selector?.value ?? profile;
+    if (feastButton) offerFeast(profileId);
     if (note) {
       const change = element("a", t("liturgy.changeCalendar"));
       change.href = "#settings";
@@ -255,6 +278,18 @@ export function initCalendar(section, forService, startDate) {
       setLiturgy({ profileId, calendar: profileLabel(profileId), day, event, sourceURL, provenance });
     }
   }
+
+  const feastButton = section.querySelector("[data-feast]");
+  let feastDate;
+  async function offerFeast(profileId) {
+    const feast = await upcomingFeast(profileId);
+    feastButton.hidden = !feast;
+    if (!feast) return;
+    feastDate = feast.date;
+    feastButton.textContent = `${feast.event.title} · ${formatDate(feast.date)}`;
+    feastButton.lang = feast.event.titleLanguage;
+  }
+  feastButton?.addEventListener("click", () => chooseDate(feastDate));
 
   if (selector) populateProfiles(selector, profile);
   selector?.addEventListener("change", render);

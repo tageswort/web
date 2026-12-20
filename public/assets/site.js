@@ -1,14 +1,14 @@
-import { initAccount } from "./account.js?v=35";
-import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=35";
-import { formatCitation } from "./citations.js?v=35";
-import { feedbackHref } from "./feedback.js?v=35";
-import { initNovena, initRosary } from "./devotions.js?v=35";
-import { language, t, translatePage } from "./i18n.js?v=35";
-import { lectionaryReference, loadNumbering } from "./numbering.js?v=35";
-import { initSettings, settings } from "./preferences.js?v=35";
-import { profileLabel } from "./profiles.js?v=35";
-import { initSaveNotice } from "./save-notice.js?v=35";
-import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=35";
+import { initAccount } from "./account.js?v=36";
+import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=36";
+import { formatCitation } from "./citations.js?v=36";
+import { feedbackHref } from "./feedback.js?v=36";
+import { initNovena, initRosary } from "./devotions.js?v=36";
+import { language, t, translatePage } from "./i18n.js?v=36";
+import { lectionaryReference, loadNumbering } from "./numbering.js?v=36";
+import { initSettings, settings } from "./preferences.js?v=36";
+import { profileLabel } from "./profiles.js?v=36";
+import { initSaveNotice } from "./save-notice.js?v=36";
+import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=36";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
 // The two views with a date, by the name of their section.
@@ -16,7 +16,7 @@ const calendars = new Map();
 const initialized = new Set();
 const reload = new Map();
 const homeCelebration = document.querySelector("#home [data-week-celebration]");
-const showUpcomingSunday = homeCelebration && initUpcomingSunday(homeCelebration);
+const showUpcomingSunday = homeCelebration && initUpcomingSunday(homeCelebration, document.querySelector("#home [data-feast-celebration]"));
 let novena;
 // The day's reflection that is shown, and the one last asked for.
 let shownReflection;
