@@ -66,7 +66,8 @@
     {
       "title": "Come, Thou Long-Expected Jesus",
       "parts": [
-        "entrance"
+        "entrance",
+        "closing"
       ],
       "seasons": [
         "ADVENT"
@@ -155,7 +156,8 @@
     {
       "title": "Forty Days and Forty Nights",
       "parts": [
-        "entrance"
+        "entrance",
+        "closing"
       ],
       "seasons": [
         "LENT"
@@ -169,7 +171,8 @@
     {
       "title": "Take Up Thy Cross",
       "parts": [
-        "entrance"
+        "entrance",
+        "closing"
       ],
       "seasons": [
         "LENT"
@@ -410,6 +413,975 @@
       "themes": [
         "mary",
         "praise"
+      ]
+    },
+    {
+      "title": "People, Look East",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "love",
+        "joy"
+      ]
+    },
+    {
+      "title": "O Savior, Rend the Heavens Wide",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "hope",
+        "justice"
+      ]
+    },
+    {
+      "title": "Lo, He Comes with Clouds Descending",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "kingdom",
+        "waiting",
+        "praise"
+      ]
+    },
+    {
+      "title": "Wait for the Lord",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "trust"
+      ]
+    },
+    {
+      "title": "Comfort, Comfort Ye My People",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "peace",
+        "forgiveness",
+        "hope"
+      ]
+    },
+    {
+      "title": "The King Shall Come When Morning Dawns",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "light",
+        "waiting",
+        "kingdom"
+      ]
+    },
+    {
+      "title": "Hark! The Glad Sound!",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "joy",
+        "healing",
+        "justice"
+      ]
+    },
+    {
+      "title": "Savior of the Nations, Come",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "mary"
+      ]
+    },
+    {
+      "title": "Hail to the Lord’s Anointed",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "justice",
+        "kingdom",
+        "peace"
+      ]
+    },
+    {
+      "title": "Lo, How a Rose E’er Blooming",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "mary",
+        "light"
+      ]
+    },
+    {
+      "title": "In the Bleak Midwinter",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "humility",
+        "love"
+      ]
+    },
+    {
+      "title": "Away in a Manger",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "family",
+        "humility"
+      ]
+    },
+    {
+      "title": "See Amid the Winter’s Snow",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "humility",
+        "peace"
+      ]
+    },
+    {
+      "title": "Let All Mortal Flesh Keep Silence",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "eucharist",
+        "word"
+      ]
+    },
+    {
+      "title": "Infant Holy, Infant Lowly",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "humility",
+        "joy"
+      ]
+    },
+    {
+      "title": "Joy to the World",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "joy",
+        "kingdom",
+        "praise"
+      ]
+    },
+    {
+      "title": "The First Noel",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "light",
+        "joy"
+      ]
+    },
+    {
+      "title": "Songs of Thankfulness and Praise",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "CHRISTMAS"
+      ],
+      "themes": [
+        "thanksgiving",
+        "light",
+        "baptism"
+      ]
+    },
+    {
+      "title": "Lord Jesus, Think on Me",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "mercy",
+        "forgiveness",
+        "prayer"
+      ]
+    },
+    {
+      "title": "What Wondrous Love Is This",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "love",
+        "cross"
+      ]
+    },
+    {
+      "title": "There’s a Wideness in God’s Mercy",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "mercy",
+        "forgiveness",
+        "love"
+      ]
+    },
+    {
+      "title": "Ah, Holy Jesus",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "cross",
+        "conversion"
+      ]
+    },
+    {
+      "title": "O Lord, I Am Not Worthy",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "eucharist",
+        "humility",
+        "mercy"
+      ]
+    },
+    {
+      "title": "Glory Be to Jesus",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "cross",
+        "mercy"
+      ]
+    },
+    {
+      "title": "My Song Is Love Unknown",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "love",
+        "cross"
+      ]
+    },
+    {
+      "title": "The Glory of These Forty Days",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Now Let Us All with One Accord",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "conversion",
+        "prayer",
+        "unity"
+      ]
+    },
+    {
+      "title": "I Heard the Voice of Jesus Say",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "trust",
+        "light",
+        "healing"
+      ]
+    },
+    {
+      "title": "Ye Sons and Daughters",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "faith",
+        "joy"
+      ]
+    },
+    {
+      "title": "Now the Green Blade Riseth",
+      "parts": [
+        "gifts",
+        "communion"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "love",
+        "hope"
+      ]
+    },
+    {
+      "title": "Tell Out, My Soul",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "praise",
+        "mercy",
+        "mary"
+      ]
+    },
+    {
+      "title": "O for a Thousand Tongues to Sing",
+      "parts": [
+        "gifts",
+        "closing"
+      ],
+      "themes": [
+        "praise",
+        "healing",
+        "joy"
+      ]
+    },
+    {
+      "title": "Alleluia! Sing to Jesus",
+      "parts": [
+        "communion",
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "eucharist",
+        "praise"
+      ]
+    },
+    {
+      "title": "Come, Ye Faithful, Raise the Strain",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "joy"
+      ]
+    },
+    {
+      "title": "Be Joyful, Mary, Heavenly Queen",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "mary",
+        "joy",
+        "resurrection"
+      ]
+    },
+    {
+      "title": "I Know That My Redeemer Lives",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "faith",
+        "hope"
+      ]
+    },
+    {
+      "title": "Thine Is the Glory",
+      "parts": [
+        "closing"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "praise"
+      ]
+    },
+    {
+      "title": "The King of Love My Shepherd Is",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "shepherd",
+        "love",
+        "trust"
+      ]
+    },
+    {
+      "title": "Shepherd of Souls, Refresh and Bless",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "shepherd",
+        "eucharist"
+      ]
+    },
+    {
+      "title": "Be Thou My Vision",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "trust",
+        "word",
+        "prayer"
+      ]
+    },
+    {
+      "title": "We Walk by Faith",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "faith",
+        "hope"
+      ]
+    },
+    {
+      "title": "My God, Accept My Heart This Day",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "conversion",
+        "calling"
+      ]
+    },
+    {
+      "title": "All My Hope on God Is Founded",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "hope",
+        "trust"
+      ]
+    },
+    {
+      "title": "For the Fruits of This Creation",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "creation",
+        "thanksgiving",
+        "justice"
+      ]
+    },
+    {
+      "title": "Breathe on Me, Breath of God",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "spirit",
+        "love"
+      ]
+    },
+    {
+      "title": "Lead Us, Heavenly Father, Lead Us",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "trust",
+        "peace"
+      ]
+    },
+    {
+      "title": "My Shepherd Will Supply My Need",
+      "parts": [
+        "gifts"
+      ],
+      "themes": [
+        "shepherd",
+        "trust"
+      ]
+    },
+    {
+      "title": "Soul of My Savior",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "trust"
+      ]
+    },
+    {
+      "title": "Humbly We Adore Thee",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "faith",
+        "humility"
+      ]
+    },
+    {
+      "title": "O Jesus, Joy of Loving Hearts",
+      "parts": [
+        "communion"
+      ],
+      "themes": [
+        "eucharist",
+        "joy",
+        "love"
+      ]
+    },
+    {
+      "title": "Holy God, We Praise Thy Name",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "praise",
+        "faith"
+      ]
+    },
+    {
+      "title": "Joyful, Joyful, We Adore Thee",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "joy",
+        "creation",
+        "love"
+      ]
+    },
+    {
+      "title": "Rejoice, the Lord Is King",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "kingdom",
+        "joy",
+        "hope"
+      ]
+    },
+    {
+      "title": "Jesus Shall Reign",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "kingdom",
+        "mission"
+      ]
+    },
+    {
+      "title": "Lift High the Cross",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "cross",
+        "mission"
+      ]
+    },
+    {
+      "title": "How Firm a Foundation",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "trust",
+        "word"
+      ]
+    },
+    {
+      "title": "Faith of Our Fathers",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "faith",
+        "prayer"
+      ]
+    },
+    {
+      "title": "I Sing the Mighty Power of God",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "creation",
+        "praise"
+      ]
+    },
+    {
+      "title": "In Christ There Is No East or West",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "unity",
+        "love",
+        "service"
+      ]
+    },
+    {
+      "title": "For the Beauty of the Earth",
+      "parts": [
+        "closing"
+      ],
+      "themes": [
+        "creation",
+        "thanksgiving",
+        "family"
+      ]
+    },
+    {
+      "title": "O Be Joyful in the Lord",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "joy",
+        "praise"
+      ]
+    },
+    {
+      "title": "The Lord Is King, Lift Up Thy Voice",
+      "parts": [
+        "gifts"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "kingdom",
+        "praise"
+      ]
+    },
+    {
+      "title": "Praise, My Soul, the King of Heaven",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise",
+        "mercy",
+        "forgiveness"
+      ]
+    },
+    {
+      "title": "O Worship the King",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise",
+        "creation",
+        "kingdom"
+      ]
+    },
+    {
+      "title": "All People That on Earth Do Dwell",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise",
+        "thanksgiving",
+        "shepherd"
+      ]
+    },
+    {
+      "title": "Sing Praise to God Who Reigns Above",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise",
+        "trust",
+        "healing"
+      ]
+    },
+    {
+      "title": "O God, Our Help in Ages Past",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "trust",
+        "hope"
+      ]
+    },
+    {
+      "title": "O God Beyond All Praising",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "praise",
+        "thanksgiving",
+        "love"
+      ]
+    },
+    {
+      "title": "Love Divine, All Loves Excelling",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "love",
+        "spirit",
+        "mercy"
+      ]
+    },
+    {
+      "title": "Worship the Lord in the Beauty of Holiness",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "ORDINARY_TIME"
+      ],
+      "themes": [
+        "humility",
+        "praise",
+        "service"
+      ]
+    },
+    {
+      "title": "Good Christians All, Rejoice and Sing",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "joy",
+        "praise"
+      ]
+    },
+    {
+      "title": "Hail Thee, Festival Day",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "praise"
+      ]
+    },
+    {
+      "title": "Sing with All the Saints in Glory",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "EASTER"
+      ],
+      "themes": [
+        "resurrection",
+        "hope"
+      ]
+    },
+    {
+      "title": "Have Mercy, Lord, on Us",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "mercy",
+        "forgiveness",
+        "conversion"
+      ]
+    },
+    {
+      "title": "O Merciful Redeemer, Hear",
+      "parts": [
+        "entrance"
+      ],
+      "seasons": [
+        "LENT"
+      ],
+      "themes": [
+        "mercy",
+        "prayer"
+      ]
+    },
+    {
+      "title": "Hark! A Herald Voice Is Calling",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "light",
+        "conversion"
+      ]
+    },
+    {
+      "title": "Come, Lord, and Tarry Not",
+      "parts": [
+        "communion"
+      ],
+      "seasons": [
+        "ADVENT"
+      ],
+      "themes": [
+        "waiting",
+        "justice",
+        "hope"
       ]
     }
   ]

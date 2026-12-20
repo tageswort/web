@@ -227,6 +227,21 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 .document h1 { font-size: clamp(1.8rem, 7vw, 3rem); hyphens: auto; overflow-wrap: break-word; }
 .document h2 { margin-top: 2rem; }
 .document li + li { margin-top: 0.4rem; }
+/* The picture of where AI takes part: one column per path, below each other on a phone. */
+.ai-map { width: min(calc(100vw - 2.5rem), 62rem); margin: 1.6rem 0 1.6rem 50%; transform: translateX(-50%); }
+.ai-map h3 { font-size: 1.1rem; }
+.ai-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.6rem 1.2rem; }
+.ai-lanes ol { margin: 0.8rem 0 0; padding: 0; list-style: none; }
+.ai-lanes li { padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--paper); font-size: 0.92rem; line-height: 1.45; }
+.ai-lanes li + li { position: relative; margin-top: 1.7rem; }
+.ai-lanes li + li::before { content: "↓" / ""; position: absolute; inset: -1.65rem 0 auto; color: var(--muted); line-height: 1.5rem; text-align: center; }
+.ai-lanes .by-ai { border: 2px solid var(--accent); background: var(--tab); }
+.ai-lanes .by-person { background: var(--card); }
+.step-kind { display: block; color: var(--muted); font-size: 0.8rem; font-weight: 600; }
+.by-ai .step-kind { width: fit-content; margin-bottom: 0.2rem; padding: 0 0.5rem; border-radius: 0.8rem; background: var(--accent); color: var(--accent-ink); }
+.ai-none { margin-top: 1.6rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 0.5rem; }
+.ai-none ul { margin: 0.6rem 0 0; padding-inline-start: 1.2rem; font-size: 0.92rem; }
+.ai-map figcaption { margin-top: 0.9rem; color: var(--muted); font-size: 0.9rem; text-align: center; }
 #account .quiet + .quiet { margin-top: 0.6rem; }
 .mass-plan-print { display: none; }
 @media print {

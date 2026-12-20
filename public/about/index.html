@@ -8,7 +8,7 @@
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/site.css?v=32">
+  <link rel="stylesheet" href="/assets/site.css?v=33">
 </head>
 <body>
   <header class="site-header">
@@ -23,9 +23,59 @@
     <p>Tageswort is still a personal, independent project, built as a humble contribution to the global Church.</p>
     <p>Everything here, from the calendar of daily Mass readings and the Rosary to the Liturgy Helper and the AI-assisted daily verse, is offered completely free, without ads or subscriptions.</p>
     <p>This project is 100% a labor of love, not a commercial venture. If you have any suggestions, feedback, or feature requests, or if Tageswort has been helpful for your personal prayer or parish planning and you ever wish to help cover server and AI costs, please feel free to email me at <!--email_off--><a href="mailto:admin@tageswort.com">admin@tageswort.com</a><!--/email_off-->. Otherwise, your prayers and sharing it with others are more than enough.</p>
-    <p>Tageswort is a “controlled” vibe coding project. AI wrote most of the code, while I decide on the design, the architecture, and what goes online. Every version has to pass automated tests. The code, the calendar data, and the usability were cross-checked by a second AI model in separate audits, and the security was tested as well.</p>
-    <p>Translations and planning suggestions were prepared with the help of AI. If anything doesn’t sound right, please let me know. How the daily verse and the prayer intentions from the news are chosen is open to see in the <a href="https://github.com/tageswort/recipes">recipe code</a>: the AI picks only from verses a person has approved, and it leaves out news about politics and scandals.</p>
     <p>Juniarto Saputra, Auckland</p>
+
+    <h2 id="ai">Where AI helps, and where it doesn’t</h2>
+    <p>AI helps me prepare this site. It doesn’t pray, and it doesn’t teach the faith. What it suggests for Mass is a draft that people read, change, or leave out. This picture shows where an AI model takes part.</p>
+    <figure class="ai-map">
+      <div class="ai-lanes">
+        <section aria-labelledby="ai-news">
+          <h3 id="ai-news">Prayer intentions from the news</h3>
+          <ol>
+            <li><span class="step-kind">Source</span> Titles and short summaries from Catholic news outlets</li>
+            <li><span class="step-kind">Fixed rule</span> Leaves out reports about abortion, assisted dying, suicide, sexuality, abuse, and court cases</li>
+            <li class="by-ai"><span class="step-kind">AI</span> Sorts the reports and keeps those about people in need, peace, and the life of the Church</li>
+            <li class="by-ai"><span class="step-kind">AI</span> Writes up to three short drafts</li>
+            <li><span class="step-kind">Fixed rule</span> Drops drafts with sensitive words, numbers, or a person’s initials</li>
+            <li class="by-person"><span class="step-kind">Person</span> Your team finds them under “Suggest more”, marked as AI drafts with a link to the report. Nothing enters a plan unless someone chooses it.</li>
+          </ol>
+        </section>
+        <section aria-labelledby="ai-verse">
+          <h3 id="ai-verse">The daily verse</h3>
+          <ol>
+            <li class="by-person"><span class="step-kind">Person</span> I approved a list of 79 Bible verses, each with a theme. It is in English for now.</li>
+            <li class="by-ai"><span class="step-kind">AI</span> Picks a verse from this list that suits the day in the Church’s calendar</li>
+            <li><span class="step-kind">Fixed rule</span> Checks that the verse is on the list and copies its text from the Bible edition, word for word</li>
+            <li class="by-person"><span class="step-kind">Person</span> You read it on the home page</li>
+          </ol>
+        </section>
+        <section aria-labelledby="ai-texts">
+          <h3 id="ai-texts">Texts that stay on the site</h3>
+          <ol>
+            <li class="by-ai"><span class="step-kind">AI</span> Drafted the translations, the usual prayer intentions, the thought for each day of a novena, the song lists, and the themes of the readings</li>
+            <li class="by-person"><span class="step-kind">Person</span> I decide what goes online. Not every text has been read by a native speaker or a priest yet.</li>
+            <li class="by-person"><span class="step-kind">Person</span> Your team changes what doesn’t fit and tells me about mistakes</li>
+          </ol>
+        </section>
+      </div>
+      <section class="ai-none" aria-labelledby="ai-none">
+        <h3 id="ai-none">No AI when you use these</h3>
+        <ul>
+          <li><strong>Calendar and readings of the day:</strong> from published calendar data</li>
+          <li><strong>Bible texts:</strong> copied from published editions, never written or changed by AI</li>
+          <li><strong>Prayers of the Rosary and the novenas:</strong> traditional Catholic prayers. AI helped with some translations.</li>
+          <li><strong>Order of the songs and the check before you share a plan:</strong> fixed rules</li>
+          <li><strong>Your plans and settings:</strong> never sent to an AI model</li>
+        </ul>
+      </section>
+      <figcaption>Each path runs from top to bottom. AI sorts, picks, and drafts. People decide what is prayed.</figcaption>
+    </figure>
+    <p>Two AI models do this work. Qwen, a small open model, runs on my own computer. It sorts the news, picks the daily verse, and writes most drafts. Claude Haiku, an online service, writes the news drafts in Spanish, Tagalog, Italian, and Dutch. It receives only the titles and summaries of the reports, never anything about you. The programs and the instructions for both are open to read in the <a href="https://github.com/tageswort/recipes">recipe code</a>.</p>
+    <p>AI makes mistakes, and no filter catches all of them. Please read every suggestion before you use it. If something is wrong or doesn’t agree with the faith of the Church, write to me at <!--email_off--><a href="mailto:feedback@tageswort.com">feedback@tageswort.com</a><!--/email_off-->.</p>
+    <p>The Vatican’s note on AI, <a href="https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html">Antiqua et nova</a>, says that “AI should be used only as a tool to complement human intelligence rather than replace its richness” (no. 112). I try to keep to that. No Church authority has reviewed or approved Tageswort. Your priest and the rules of your diocese come first.</p>
+
+    <h2>How Tageswort is built</h2>
+    <p>Tageswort is a “controlled” vibe coding project. AI wrote most of the code, while I decide on the design, the architecture, and what goes online. Every version has to pass automated tests. The code, the calendar data, and the usability were cross-checked by a second AI model in separate audits, and the security was tested as well.</p>
     <p class="quiet">The code is open source on <a href="https://github.com/tageswort">GitHub</a>. See also the <a href="/privacy/">privacy notice</a> and the <a href="/terms/">terms of service</a>.</p>
   </main>
 </body>

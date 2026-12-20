@@ -71,6 +71,29 @@ test("each built-in list covers every part of a Sunday Mass", () => {
   }
 });
 
+// Two songs for a whole year made every English draft look like the one before.
+test("the English list varies the songs through the year", () => {
+  const { repertoire } = validateRepertoire(read("default-en.json"));
+  const themes = read("../api/reading-themes.json").celebrations;
+  const used = { gifts: {}, closing: {} };
+  let sundays = 0;
+  for (const year of [2026, 2027]) {
+    for (const day of JSON.parse(readFileSync(new URL(`../public/api/calendar/${year}/us.json`, import.meta.url))).days) {
+      if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0) continue;
+      sundays += 1;
+      const { key } = day.events.reduce((highest, event) => (event.rank > highest.rank ? event : highest));
+      for (const part of Object.keys(used)) {
+        const [[title]] = suggestSongs(repertoire, part, { key, season: day.season, themes: themes[key]?.[day.sunday_cycle], date: day.date });
+        used[part][title] = (used[part][title] ?? 0) + 1;
+      }
+    }
+  }
+  for (const counts of Object.values(used)) {
+    assert.ok(Object.keys(counts).length >= 20, JSON.stringify(counts));
+    assert.ok(Math.max(...Object.values(counts)) <= sundays / 8, JSON.stringify(counts));
+  }
+});
+
 test("celebrations name events that exist in the calendar", () => {
   const keys = new Set();
   for (const year of [2026, 2027]) {

@@ -1,21 +1,21 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=32";
-import { formatCitation, readingLabel } from "./citations.js?v=32";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=32";
-import { icon } from "./icons.js?v=32";
-import { feedbackLink } from "./feedback.js?v=32";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=32";
-import { newsIntentions, validSource } from "./intentions.js?v=32";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=32";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=32";
-import { songIndex, songProblems } from "./plan-check.js?v=32";
-import { planOutline } from "./plan-outline.js?v=32";
-import { settings } from "./preferences.js?v=32";
-import { readingText } from "./reading-text.js?v=32";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=32";
-import { songLabel, songLanguages } from "./repertoire.js?v=32";
-import { loadRepertoire, readingThemes } from "./songs.js?v=32";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=32";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=32";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=33";
+import { formatCitation, readingLabel } from "./citations.js?v=33";
+import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=33";
+import { icon } from "./icons.js?v=33";
+import { feedbackLink } from "./feedback.js?v=33";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=33";
+import { newsIntentions, validSource } from "./intentions.js?v=33";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=33";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=33";
+import { songIndex, songProblems } from "./plan-check.js?v=33";
+import { planOutline } from "./plan-outline.js?v=33";
+import { settings } from "./preferences.js?v=33";
+import { readingText } from "./reading-text.js?v=33";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=33";
+import { songLabel, songLanguages } from "./repertoire.js?v=33";
+import { loadRepertoire, readingThemes } from "./songs.js?v=33";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=33";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=33";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -230,8 +230,10 @@ export function readingSets(readings) {
   return Object.fromEntries(Object.entries(readings ?? {}).filter(([, assigned]) => isComplete(assigned)));
 }
 
+const isSunday = (date) => new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
+
 function makeContext({ profileId, calendar, day, event, sourceURL, provenance }, repertoire, themes = [], news) {
-  if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0) return null;
+  if (!isSunday(day.date)) return null;
   const sets = readingSets(event?.readings);
   const names = Object.keys(sets);
   if (!names.length) return null;
@@ -802,7 +804,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
 
 async function loadNews({ profileId, day }) {
   // Intentions are drafted only for Sundays, so other days need no request.
-  if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0) return undefined;
+  if (!isSunday(day.date)) return undefined;
   const where = { calendar: profileId, language, date: day.date };
   const data = await fetch(`/api/intentions/${profileId}/${language}/${day.date}.json`).then((response) => response.ok ? response.json() : null).catch(() => null);
   return newsIntentions(data, where);
@@ -975,7 +977,7 @@ export function initLiturgyPlan(section, onPlan) {
       : [null, [], undefined];
     if (version !== current) return;
     context = selection && makeContext(selection, repertoire, themes, news);
-    status.textContent = selection && !context ? t("liturgy.unavailable") : "";
+    status.textContent = selection && !context ? t(isSunday(selection.day.date) ? "liturgy.unavailable" : "liturgy.onlySundays") : "";
     // A plan is written in one language, so each language keeps its own draft.
     first = context && planPrefix + [context.calendar.id, context.date, ...(language === "en" ? [] : [language])].join(".");
     key = context && lastOpenMass();

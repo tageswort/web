@@ -44,7 +44,7 @@ Songs in the list's own language come first. When a list has songs in more than 
 
 ## Using a list
 
-- **Built in:** `default-<language>.json` holds the suggestions for each language.
+- **Built in:** `default-<language>.json` holds the suggestions for each language. In the English list, the parts and seasons of most hymns follow the [liturgy planning guides of the Saint Michael Hymnal](https://www.stmichaelhymnal.com/ordo/).
 - **On request:** Lists stay at the level of a songbook, such as Puji Syukur. A community whose songbook is missing writes to admin@tageswort.com, and the list is published for everyone if it fits. Any other song, such as one the community likes from elsewhere, is typed into the plan. A list can hold up to 1,000 songs in 50 KB.
 - **Published:** Lists named in `public/repertoires/index.json` appear in Settings for everyone, and a community link can select one with `&repertoire=<id>`.
 - **Forks:** A fork can put its own lists in `public/repertoires`.
