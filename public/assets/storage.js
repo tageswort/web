@@ -3,6 +3,7 @@ export const novenaPrefix = "tageswort.novena.";
 /** The progress of the first novena, which keeps its key from before there were several. */
 export const rosaryKey = "tageswort.rosary";
 export const planPrefix = "tageswort.liturgy-plan.v1.";
+export const prayerPrefix = "tageswort.prayer.v1.";
 export const modifiedKey = "tageswort.modified";
 const listeners = new Set();
 // Edits this page couldn't save, by key. They stay here until a later attempt succeeds.
@@ -11,7 +12,7 @@ const unsavedListeners = new Set();
 
 /** Documents that follow the reader to other devices when they sign in. */
 export function isSynced(key) {
-  return key === settingsKey || key.startsWith(novenaPrefix) || key === rosaryKey || key.startsWith(planPrefix);
+  return key === settingsKey || key.startsWith(novenaPrefix) || key === rosaryKey || key.startsWith(planPrefix) || key.startsWith(prayerPrefix);
 }
 
 export function readLocal(key, fallback) {

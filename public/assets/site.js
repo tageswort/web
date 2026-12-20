@@ -1,14 +1,15 @@
-import { initAccount } from "./account.js?v=40";
-import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=40";
-import { formatCitation } from "./citations.js?v=40";
-import { feedbackHref } from "./feedback.js?v=40";
-import { initNovena, initRosary } from "./devotions.js?v=40";
-import { language, t, translatePage } from "./i18n.js?v=40";
-import { lectionaryReference, loadNumbering } from "./numbering.js?v=40";
-import { initSettings, settings } from "./preferences.js?v=40";
-import { profileLabel } from "./profiles.js?v=40";
-import { initSaveNotice } from "./save-notice.js?v=40";
-import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=40";
+import { initAccount } from "./account.js?v=41";
+import { addressDate, dateKey, initCalendar, initUpcomingSunday } from "./calendar.js?v=41";
+import { formatCitation } from "./citations.js?v=41";
+import { feedbackHref } from "./feedback.js?v=41";
+import { initNovena, initRosary } from "./devotions.js?v=41";
+import { language, t, translatePage } from "./i18n.js?v=41";
+import { lectionaryReference, loadNumbering } from "./numbering.js?v=41";
+import { initSettings, settings } from "./preferences.js?v=41";
+import { initPrayerSettings } from "./prayer-settings.js?v=41";
+import { profileLabel } from "./profiles.js?v=41";
+import { initSaveNotice } from "./save-notice.js?v=41";
+import { novenaPrefix, onStorageChange, rosaryKey } from "./storage.js?v=41";
 
 const sections = new Map([...document.querySelectorAll(".view")].map((section) => [section.id, section]));
 // The two views with a date, by the name of their section.
@@ -29,6 +30,7 @@ initSettings(({ profile }) => {
   calendars.forEach((calendar) => calendar.applyProfile(profile));
   if (!sections.get("home").hidden) showHome();
 });
+initPrayerSettings(document.querySelector("[data-my-prayers]"));
 onStorageChange(({ key, source }) => {
   if (source === "user") return;
   if (key.startsWith(novenaPrefix)) novena?.reload();
@@ -115,7 +117,12 @@ function displayView(focus) {
   if (selected === "novena") novena.show(detail);
   const heading = view.querySelector("h1");
   document.title = selected === "home" ? `Tageswort · ${heading.textContent}` : `${heading.textContent} · Tageswort`;
-  if (focus) {
+  // A plan links to the reader's own prayers, which are further down in Settings.
+  const prayers = selected === "settings" && detail === "prayers" && view.querySelector("#prayers-title");
+  if (prayers) {
+    prayers.scrollIntoView();
+    prayers.focus({ preventScroll: true });
+  } else if (focus) {
     window.scrollTo(0, 0);
     heading.focus({ preventScroll: true });
   }

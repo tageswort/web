@@ -1,7 +1,8 @@
-import { t } from "./i18n.js?v=40";
-import { onUnsavedChange, planPrefix, saveAgain, unsavedKeys } from "./storage.js?v=40";
+import { t } from "./i18n.js?v=41";
+import { onUnsavedChange, planPrefix, prayerPrefix, saveAgain, unsavedKeys } from "./storage.js?v=41";
 
 const hasPlan = (keys) => keys.some((key) => key.startsWith(planPrefix));
+const hasOwnText = (keys) => hasPlan(keys) || keys.some((key) => key.startsWith(prayerPrefix));
 
 /** Tells the reader when an edit isn't saved, for as long as that is so. */
 export function initSaveNotice(notice) {
@@ -25,8 +26,8 @@ export function initSaveNotice(notice) {
     notice.replaceChildren(message, again);
   });
   document.addEventListener("visibilitychange", () => { if (unsavedKeys().length) saveAgain(); });
-  // A plan is worth the browser's own question before the page closes; a rosary bead isn't.
+  // What someone wrote is worth the browser's own question before the page closes; a rosary bead isn't.
   window.addEventListener("beforeunload", (event) => {
-    if (hasPlan(unsavedKeys()) && !saveAgain()) event.preventDefault();
+    if (hasOwnText(unsavedKeys()) && !saveAgain()) event.preventDefault();
   });
 }

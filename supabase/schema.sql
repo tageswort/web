@@ -1,4 +1,4 @@
--- Synced Tageswort documents: settings, prayer progress, and liturgy plans.
+-- Synced Tageswort documents: settings, prayer progress, liturgy plans, and saved prayers.
 -- Run this in the Supabase SQL editor. It is safe to run again.
 
 CREATE TABLE IF NOT EXISTS public.user_documents (

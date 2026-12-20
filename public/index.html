@@ -19,8 +19,8 @@
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/site.css?v=40">
-  <script type="module" src="/assets/site.js?v=40"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=41">
+  <script type="module" src="/assets/site.js?v=41"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -207,6 +207,21 @@
         <button type="submit" data-i18n="settings.save">Save settings</button>
         <p class="quiet" id="settings-status" role="status"></p>
       </form>
+      <section class="card settings" data-my-prayers aria-labelledby="prayers-title">
+        <h2 id="prayers-title" tabindex="-1" data-i18n="prayers.title">My prayers</h2>
+        <p class="quiet" data-i18n="prayers.intro">Save prayer intentions of your own here and use them in any Mass plan. They stay in this browser, and in your account if you sign in.</p>
+        <p class="quiet" data-i18n="prayers.names">Please write down the names of other people, such as the sick, only if they agree.</p>
+        <ul class="prayer-list" data-prayer-list hidden></ul>
+        <form hidden>
+          <label><span data-i18n="prayers.text">Prayer</span> <textarea name="prayer" rows="3"></textarea></label>
+          <div class="actions">
+            <button type="submit" data-i18n="prayers.keep">Save</button>
+            <button class="secondary" type="button" data-prayer-cancel data-i18n="prayers.cancel">Cancel</button>
+          </div>
+        </form>
+        <button class="secondary" type="button" data-prayer-add data-i18n="prayers.add">Add a prayer</button>
+        <p class="quiet" role="status" data-prayer-status></p>
+      </section>
       <section class="card settings" aria-labelledby="share-title">
         <h2 id="share-title" data-i18n="settings.shareTitle">Share with your community</h2>
         <p class="quiet" data-i18n="settings.shareIntro">This link opens Tageswort with your calendar and language. It doesn't include your prayer progress or plans.</p>

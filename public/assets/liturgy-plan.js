@@ -1,22 +1,23 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=40";
-import { formatCitation, readingLabel } from "./citations.js?v=40";
-import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=40";
-import { icon } from "./icons.js?v=40";
-import { feedbackLink } from "./feedback.js?v=40";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=40";
-import { newsIntentions, validSource } from "./intentions.js?v=40";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=40";
-import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=40";
-import { songIndex, songProblems } from "./plan-check.js?v=40";
-import { planOutline } from "./plan-outline.js?v=40";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=40";
-import { profileLabel, profiles } from "./profiles.js?v=40";
-import { readingText } from "./reading-text.js?v=40";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=40";
-import { songLabel, songLanguages } from "./repertoire.js?v=40";
-import { loadRepertoire, readingThemes } from "./songs.js?v=40";
-import { lastEdit, modifiedKey, onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=40";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=40";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=41";
+import { formatCitation, readingLabel } from "./citations.js?v=41";
+import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=41";
+import { icon } from "./icons.js?v=41";
+import { feedbackLink } from "./feedback.js?v=41";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=41";
+import { newsIntentions, validSource } from "./intentions.js?v=41";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=41";
+import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=41";
+import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=41";
+import { songIndex, songProblems } from "./plan-check.js?v=41";
+import { planOutline } from "./plan-outline.js?v=41";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=41";
+import { profileLabel, profiles } from "./profiles.js?v=41";
+import { readingText } from "./reading-text.js?v=41";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=41";
+import { songLabel, songLanguages } from "./repertoire.js?v=41";
+import { loadRepertoire, readingThemes } from "./songs.js?v=41";
+import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=41";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=41";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -77,7 +78,58 @@ function suggestMore(label, options, apply, report) {
   return details;
 }
 
-function editField(label, entry, save, { options, multiline = false, name, report, limit, placeholder } = {}) {
+/**
+ * Under an intention: the prayers the reader saved, and a button that saves this one for other plans.
+ * Drafts by AI aren't saved as the reader's own until they are changed.
+ */
+function ownPrayers(label, entry, isDraft, apply) {
+  const status = node("p", "", "quiet");
+  status.setAttribute("role", "status");
+  const details = node("details", "", "plan-suggestions");
+  details.dataset.ownPrayers = "";
+  const summary = node("summary");
+  const list = node("ul");
+  const manage = node("a", t("prayers.manage"));
+  manage.href = "#settings/prayers";
+  details.append(summary, list, manage);
+  const keep = button(t("prayers.save"), () => {
+    const result = savePrayer(entry.text, { language });
+    update();
+    status.textContent = result === "saved" ? t("prayers.saved")
+      : ["tooLong", "full"].includes(result) ? t(`prayers.${result}`, { count: result === "full" ? prayerLimits.items : prayerLimits.text }) : "";
+    // The button is gone once the prayer is saved, so the focus goes to where the prayer is now.
+    if (keep.hidden) summary.focus();
+  }, "secondary small");
+  keep.dataset.savePrayer = "";
+  keep.setAttribute("aria-label", `${t("prayers.save")} · ${label}`);
+  function showList() {
+    list.replaceChildren(...(details.open ? savedPrayers(language) : []).map((prayer) => {
+      const item = node("li");
+      const text = node("strong", prayer.text, "own-prayer");
+      if (prayer.language) text.lang = prayer.language;
+      const choose = button(t("plan.use"), () => apply(prayer.text));
+      choose.setAttribute("aria-label", t("plan.useNamed", { name: prayer.text }));
+      item.append(text, choose);
+      return item;
+    }));
+  }
+  details.addEventListener("toggle", showList);
+  function update() {
+    const text = entry.text.trim();
+    const prayers = savedPrayers(language);
+    status.textContent = "";
+    keep.hidden = !text || isDraft(entry) || prayers.some((prayer) => prayer.text === text);
+    details.hidden = !prayers.length;
+    summary.textContent = t("prayers.choose", { count: prayers.length });
+    summary.setAttribute("aria-label", `${summary.textContent} · ${label}`);
+    if (details.open) showList();
+  }
+  update();
+  return { parts: [keep, status, details], update };
+}
+
+/** `isDraft` is for the intentions, which can be saved to the reader's own prayers. */
+function editField(label, entry, save, { options, multiline = false, name, report, limit, placeholder, isDraft } = {}) {
   const group = node("div", "", "plan-field");
   const caption = node("label", label);
   const input = node(multiline ? "textarea" : "input");
@@ -96,23 +148,27 @@ function editField(label, entry, save, { options, multiline = false, name, repor
     // An emptied field starts over; a changed prayer still comes from its report.
     if (!input.value.trim()) delete entry.source;
     origin.update();
+    own?.update();
     save();
   });
   const origin = sourceLine(entry);
+  const apply = (value, reason, source) => {
+    input.value = value;
+    entry.text = value;
+    entry.reason = reason;
+    if (source) entry.source = { ...source, draft: value };
+    else delete entry.source;
+    origin.update();
+    own?.update();
+    save();
+    input.focus();
+  };
+  const own = isDraft && ownPrayers(label, entry, isDraft, apply);
   caption.append(input);
   group.append(caption, origin.line);
-  if (options?.length) {
-    group.append(suggestMore(label, options, (value, reason, source) => {
-      input.value = value;
-      entry.text = value;
-      entry.reason = reason;
-      if (source) entry.source = { ...source, draft: value };
-      else delete entry.source;
-      origin.update();
-      save();
-      input.focus();
-    }, report));
-  }
+  if (own) group.append(...own.parts);
+  if (options?.length) group.append(suggestMore(label, options, apply, report));
+  group.showPrayers = () => own?.update();
   // Takes over what another tab or device wrote. The cursor and the selection stay where they are.
   group.takeOver = (next) => {
     for (const key of Object.keys(entry)) delete entry[key];
@@ -124,6 +180,7 @@ function editField(label, entry, save, { options, multiline = false, name, repor
       if (isActive) input.setSelectionRange(selectionStart, selectionEnd);
     }
     origin.update();
+    own?.update();
   };
   return group;
 }
@@ -752,15 +809,17 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   };
   // The usual intentions with a "−", the team's own ones, and a "+" for another or for one that was left out.
   const { intentionDrafts } = settings();
+  const everyIntention = intentionParts.flatMap((key) => suggestions.intentions[key]);
+  // A draft as Tageswort wrote it; one the team has changed is theirs.
+  const isDraft = ({ text, source }) => Boolean(text.trim()) && (text === source?.draft || everyIntention.some(([suggestion]) => suggestion === text));
   const usualIntentions = intentionParts.filter((key) => !draft.omittedIntentions.includes(key)).map((key) =>
-    removable(edit("intentions", key, t(`plan.${key}`), { options: intentionDrafts ? suggestions.intentions[key] : [], multiline: true, report: reportNews }), t(`plan.${key}`), () => {
+    removable(edit("intentions", key, t(`plan.${key}`), { options: intentionDrafts ? suggestions.intentions[key] : [], multiline: true, report: reportNews, isDraft }), t(`plan.${key}`), () => {
       draft.omittedIntentions = intentionParts.filter((part) => part === key || draft.omittedIntentions.includes(part));
       redrawAt(`[data-restore-intention="${key}"]`);
     }));
-  const everyIntention = intentionParts.flatMap((key) => suggestions.intentions[key]);
   const furtherIntentions = draft.furtherIntentions.map((item, index) => {
     const label = draft.furtherIntentions.length > 1 ? `${t("plan.furtherIntention")} ${index + 1}` : t("plan.furtherIntention");
-    const group = editField(label, item, save, { name: `furtherIntentions.${item.id}`, multiline: true, limit: furtherLimits.text, options: intentionDrafts ? everyIntention : [], report: reportNews });
+    const group = editField(label, item, save, { name: `furtherIntentions.${item.id}`, multiline: true, limit: furtherLimits.text, options: intentionDrafts ? everyIntention : [], report: reportNews, isDraft });
     fields.push((next) => group.takeOver(next.furtherIntentions[index]));
     return removable(group, label, () => {
       const text = item.text.trim();
@@ -770,8 +829,6 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
       redrawAt("[data-add-intention]");
     });
   });
-  // A draft as Tageswort wrote it; one the team has changed is theirs.
-  const isDraft = ({ text, source }) => Boolean(text.trim()) && (text === source?.draft || everyIntention.some(([suggestion]) => suggestion === text));
   const showDrafts = button(t(intentionDrafts ? "plan.removeDrafts" : "plan.suggestDrafts"), () => {
     chooseIntentionDrafts(!intentionDrafts);
     for (const key of intentionParts) {
@@ -857,6 +914,10 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   outline.follow();
   return {
     heading,
+    /** Offers the reader's own prayers as they are now. */
+    showPrayers() {
+      for (const group of [...usualIntentions, ...furtherIntentions]) group.showPrayers();
+    },
     /** Updates the fields in place, or returns false when the plan has to be drawn again. */
     takeOver(next) {
       const places = (plan) => [...plan.omittedIntentions, ...plan.furtherIntentions.map(({ id }) => id), ...plan.additions.map(({ id, place }) => `${id} ${place}`)].join();
@@ -1036,6 +1097,7 @@ export function initLiturgyPlan(section, onPlan) {
     if (context && (visitDrafts.has(key) || readLocal(key, null))) showDraft(false);
   }
   onStorageChange(({ key: changed, source }) => {
+    if (changed.startsWith(prayerPrefix)) shown?.showPrayers();
     if (changed === modifiedKey || (source !== "user" && changed.startsWith(planPrefix))) showElsewhere();
     if (source === "user" || !changed.startsWith(planPrefix)) return;
     // An edit that still waits to be saved is newer than what another tab or device wrote.

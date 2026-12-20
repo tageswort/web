@@ -158,14 +158,15 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
   .plan-outline button[aria-current] { border-color: var(--accent); color: var(--accent); font-weight: 600; }
   .outline-time { font-variant-numeric: tabular-nums; }
 }
-.plan-fields { display: grid; gap: 0.9rem; min-width: 0; }
+/* Columns that may shrink, or a long word such as a web address would make the page wider. */
+.plan-fields { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; min-width: 0; }
 .plan-fields h4, .plan-fields p, .plan-fields .actions { margin: 0; }
 .plan-fields textarea { width: 100%; resize: vertical; }
 /* Boxes grow with their text where the browser can do that. */
 .plan-fields textarea:not([readonly]) { field-sizing: content; min-height: 4.2rem; }
 .plan-fields form { margin-top: 0.75rem; }
 .plan-fields form button { justify-self: start; }
-.plan-field { display: grid; gap: 0.4rem; }
+.plan-field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
 .novena-list { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.75rem; }
 .novena-list li { padding: 0.9rem 1rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--card); }
 .novena-list a { font-weight: 600; }
@@ -214,6 +215,15 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 .plan-check h4, .plan-check ul, .plan-check p { margin: 0; }
 .plan-check ul { padding-left: 1.2rem; }
 .plan-themes { color: var(--accent); font-size: 0.9rem; }
+.plan-field p:empty { display: none; }
+button.small { justify-self: start; min-height: 2rem; padding-block: 0.2rem; font-size: 0.9rem; }
+.own-prayer { white-space: pre-line; overflow-wrap: anywhere; }
+.plan-suggestions li .own-prayer { display: block; }
+.prayer-list { list-style: none; width: 100%; margin: 0; padding: 0; }
+.prayer-list li { padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.prayer-list .actions { margin-top: 0.5rem; }
+.settings [data-prayer-list] form, .settings > form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; width: 100%; }
+.settings form textarea { width: 100%; resize: vertical; field-sizing: content; min-height: 5rem; }
 .plan-suggestions summary { width: fit-content; color: var(--accent); cursor: pointer; }
 .plan-suggestions ul { margin: 0.5rem 0; padding-inline-start: 1.4rem; }
 .plan-suggestions li { margin-block: 0.5rem; }

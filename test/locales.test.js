@@ -69,7 +69,7 @@ test("the page text matches the English locale", () => {
 test("the code only asks for text that exists", () => {
   for (const name of readdirSync(assets).filter((name) => name.endsWith(".js"))) {
     const source = readFileSync(new URL(name, assets), "utf8");
-    for (const [, key] of source.matchAll(/["'`]((?:nav|home|field|footer|celebration|liturgy|readings|scope|calendar|novena|rosary|settings|account|plan)\.[a-zA-Z]+)["'`]/g)) {
+    for (const [, key] of source.matchAll(/["'`]((?:nav|home|field|footer|celebration|liturgy|readings|scope|calendar|novena|rosary|settings|account|plan|prayers)\.[a-zA-Z]+)["'`]/g)) {
       assert.ok(Object.hasOwn(english.ui, key), `${name}: ${key}`);
     }
   }

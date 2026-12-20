@@ -13,9 +13,11 @@ python3 -m http.server 8815 --bind 127.0.0.1 --directory public
 
 Each calendar and each language has its own file, so a reader downloads the ones in use. Run `npm test` for the checks. They need Node 22 or later and no packages.
 
-The site uses the time zone and browser locale to suggest a calendar, and the browser language to choose the text. Settings overrides both. `?lang=de` opens the site in a given language. Calendar, language, appearance, rosary position, novena progress, and liturgy plans use browser storage. A chosen date stands in the address, as in `#readings/2026-12-25` or `#liturgy/2027-01-03`; without one, the views follow the day and the coming Sunday. A Sunday can have several Masses: each further one starts as a copy of the open plan without its ministers and notes, and is saved and synced on its own. On a solemnity whose Masses have different readings, such as Pentecost with its vigil Mass, each plan says which Mass it is for.
+The site uses the time zone and browser locale to suggest a calendar, and the browser language to choose the text. Settings overrides both. `?lang=de` opens the site in a given language. Calendar, language, appearance, rosary position, novena progress, liturgy plans, and the reader's own prayers use browser storage. A chosen date stands in the address, as in `#readings/2026-12-25` or `#liturgy/2027-01-03`; without one, the views follow the day and the coming Sunday. A Sunday can have several Masses: each further one starts as a copy of the open plan without its ministers and notes, and is saved and synced on its own. On a solemnity whose Masses have different readings, such as Pentecost with its vigil Mass, each plan says which Mass it is for.
 
 The Liturgy Helper covers the usual Eucharist only. Whatever a community adds to it, such as the Stations of the Cross, another prayer, or an event, goes into items of free text with a place in the celebration (`additions.js`). A timeline (`timeline.js`) can be switched on: it counts from the beginning of the Mass with minutes that can be changed.
+
+Readers can save up to 100 prayers of their own (`my-prayers.js`), from an intention in a plan or in Settings, and use them in any plan. Each one is a document of its own, so devices that sync don't overwrite each other's prayers. An AI draft can be saved only after someone has changed it.
 
 ## Languages and calendars
 
@@ -54,7 +56,7 @@ The browser can draft the Mass of a Sunday or a solemnity with bundled readings.
 
 ## Accounts
 
-Accounts are optional and off by default. With an account, settings, prayer progress, and liturgy plans follow the reader to other devices. The site stays static: the browser talks directly to a [Supabase](https://supabase.com) project, which handles sign-in with Google, Apple, Microsoft, GitHub, or Facebook. The web server never receives passwords, tokens, or synced data. The browser keeps the session.
+Accounts are optional and off by default. With an account, settings, prayer progress, liturgy plans, and the reader's own prayers follow the reader to other devices. The site stays static: the browser talks directly to a [Supabase](https://supabase.com) project, which handles sign-in with Google, Apple, Microsoft, GitHub, or Facebook. The web server never receives passwords, tokens, or synced data. The browser keeps the session.
 
 [Turn on sign-in with Supabase](docs/supabase-setup.md) explains the setup step by step. In short:
 
@@ -64,7 +66,17 @@ Accounts are optional and off by default. With an account, settings, prayer prog
 
 The publishable key is meant for browsers. The site refuses a secret key. Use of a prayer site reveals religious belief, so keep the notices in `public/privacy`, `public/terms`, and their German versions in `public/datenschutz` and `public/nutzungsbedingungen` up to date. Readers can delete their account and its data in Settings.
 
-An account can hold 500 documents and 1 MB in total, so a few accounts can't fill the database for everyone. Sync keeps the version of each document that was edited last. Signing out removes prayer progress and plans from the browser once they are saved to the account.
+An account can hold 500 documents and 1 MB in total, so a few accounts can't fill the database for everyone. Sync keeps the version of each document that was edited last. Signing out removes prayer progress, plans, and saved prayers from the browser once they are saved to the account.
+
+## Planned: parish accounts
+
+A later release will add multi-tenant parish accounts, so that a team can share its own prayers:
+
+- **One space for each parish.** Row level security separates the parishes, and only the members of a parish can read or change its prayers.
+- **On request and verified.** The request is checked with the parish office. The check says who uses the account, not that anyone approved the prayers.
+- **Free within a limit,** such as 1 MB for each parish, which is room for more than a thousand prayers.
+
+Still open are the roles in a team, how members are invited and removed, and the rules for names and for texts under copyright. The notices on privacy and the terms have to cover all of that first. Parishes that would like to take part can write to admin@tageswort.com.
 
 ## Publishing
 

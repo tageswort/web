@@ -2,7 +2,7 @@
  * An optional timeline of a plan. The Mass begins at the time the team gives: what comes before
  * it counts back from there, and everything else follows. The minutes are only estimates.
  */
-import { additionPlaces } from "./additions.js?v=40";
+import { additionPlaces } from "./additions.js?v=41";
 
 /** The parts of the Mass with starting values that add up to about an hour. */
 export const usualMinutes = { introductory: 7, word: 22, faithful: 4, eucharist: 22, concluding: 5 };

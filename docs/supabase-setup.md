@@ -2,7 +2,7 @@
 
 This guide assumes you have never used Supabase or Google Cloud. You need a Google account and a password manager.
 
-Supabase is a hosted service that handles two jobs for Tageswort: it lets readers sign in with Google, and it stores their settings, prayer progress, and liturgy plans. Your Mac keeps serving the website and never sees any of that data.
+Supabase is a hosted service that handles two jobs for Tageswort: it lets readers sign in with Google, and it stores their settings, prayer progress, liturgy plans, and saved prayers. Your Mac keeps serving the website and never sees any of that data.
 
 **Cost:** the Free plan costs $0 a month. It covers 50,000 readers a month, 500 MB of data, and social sign-in. Google sign-in is also free. A free project is paused after about a week with very little activity. You get an email first, and you can resume it from the dashboard.
 
