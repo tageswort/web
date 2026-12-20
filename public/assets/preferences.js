@@ -1,8 +1,9 @@
-import { bibleEditions, editionChoices } from "./bible-text.js?v=42";
-import { chooseLanguage, language, languageCode, languages, t } from "./i18n.js?v=42";
-import { browserProfile, profileLabel, profiles } from "./profiles.js?v=42";
-import { hostedLists } from "./songs.js?v=42";
-import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=42";
+import { bibleEditions, editionChoices } from "./bible-text.js?v=43";
+import { chooseLanguage, language, languageCode, languages, t } from "./i18n.js?v=43";
+import { afterWriting } from "./prayer-settings.js?v=43";
+import { browserProfile, profileLabel, profiles } from "./profiles.js?v=43";
+import { hostedLists } from "./songs.js?v=43";
+import { onStorageChange, readLocal, settingsKey, writeLocal } from "./storage.js?v=43";
 
 let visitSettings;
 
@@ -151,7 +152,8 @@ export function initSettings(onChange) {
     const next = ownSettings();
     show(next);
     onChange(next);
-    openPage(next, true);
+    // Another language loads the page again, which waits for a prayer someone is writing.
+    afterWriting(() => openPage(ownSettings(), true));
   });
 }
 

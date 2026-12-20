@@ -1,6 +1,6 @@
-import { language, t } from "./i18n.js?v=42";
-import { prayerLimits, removePrayer, savedPrayers, savePrayer } from "./my-prayers.js?v=42";
-import { onStorageChange, prayerPrefix } from "./storage.js?v=42";
+import { language, t } from "./i18n.js?v=43";
+import { prayerLimits, removePrayer, savedPrayers, savePrayer } from "./my-prayers.js?v=43";
+import { onStorageChange, prayerPrefix } from "./storage.js?v=43";
 
 function button(text, action, className = "secondary") {
   const control = document.createElement("button");
@@ -11,6 +11,36 @@ function button(text, action, className = "secondary") {
   return control;
 }
 
+// What is typed but not saved yet, so that it survives when the page loads again, as for another language.
+const unfinishedKey = "tageswort.prayer-form";
+
+function readUnfinished() {
+  try {
+    const { text, opened } = JSON.parse(sessionStorage.getItem(unfinishedKey)) ?? {};
+    return typeof text === "string" ? { text, opened: typeof opened?.key === "string" ? opened : null } : null;
+  } catch {
+    return null;
+  }
+}
+
+function keepUnfinished(value) {
+  try {
+    if (value) sessionStorage.setItem(unfinishedKey, JSON.stringify(value));
+    else sessionStorage.removeItem(unfinishedKey);
+  } catch {
+    // Without session storage the text stays on this page only.
+  }
+}
+
+let isWriting = () => false;
+let postponed;
+
+/** Runs an action that would interrupt someone who is writing a prayer, once they have saved or cancelled it. */
+export function afterWriting(action) {
+  if (isWriting()) postponed = action;
+  else action();
+}
+
 /** The reader's own prayers in Settings, to add, change, and remove. */
 export function initPrayerSettings(section) {
   const list = section.querySelector("[data-prayer-list]");
@@ -18,32 +48,44 @@ export function initPrayerSettings(section) {
   const add = section.querySelector("[data-prayer-add]");
   const form = section.querySelector("form");
   const field = form.elements.prayer;
-  // The key of the prayer in the form, or "" for a new one; undefined while the form is closed.
-  let editing;
+  let isOpen = false;
+  // The prayer in the form as it was when it was opened, or null for a new one.
+  let opened = null;
 
   const itemOf = (key) => [...list.children].find((item) => item.dataset.prayer === key);
+  const hasChanges = () => field.value.trim() !== (opened?.text ?? "");
+  isWriting = () => isOpen && hasChanges();
 
-  function open(key = "", text = "") {
-    close();
-    editing = key;
+  /** Opens the form in place of the prayer, or below the list. The other buttons wait, so that no text is replaced. */
+  function open(prayer = null, text = prayer?.text ?? "") {
+    isOpen = true;
+    opened = prayer;
     field.value = text;
-    itemOf(key)?.replaceChildren(form);
+    itemOf(prayer?.key)?.replaceChildren(form);
+    for (const control of list.querySelectorAll("li > .actions button")) control.disabled = true;
     form.hidden = false;
-    add.hidden = !key;
+    add.hidden = true;
     status.textContent = "";
-    field.focus();
   }
 
+  /** Goes back to the prayer that was open, or to the button for another one. */
   function close() {
-    editing = undefined;
+    const key = opened?.key;
+    isOpen = false;
+    opened = null;
+    keepUnfinished(null);
     form.hidden = true;
     list.after(form);
     show();
+    (itemOf(key)?.querySelector("button") ?? add).focus();
+    const action = postponed;
+    postponed = undefined;
+    action?.();
   }
 
   function show() {
     // Drawing the list again would move the form and lose the place someone is typing in.
-    if (editing !== undefined) return;
+    if (isOpen) return;
     add.hidden = false;
     list.replaceChildren(...savedPrayers(language).map((prayer) => {
       const item = document.createElement("li");
@@ -55,11 +97,14 @@ export function initPrayerSettings(section) {
       const actions = document.createElement("div");
       actions.className = "actions";
       const name = prayer.text.slice(0, 60);
-      const edit = button(t("prayers.edit"), () => open(prayer.key, prayer.text));
+      const edit = button(t("prayers.edit"), () => {
+        open(prayer);
+        field.focus();
+      });
       const remove = button(t("plan.removeItem"), () => {
         if (!confirm(t("plan.removeItemConfirm", { title: name }))) return;
         status.textContent = "";
-        removePrayer(prayer.key);
+        removePrayer(prayer);
         show();
         add.focus();
       });
@@ -72,24 +117,22 @@ export function initPrayerSettings(section) {
     list.hidden = !list.children.length;
   }
 
-  /** Goes back to the prayer that was changed, or to the button for another one. */
-  function leave(key) {
-    close();
-    (itemOf(key)?.querySelector("button") ?? add).focus();
-  }
-
-  add.addEventListener("click", () => open());
+  add.addEventListener("click", () => {
+    open();
+    field.focus();
+  });
+  field.addEventListener("input", () => keepUnfinished(hasChanges() ? { text: field.value, opened } : null));
   form.querySelector("[data-prayer-cancel]").addEventListener("click", () => {
     status.textContent = "";
-    leave(editing);
+    close();
   });
   form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const result = savePrayer(field.value, { language, key: editing || undefined });
-    if (["saved", "waiting"].includes(result)) {
-      leave(editing);
+    const result = savePrayer(field.value, { language, opened });
+    if (["saved", "separate", "waiting"].includes(result)) {
       // While the browser refuses to store it, the notice at the bottom of the page says so.
-      status.textContent = result === "saved" ? t("prayers.kept") : "";
+      status.textContent = result === "waiting" ? "" : t(result === "saved" ? "prayers.kept" : "prayers.separate");
+      close();
       return;
     }
     status.textContent = result === "empty" ? "" : t(`prayers.${result}`, { count: result === "full" ? prayerLimits.items : prayerLimits.text });
@@ -99,4 +142,6 @@ export function initPrayerSettings(section) {
     if (key.startsWith(prayerPrefix)) show();
   });
   show();
+  const unfinished = readUnfinished();
+  if (unfinished) open(unfinished.opened, unfinished.text);
 }

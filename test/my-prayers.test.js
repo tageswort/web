@@ -36,21 +36,54 @@ test("a prayer that can't be saved says why", () => {
 test("a changed prayer keeps its place, language, and key", () => {
   savePrayer("For our choir.", { language: "id", now: 1000 });
   savePrayer("For those who travel.", { language: "en", now: 2000 });
-  const { key } = savedPrayers("id")[0];
-  assert.equal(savePrayer("For our choir and organist.", { language: "en", key, now: 5000 }), "saved");
-  assert.equal(savePrayer("For our choir and organist.", { language: "en", key }), "saved", "unchanged is fine, too");
-  assert.deepEqual(savedPrayers("en")[1], { key, text: "For our choir and organist.", language: "id", added: new Date(1000).toISOString() });
+  const [opened] = savedPrayers("id");
+  assert.equal(savePrayer("For our choir and organist.", { language: "en", opened, now: 5000 }), "saved");
+  const [, changed] = savedPrayers("en");
+  assert.deepEqual(changed, { key: opened.key, text: "For our choir and organist.", language: "id", added: new Date(1000).toISOString() });
+  assert.equal(savePrayer(changed.text, { language: "en", opened: changed }), "saved", "unchanged is fine, too");
 });
 
-test("a removed prayer leaves only a mark, which syncs and makes room again", () => {
+test("a prayer changed or removed elsewhere while it is open here isn't replaced", () => {
+  savePrayer("For our choir.", { language: "id", now: 1000 });
+  const [opened] = savedPrayers("id");
+  savePrayer("For our choir and its conductor.", { language: "id", opened });
+  assert.equal(savePrayer("For our choir and organist.", { language: "en", opened, now: 2000 }), "separate");
+  assert.deepEqual(savedPrayers("id").map(({ text, language }) => [text, language]),
+    [["For our choir and organist.", "id"], ["For our choir and its conductor.", "id"]]);
+
+  const [removed] = savedPrayers("id");
+  removePrayer(removed);
+  assert.equal(savePrayer("For our choir at Easter.", { language: "en", opened: removed, now: 3000 }), "separate");
+  assert.deepEqual(syncedDocuments().get(removed.key).value.text, undefined, "the removed one stays removed");
+});
+
+test("a key that belongs to another prayer by now is left alone", () => {
+  const key = `${prayerPrefix}a`;
+  const opened = { key, text: "Old", language: "en", added: "2026-01-01T00:00:00.000Z" };
+  localStorage.setItem(key, JSON.stringify({ ...opened, key: undefined, text: "Another prayer", added: "2026-12-20T00:00:00.000Z" }));
+  assert.equal(savePrayer("Old, changed", { language: "en", opened }), "separate");
+  removePrayer(opened);
+  assert.deepEqual(texts().sort(), ["Another prayer", "Old, changed"]);
+});
+
+test("a removed prayer leaves only a mark, which syncs and gives way late", () => {
   for (let index = 0; index < prayerLimits.items; index++) assert.equal(savePrayer(`Prayer ${index}`, { language: "en", now: 1000 + index }), "saved");
   assert.equal(savePrayer("One more", { language: "en" }), "full");
-  const { key } = savedPrayers("en").at(-1);
-  removePrayer(key);
+  const first = savedPrayers("en").at(-1);
+  removePrayer(first, 5000);
   assert.equal(texts().length, prayerLimits.items - 1);
-  assert.deepEqual(syncedDocuments().get(key).value, { removed: true });
-  assert.equal(savePrayer("One more", { language: "en" }), "saved");
-  assert.equal([...syncedDocuments().keys()].filter((name) => name.startsWith(prayerPrefix)).length, prayerLimits.items);
+  assert.deepEqual(syncedDocuments().get(first.key).value, { removed: new Date(5000).toISOString() });
+  assert.equal(savePrayer("One more", { language: "en", now: 6000 }), "saved");
+  assert.ok(syncedDocuments().get(first.key).value.removed, "its key isn't used again at once");
+
+  // After a hundred removals the oldest mark gives way, so the documents never fill the account.
+  for (let index = 0; index < 150; index++) {
+    removePrayer(savedPrayers("en").at(-1), 10000 + index);
+    assert.equal(savePrayer(`Next ${index}`, { language: "en", now: 20000 + index }), "saved");
+  }
+  assert.equal(syncedDocuments().size, prayerLimits.items * 2);
+  assert.equal(texts().length, prayerLimits.items);
+  assert.ok(syncedDocuments().get(first.key).value.text, "the oldest mark");
 });
 
 test("the account accepts every key, and all prayers together stay well below its limits", () => {

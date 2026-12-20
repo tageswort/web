@@ -172,6 +172,7 @@ export default {
     "prayers.edit": "Bearbeiten",
     "prayers.keep": "Speichern",
     "prayers.kept": "Gebet gespeichert.",
+    "prayers.separate": "Dieses Gebet wurde inzwischen an anderer Stelle geändert oder entfernt. Ihr Text ist als eigenes Gebet gespeichert.",
     "prayers.cancel": "Abbrechen",
     "account.title": "Tageswort auf Ihren anderen Geräten",
     "account.intro": "Melden Sie sich an, um Einstellungen, Gebetsfortschritt, Gottesdienstentwürfe und gespeicherte Gebete abzugleichen. Die Daten liegen mit Ihrem Konto bei {host} und lassen erkennen, dass Sie eine Gebetsseite nutzen. Tageswort erfährt Ihr Passwort nie, und Sie können die Seite weiterhin ohne Konto nutzen.",

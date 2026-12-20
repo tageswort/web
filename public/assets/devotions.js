@@ -1,8 +1,8 @@
-import { dateKey } from "./calendar.js?v=42";
-import { language, locale, t } from "./i18n.js?v=42";
-import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=42";
-import { settings } from "./preferences.js?v=42";
-import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=42";
+import { dateKey } from "./calendar.js?v=43";
+import { language, locale, t } from "./i18n.js?v=43";
+import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=43";
+import { settings } from "./preferences.js?v=43";
+import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=43";
 
 const { mysteries, prayers } = locale;
 const byId = (id) => document.getElementById(id);

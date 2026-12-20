@@ -159,6 +159,7 @@ export default {
     "prayers.edit": "Edit",
     "prayers.keep": "Save",
     "prayers.kept": "Prayer saved.",
+    "prayers.separate": "This prayer was changed or removed somewhere else in the meantime. Your text is saved as a separate prayer.",
     "prayers.cancel": "Cancel",
     "account.title": "Use Tageswort on your other devices",
     "account.intro": "Sign in to sync your settings, prayer progress, liturgy plans, and saved prayers. They are stored with your account at {host} and reveal that you use a prayer site. Tageswort never sees your password, and you can keep using it without an account.",

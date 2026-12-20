@@ -1,23 +1,23 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=42";
-import { formatCitation, readingLabel } from "./citations.js?v=42";
-import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=42";
-import { icon } from "./icons.js?v=42";
-import { feedbackLink } from "./feedback.js?v=42";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=42";
-import { newsIntentions, validSource } from "./intentions.js?v=42";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=42";
-import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=42";
-import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=42";
-import { songIndex, songProblems } from "./plan-check.js?v=42";
-import { planOutline } from "./plan-outline.js?v=42";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=42";
-import { profileLabel, profiles } from "./profiles.js?v=42";
-import { readingText } from "./reading-text.js?v=42";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=42";
-import { songLabel, songLanguages } from "./repertoire.js?v=42";
-import { loadRepertoire, readingThemes } from "./songs.js?v=42";
-import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=42";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=42";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=43";
+import { formatCitation, readingLabel } from "./citations.js?v=43";
+import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=43";
+import { icon } from "./icons.js?v=43";
+import { feedbackLink } from "./feedback.js?v=43";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=43";
+import { newsIntentions, validSource } from "./intentions.js?v=43";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=43";
+import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=43";
+import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=43";
+import { songIndex, songProblems } from "./plan-check.js?v=43";
+import { planOutline } from "./plan-outline.js?v=43";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=43";
+import { profileLabel, profiles } from "./profiles.js?v=43";
+import { readingText } from "./reading-text.js?v=43";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=43";
+import { songLabel, songLanguages } from "./repertoire.js?v=43";
+import { loadRepertoire, readingThemes } from "./songs.js?v=43";
+import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=43";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=43";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -810,8 +810,9 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   // The usual intentions with a "−", the team's own ones, and a "+" for another or for one that was left out.
   const { intentionDrafts } = settings();
   const everyIntention = intentionParts.flatMap((key) => suggestions.intentions[key]);
-  // A draft as Tageswort wrote it; one the team has changed is theirs.
-  const isDraft = ({ text, source }) => Boolean(text.trim()) && (text === source?.draft || everyIntention.some(([suggestion]) => suggestion === text));
+  // A draft as Tageswort wrote it; one the team has changed is theirs. Other spaces or lines are no change.
+  const plain = (text) => text.trim().replace(/\s+/g, " ");
+  const isDraft = ({ text, source }) => Boolean(text.trim()) && [source?.draft ?? "", ...everyIntention.map(([suggestion]) => suggestion)].some((suggestion) => plain(suggestion) === plain(text));
   const usualIntentions = intentionParts.filter((key) => !draft.omittedIntentions.includes(key)).map((key) =>
     removable(edit("intentions", key, t(`plan.${key}`), { options: intentionDrafts ? suggestions.intentions[key] : [], multiline: true, report: reportNews, isDraft }), t(`plan.${key}`), () => {
       draft.omittedIntentions = intentionParts.filter((part) => part === key || draft.omittedIntentions.includes(part));
@@ -823,8 +824,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     fields.push((next) => group.takeOver(next.furtherIntentions[index]));
     return removable(group, label, () => {
       const text = item.text.trim();
-      const isOwn = text && !everyIntention.some(([suggestion]) => suggestion === text);
-      if (isOwn && !confirm(t("plan.removeItemConfirm", { title: text.slice(0, 60) }))) return;
+      if (text && !isDraft(item) && !confirm(t("plan.removeItemConfirm", { title: text.slice(0, 60) }))) return;
       draft.furtherIntentions.splice(index, 1);
       redrawAt("[data-add-intention]");
     });

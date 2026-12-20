@@ -172,6 +172,7 @@ export default {
     "prayers.edit": "Editar",
     "prayers.keep": "Salvar",
     "prayers.kept": "Oração salva.",
+    "prayers.separate": "Enquanto isso, esta oração foi alterada ou removida em outro lugar. O seu texto foi salvo como uma oração separada.",
     "prayers.cancel": "Cancelar",
     "account.title": "Tageswort nos seus outros dispositivos",
     "account.intro": "Entre para sincronizar as configurações, o progresso de oração, os planos litúrgicos e as orações salvas. Eles ficam guardados com a sua conta em {host} e revelam que você usa um site de oração. O Tageswort nunca vê a sua senha, e você pode continuar usando o site sem conta.",

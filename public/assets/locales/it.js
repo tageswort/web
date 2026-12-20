@@ -172,6 +172,7 @@ export default {
     "prayers.edit": "Modifica",
     "prayers.keep": "Salva",
     "prayers.kept": "Preghiera salvata.",
+    "prayers.separate": "Nel frattempo questa preghiera è stata modificata o rimossa altrove. Il tuo testo è salvato come preghiera a parte.",
     "prayers.cancel": "Annulla",
     "account.title": "Tageswort sugli altri tuoi dispositivi",
     "account.intro": "Accedi per sincronizzare impostazioni, progressi nella preghiera, bozze liturgiche e preghiere salvate. I dati sono conservati con il tuo account presso {host} e rivelano che usi un sito di preghiera. Tageswort non vede mai la tua password e puoi continuare a usarlo senza account.",

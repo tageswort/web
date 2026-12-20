@@ -172,6 +172,7 @@ export default {
     "prayers.edit": "Modifier",
     "prayers.keep": "Enregistrer",
     "prayers.kept": "Prière enregistrée.",
+    "prayers.separate": "Cette prière a été modifiée ou retirée ailleurs entre-temps. Votre texte est enregistré comme une prière à part.",
     "prayers.cancel": "Annuler",
     "account.title": "Tageswort sur vos autres appareils",
     "account.intro": "Connectez-vous pour synchroniser vos réglages, votre progression dans la prière, vos projets de messe et vos prières enregistrées. Ces données sont conservées avec votre compte chez {host} et révèlent que vous utilisez un site de prière. Tageswort ne voit jamais votre mot de passe, et vous pouvez continuer sans compte.",

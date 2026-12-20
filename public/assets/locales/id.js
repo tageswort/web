@@ -161,6 +161,7 @@ export default {
     "prayers.edit": "Ubah",
     "prayers.keep": "Simpan",
     "prayers.kept": "Doa tersimpan.",
+    "prayers.separate": "Sementara itu, doa ini sudah diubah atau dihapus di tempat lain. Teks Anda disimpan sebagai doa tersendiri.",
     "prayers.cancel": "Batal",
     "account.title": "Tageswort di perangkat Anda yang lain",
     "account.intro": "Masuklah untuk menyelaraskan pengaturan, kemajuan doa, rancangan liturgi, dan doa yang Anda simpan. Data itu disimpan bersama akun Anda di {host} dan menunjukkan bahwa Anda memakai situs doa. Tageswort tidak pernah melihat kata sandi Anda, dan Anda tetap dapat memakainya tanpa akun.",

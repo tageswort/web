@@ -172,6 +172,7 @@ export default {
     "prayers.edit": "Bewerken",
     "prayers.keep": "Bewaren",
     "prayers.kept": "Gebed bewaard.",
+    "prayers.separate": "Dit gebed is intussen ergens anders gewijzigd of verwijderd. Uw tekst is als apart gebed bewaard.",
     "prayers.cancel": "Annuleren",
     "account.title": "Tageswort op uw andere apparaten",
     "account.intro": "Meld u aan om instellingen, gebedsvoortgang, liturgieplannen en bewaarde gebeden te synchroniseren. Ze worden met uw account bewaard bij {host} en laten zien dat u een gebedssite gebruikt. Tageswort ziet uw wachtwoord nooit en u kunt de site zonder account blijven gebruiken.",

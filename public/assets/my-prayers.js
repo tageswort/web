@@ -2,12 +2,12 @@
  * Prayers the reader saves to use in any plan. Each is a document of its own, so that one saved
  * on a phone doesn't replace another saved on a computer.
  */
-import { prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=42";
+import { prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=43";
 
 export const prayerLimits = { items: 100, text: 600 };
 
-/** A removed prayer stays as a mark without its text, so that other devices remove it too. */
-const removedPrayer = { removed: true };
+// Marks of removed prayers stay for other devices. The oldest give way once there are this many documents.
+const documentLimit = 200;
 
 function prayerKeys() {
   let stored = [];
@@ -33,28 +33,40 @@ export function savedPrayers(language) {
   }).sort((a, b) => isOther(a) - isOther(b) || b.added.localeCompare(a.added));
 }
 
-/** A key for another prayer, or undefined when there is no room. Marks of removed prayers count and are used again last. */
+/** A key for another prayer, or undefined when there is no room. */
 function freeKey(now, random) {
   const keys = prayerKeys();
-  if (keys.length >= prayerLimits.items) return keys.find((key) => readLocal(key, null)?.removed);
+  const marks = keys.map((key) => ({ key, removed: readLocal(key, null)?.removed })).filter(({ removed }) => removed);
+  // The first marks had no time.
+  const time = ({ removed }) => (typeof removed === "string" ? removed : "");
+  if (keys.length - marks.length >= prayerLimits.items) return undefined;
+  if (keys.length >= documentLimit) return marks.sort((a, b) => time(a).localeCompare(time(b)))[0].key;
   return `${prayerPrefix}${now.toString(36)}${Math.floor(random * 46656).toString(36).padStart(3, "0")}`;
 }
 
 /**
- * Saves a new prayer, or the new text of the one under `key`. Returns "saved", "waiting" when the
- * browser refuses to store it for now, or why it can't be saved: "empty", "tooLong", "known", "full".
+ * Saves a new prayer, or the new text of the one `opened` from the list. Returns "saved", "waiting"
+ * when the browser refuses to store it for now, or why it can't be saved: "empty", "tooLong",
+ * "known", "full". Another tab or device can change or remove a prayer while it is open here. Then
+ * nothing is replaced: the text becomes a prayer of its own, which returns "separate".
  */
-export function savePrayer(text, { language, key, now = Date.now(), random = Math.random() }) {
+export function savePrayer(text, { language, opened, now = Date.now(), random = Math.random() }) {
   const written = text.trim();
   if (!written) return "empty";
   if (written.length > prayerLimits.text) return "tooLong";
-  if (savedPrayers(language).some((prayer) => prayer.text === written && prayer.key !== key)) return "known";
-  const target = key ?? freeKey(now, random);
-  if (!target) return "full";
-  const previous = key && savedPrayers(language).find((prayer) => prayer.key === key);
-  return writeLocal(target, { text: written, language: previous?.language || language, added: previous?.added || new Date(now).toISOString() }) ? "saved" : "waiting";
+  const prayers = savedPrayers(language);
+  // A key can belong to another prayer by now, which was added at another time.
+  const current = opened && prayers.find(({ key, added, text: saved }) => key === opened.key && added === opened.added && saved === opened.text);
+  if (prayers.some((prayer) => prayer.text === written && prayer !== current)) return "known";
+  const key = current?.key ?? freeKey(now, random);
+  if (!key) return "full";
+  const value = { text: written, language: opened?.language || language, added: current?.added || new Date(now).toISOString() };
+  if (!writeLocal(key, value)) return "waiting";
+  return opened && !current ? "separate" : "saved";
 }
 
-export function removePrayer(key) {
-  return writeLocal(key, removedPrayer);
+/** Removes a prayer, unless its key belongs to another one by now. Other devices learn of it by a mark without the text. */
+export function removePrayer({ key, added }, now = Date.now()) {
+  if (!savedPrayers().some((prayer) => prayer.key === key && prayer.added === added)) return;
+  writeLocal(key, { removed: new Date(now).toISOString() });
 }

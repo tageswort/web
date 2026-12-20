@@ -162,6 +162,7 @@ export default {
     "prayers.edit": "I-edit",
     "prayers.keep": "I-save",
     "prayers.kept": "Na-save ang panalangin.",
+    "prayers.separate": "Samantala, nabago o naalis sa ibang lugar ang panalanging ito. Na-save ang inyong isinulat bilang hiwalay na panalangin.",
     "prayers.cancel": "Kanselahin",
     "account.title": "Gamitin ang Tageswort sa iba pa ninyong device",
     "account.intro": "Mag-sign in para ma-sync ang inyong mga setting, pag-usad ng panalangin, mga plano ng Misa, at mga na-save na panalangin. Nakatago ang mga ito kasama ng inyong account sa {host} at ipinakikitang gumagamit kayo ng isang website sa panalangin. Hindi kailanman nakikita ng Tageswort ang inyong password, at maaari pa rin ninyo itong gamitin nang walang account.",
