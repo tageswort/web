@@ -1,5 +1,5 @@
-import { language } from "./i18n.js?v=36";
-import { validateRepertoire } from "./repertoire.js?v=36";
+import { language } from "./i18n.js?v=37";
+import { validateRepertoire } from "./repertoire.js?v=37";
 
 const downloads = new Map();
 

@@ -230,7 +230,11 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 /* The picture of where AI takes part: one column per path, below each other on a phone. */
 .ai-map { width: min(calc(100vw - 2.5rem), 62rem); margin: 1.6rem 0 1.6rem 50%; transform: translateX(-50%); }
 .ai-map h3 { font-size: 1.1rem; }
-.ai-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.6rem 1.2rem; }
+.ai-lanes summary { cursor: pointer; }
+.ai-lanes summary h3 { display: inline; }
+.document details.more { margin-top: 1rem; }
+.document details.more summary { cursor: pointer; color: var(--accent); }
+.ai-lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); align-items: start; gap: 1.2rem; }
 .ai-lanes ol { margin: 0.8rem 0 0; padding: 0; list-style: none; }
 .ai-lanes li { padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--paper); font-size: 0.92rem; line-height: 1.45; }
 .ai-lanes li + li { position: relative; margin-top: 1.7rem; }

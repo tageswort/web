@@ -8,7 +8,8 @@
   <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/assets/site.css?v=36">
+  <link rel="stylesheet" href="/assets/site.css?v=37">
+  <script type="module" src="/assets/about.js?v=37"></script>
 </head>
 <body>
   <header class="site-header">
@@ -19,18 +20,16 @@
   <main class="document">
     <h1>About Tageswort</h1>
     <p>Tageswort began with a small wish of my own: a daily Bible verse that fits the day, and novenas I can pray on my phone.</p>
-    <p>The Liturgy Helper came from some honest self-reflection. There were times I felt too distracted or hesitant to be as active in my local church community as I wanted to be, so one day I decided to at least put my skills and knowledge to work building something useful for parishes and believers worldwide. Step by step, a multilingual helper for planning Sunday Mass grew out of that.</p>
-    <p>Tageswort is still a personal, independent project, built as a humble contribution to the global Church.</p>
-    <p>Everything here, from the calendar of daily Mass readings and the Rosary to the Liturgy Helper and the AI-assisted daily verse, is offered completely free, without ads or subscriptions.</p>
-    <p>This project is 100% a labor of love, not a commercial venture. If you have any suggestions, feedback, or feature requests, or if Tageswort has been helpful for your personal prayer or parish planning and you ever wish to help cover server and AI costs, please feel free to email me at <!--email_off--><a href="mailto:admin@tageswort.com">admin@tageswort.com</a><!--/email_off-->. Otherwise, your prayers and sharing it with others are more than enough.</p>
+    <p>The Liturgy Helper came from some honest self-reflection. There were times I felt too distracted or hesitant to be as active in my local church community as I wanted to be, so one day I decided to at least put my skills and knowledge to work building something useful for parishes and believers worldwide. Step by step, a multilingual helper for planning Mass grew out of that.</p>
+    <p>Tageswort is a personal, independent project, and completely free, without ads or subscriptions. <strong>No Church authority has reviewed or approved it.</strong> Your priest, your parish lectionary, and the rules of your diocese come first. Please read every suggestion before you use it at Mass.</p>
     <p>Juniarto Saputra, Auckland</p>
 
     <h2 id="ai">Where AI helps, and where it doesn’t</h2>
-    <p>AI helps me prepare this site. It doesn’t pray, and it doesn’t teach the faith. No prayer written with AI is in a Mass plan unless someone asks for it. This picture shows where an AI model takes part.</p>
+    <p>AI helps me prepare this site. It doesn’t pray, and it doesn’t teach the faith. No prayer written with AI is in a Mass plan unless someone asks for it. Tageswort then remembers that choice for new plans until you remove the suggestions.</p>
     <figure class="ai-map">
       <div class="ai-lanes">
-        <section aria-labelledby="ai-news">
-          <h3 id="ai-news">Prayer intentions from the news</h3>
+        <details>
+          <summary><h3>Prayer intentions from the news</h3></summary>
           <ol>
             <li><span class="step-kind">Source</span> Titles and short summaries from Catholic news outlets</li>
             <li><span class="step-kind">Fixed rule</span> Leaves out reports about abortion, assisted dying, suicide, sexuality, abuse, and court cases</li>
@@ -40,24 +39,24 @@
             <li class="by-ai"><span class="step-kind">AI</span> Compares each draft with Catholic teaching and with the report. It can only reject a draft, never change one.</li>
             <li class="by-person"><span class="step-kind">Person</span> Your team sees them only after asking for AI suggestions, each with a link to its report, and chooses one or none</li>
           </ol>
-        </section>
-        <section aria-labelledby="ai-verse">
-          <h3 id="ai-verse">The daily verse</h3>
+        </details>
+        <details>
+          <summary><h3>The daily verse</h3></summary>
           <ol>
             <li class="by-person"><span class="step-kind">Person</span> I approved a list of 79 Bible verses, each with a theme. It is in English for now.</li>
             <li class="by-ai"><span class="step-kind">AI</span> Picks a verse from this list that suits the day in the Church’s calendar</li>
             <li><span class="step-kind">Fixed rule</span> Checks that the verse is on the list and copies its text from the Bible edition, word for word</li>
             <li class="by-person"><span class="step-kind">Person</span> You read it on the home page</li>
           </ol>
-        </section>
-        <section aria-labelledby="ai-texts">
-          <h3 id="ai-texts">Texts that stay on the site</h3>
+        </details>
+        <details>
+          <summary><h3>Texts that stay on the site</h3></summary>
           <ol>
             <li class="by-ai"><span class="step-kind">AI</span> Drafted the translations, the usual prayer intentions, the thought for each day of a novena, the song lists, and the themes of the readings</li>
             <li class="by-person"><span class="step-kind">Person</span> I decide what goes online. Not every text has been read by a native speaker or a priest yet.</li>
             <li class="by-person"><span class="step-kind">Person</span> The Prayer of the Faithful starts empty. Your team writes it, or presses a button to get the AI drafts and changes what doesn’t fit.</li>
           </ol>
-        </section>
+        </details>
       </div>
       <section class="ai-none" aria-labelledby="ai-none">
         <h3 id="ai-none">No AI when you use these</h3>
@@ -69,15 +68,21 @@
           <li><strong>Your plans and settings:</strong> never sent to an AI model</li>
         </ul>
       </section>
-      <figcaption>Each path runs from top to bottom. AI sorts, picks, drafts, and checks. People decide what is prayed.</figcaption>
+      <figcaption>Open a path to see its steps. AI sorts, picks, drafts, and checks. People decide what is prayed.</figcaption>
     </figure>
-    <p>Two AI models do this work. Qwen, a small open model, runs on my own computer. It sorts the news, picks the daily verse, and writes most drafts. Claude Haiku, an online service, writes the news drafts in Spanish, Tagalog, Italian, and Dutch, and checks the drafts in every language before they are published. That is a second look by a machine, not the judgment of a priest. Claude Haiku receives only the drafts and the titles and summaries of the reports, never anything about you. The programs and the instructions for both are open to read in the <a href="https://github.com/tageswort/recipes">recipe code</a>.</p>
-    <p>AI makes mistakes, and no filter catches all of them. Please read every suggestion before you use it. If something is wrong or doesn’t agree with the faith of the Church, write to me at <!--email_off--><a href="mailto:feedback@tageswort.com">feedback@tageswort.com</a><!--/email_off-->.</p>
-    <p>The Vatican’s note on AI, <a href="https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html">Antiqua et nova</a>, says that “AI should be used only as a tool to complement human intelligence rather than replace its richness” (no. 112). I try to keep to that. No Church authority has reviewed or approved Tageswort. Your priest and the rules of your diocese come first.</p>
+    <details class="more">
+      <summary>Which AI models these are, and what they see</summary>
+      <p>Two AI models do this work. Qwen, a small open model, runs on my own computer. It sorts the news, picks the daily verse, and writes most drafts. Claude Haiku, an online service, writes the news drafts in Spanish, Tagalog, Italian, and Dutch, and checks the drafts in every language before they are published. That is a second look by a machine, not the judgment of a priest. Claude Haiku receives only the drafts and the titles and summaries of the reports, never anything about you. The programs and the instructions for both are open to read in the <a href="https://github.com/tageswort/recipes">recipe code</a>.</p>
+    </details>
+    <p>AI makes mistakes, and no filter catches all of them. If something is wrong or doesn’t agree with the faith of the Church, write to me at <!--email_off--><a href="mailto:feedback@tageswort.com">feedback@tageswort.com</a><!--/email_off-->.</p>
+    <p>The Vatican’s note on AI, <a href="https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20250128_antiqua-et-nova_en.html">Antiqua et nova</a>, says that “AI should be used only as a tool to complement human intelligence rather than replace its richness” (no. 112). I try to keep to that.</p>
 
     <h2>How Tageswort is built</h2>
-    <p>Tageswort is a “controlled” vibe coding project. AI wrote most of the code, while I decide on the design, the architecture, and what goes online. Every version has to pass automated tests. The code, the calendar data, and the usability were cross-checked by a second AI model in separate audits, and the security was tested as well.</p>
-    <p class="quiet">The code is open source on <a href="https://github.com/tageswort">GitHub</a>. See also the <a href="/privacy/">privacy notice</a> and the <a href="/terms/">terms of service</a>.</p>
+    <p>I decide on the design, the architecture, and what goes online. AI wrote most of the code. Every version has to pass automated tests before it goes live, and a second AI model checked the code, the calendar data, and the usability in separate audits. The code is open source on <a href="https://github.com/tageswort">GitHub</a>.</p>
+
+    <h2>Feedback and support</h2>
+    <p>This project is 100% a labor of love, not a commercial venture. If you have any suggestions or feature requests, or if Tageswort has been helpful for your personal prayer or parish planning and you ever wish to help cover server and AI costs, please feel free to email me at <!--email_off--><a href="mailto:admin@tageswort.com">admin@tageswort.com</a><!--/email_off-->. Otherwise, your prayers and sharing it with others are more than enough.</p>
+    <p class="quiet">See also the <a href="/privacy/">privacy notice</a> and the <a href="/terms/">terms of service</a>.</p>
   </main>
 </body>
 </html>

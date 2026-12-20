@@ -1,5 +1,5 @@
-import { readLocal, settingsKey } from "./storage.js?v=36";
-import english from "./locales/en.js?v=36";
+import { readLocal, settingsKey } from "./storage.js?v=37";
+import english from "./locales/en.js?v=37";
 
 export const languages = {
   de: "Deutsch",
@@ -27,7 +27,7 @@ const browserLanguages = globalThis.navigator?.languages ?? [];
 const requested = new URLSearchParams(globalThis.location?.search).get("lang");
 const chosen = chooseLanguage(requested, readLocal(settingsKey, {}).language, browserLanguages);
 export const locale = chosen === "en" ? english
-  : await import(`./locales/${chosen}.js?v=36`).then((module) => module.default, () => english);
+  : await import(`./locales/${chosen}.js?v=37`).then((module) => module.default, () => english);
 export const language = locale.code;
 
 const dateLocale = browserLanguages.find((tag) => tag.split("-")[0].toLowerCase() === language)
