@@ -180,6 +180,7 @@ export default {
     "plan.details": "Informations sur la célébration",
     "plan.parish": "Paroisse et heure de la messe",
     "plan.whichMass": "De quelle messe s’agit-il ?",
+    "plan.massDay": "Jour de cette messe",
     "plan.whichMassHint": "Chacune de ces messes a ses propres lectures.",
     "plan.vigilHint": "La messe de la veille au soir est célébrée le soir qui précède.",
     "plan.ministers": "Ministres et notes",

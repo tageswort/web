@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { planObstacle, readingSets } from "../public/assets/liturgy-plan.js";
+import { massDate, planObstacle, readingSets } from "../public/assets/liturgy-plan.js";
 import { profiles } from "../public/assets/profiles.js";
 
 const mass = { first_reading: "Acts 2:1-11", responsorial_psalm: "Psalm 104:1", second_reading: "Galatians 5:16-25", gospel: "John 15:26-27" };
@@ -49,4 +49,13 @@ test("solemnities on weekdays can be planned, and nothing with an order of its o
     "MaryMotherOfGod", "NativityJohnBaptist", "SacredHeart", "StJamesPatronSpain", "StJoseph", "StsPeterPaulAp"]);
   assert.deepEqual([...closed.keys()].sort(), ["AllSouls", "AshWednesday", "EasterVigil", "GoodFri", "HolyThurs"]);
   assert.deepEqual(new Set(closed.values()), new Set(["liturgy.ownOrder"]));
+});
+
+test("a Mass on the evening before has that date", () => {
+  assert.equal(massDate("2026-12-25", { readingSet: "vigil" }), "2026-12-24");
+  assert.equal(massDate("2026-12-25", { readingSet: "night" }), "2026-12-24");
+  assert.equal(massDate("2026-12-25", { readingSet: "night", massDay: "same" }), "2026-12-25");
+  assert.equal(massDate("2026-12-25", { readingSet: "day" }), "2026-12-25");
+  assert.equal(massDate("2027-01-01", { massDay: "before" }), "2026-12-31");
+  assert.equal(massDate("2026-12-20"), "2026-12-20");
 });

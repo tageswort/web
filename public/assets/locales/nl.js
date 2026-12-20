@@ -180,6 +180,7 @@ export default {
     "plan.details": "Gegevens van de viering",
     "plan.parish": "Parochie en tijd van de mis",
     "plan.whichMass": "Welke mis is het?",
+    "plan.massDay": "Dag van deze mis",
     "plan.whichMassHint": "Elk van deze missen heeft eigen lezingen.",
     "plan.vigilHint": "De vigiliemis wordt de avond ervoor gevierd.",
     "plan.ministers": "Bedienaren en notities",

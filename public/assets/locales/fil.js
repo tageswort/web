@@ -170,6 +170,7 @@ export default {
     "plan.details": "Mga detalye ng Misa",
     "plan.parish": "Parokya at oras ng Misa",
     "plan.whichMass": "Aling Misa ito?",
+    "plan.massDay": "Araw ng Misang ito",
     "plan.whichMassHint": "May sariling mga pagbasa ang bawat isa sa mga Misang ito.",
     "plan.vigilHint": "Ipinagdiriwang ang Misa sa bisperas sa gabi bago ang araw na ito.",
     "plan.ministers": "Mga maglilingkod sa Misa at mga tala",

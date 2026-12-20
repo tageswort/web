@@ -180,6 +180,7 @@ export default {
     "plan.details": "Datos de la celebración",
     "plan.parish": "Parroquia y hora de la misa",
     "plan.whichMass": "¿Qué misa es?",
+    "plan.massDay": "Día de esta misa",
     "plan.whichMassHint": "Cada una de estas misas tiene sus propias lecturas.",
     "plan.vigilHint": "La misa de la vigilia se celebra la tarde anterior.",
     "plan.ministers": "Ministros y notas",

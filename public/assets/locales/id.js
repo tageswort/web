@@ -169,6 +169,7 @@ export default {
     "plan.details": "Keterangan perayaan",
     "plan.parish": "Paroki atau komunitas dan jam Misa",
     "plan.whichMass": "Misa yang mana?",
+    "plan.massDay": "Hari Misa ini",
     "plan.whichMassHint": "Setiap Misa ini memiliki bacaannya sendiri.",
     "plan.vigilHint": "Misa Vigili dirayakan pada sore hari sebelumnya.",
     "plan.ministers": "Petugas dan catatan",

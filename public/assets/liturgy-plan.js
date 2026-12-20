@@ -1,21 +1,21 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=38";
-import { formatCitation, readingLabel } from "./citations.js?v=38";
-import { formatDate, formatTime, language, locale, t } from "./i18n.js?v=38";
-import { icon } from "./icons.js?v=38";
-import { feedbackLink } from "./feedback.js?v=38";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=38";
-import { newsIntentions, validSource } from "./intentions.js?v=38";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=38";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=38";
-import { songIndex, songProblems } from "./plan-check.js?v=38";
-import { planOutline } from "./plan-outline.js?v=38";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=38";
-import { readingText } from "./reading-text.js?v=38";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=38";
-import { songLabel, songLanguages } from "./repertoire.js?v=38";
-import { loadRepertoire, readingThemes } from "./songs.js?v=38";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=38";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=38";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=39";
+import { formatCitation, readingLabel } from "./citations.js?v=39";
+import { formatDate, formatTime, formatWeekday, language, locale, t } from "./i18n.js?v=39";
+import { icon } from "./icons.js?v=39";
+import { feedbackLink } from "./feedback.js?v=39";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=39";
+import { newsIntentions, validSource } from "./intentions.js?v=39";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=39";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=39";
+import { songIndex, songProblems } from "./plan-check.js?v=39";
+import { planOutline } from "./plan-outline.js?v=39";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=39";
+import { readingText } from "./reading-text.js?v=39";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=39";
+import { songLabel, songLanguages } from "./repertoire.js?v=39";
+import { loadRepertoire, readingThemes } from "./songs.js?v=39";
+import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=39";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=39";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -164,6 +164,35 @@ function readingSetField(context, draft, change) {
   return group;
 }
 
+// The vigil Mass is celebrated the evening before, and Midnight Mass mostly begins then.
+const eveningBefore = new Set(["vigil", "night"]);
+
+/** The day people come to this Mass: the feast itself, or the evening before as for a vigil or a Saturday evening Mass. */
+export function massDate(date, { readingSet, massDay } = {}) {
+  const day = new Date(`${date}T00:00:00Z`);
+  if ((massDay ?? (eveningBefore.has(readingSet) ? "before" : "same")) === "before") day.setUTCDate(day.getUTCDate() - 1);
+  return day.toISOString().slice(0, 10);
+}
+
+/** The date as it stands on a plan. The evening before comes with its weekday, so nobody comes a day late. */
+function printedDate(date, plan) {
+  const day = massDate(date, plan);
+  return day === date ? formatDate(day) : formatWeekday(day);
+}
+
+function massDayField(context, draft, change) {
+  const group = node("div", "", "plan-field");
+  const caption = node("label", t("plan.massDay"));
+  const select = node("select");
+  select.dataset.massDay = "";
+  select.append(...["before", "same"].map((massDay) => new Option(formatWeekday(massDate(context.date, { massDay })), massDay)));
+  select.value = massDate(context.date, draft) === context.date ? "same" : "before";
+  select.addEventListener("change", () => change(select.value));
+  caption.append(select);
+  group.append(caption);
+  return group;
+}
+
 /** Songs taken from the list follow the new choice; titles typed by hand stay. */
 function refillMusic(music, options, listSongs) {
   const fromList = (entry) => !entry.text.trim() || listSongs.has(entry.text);
@@ -307,6 +336,8 @@ export function makeDraft(context, saved) {
   return {
     songLanguage,
     ...(context.readingSets.length ? { readingSet } : {}),
+    // Only a day the team chose itself; otherwise it follows from the Mass.
+    ...(["before", "same"].includes(saved?.massDay) ? { massDay: saved.massDay } : {}),
     // The notes the team chose to share anyway, so they aren't shown again.
     ...(typeof saved?.acknowledged === "string" ? { acknowledged: saved.acknowledged } : {}),
     service: draftEntry(saved?.service),
@@ -334,12 +365,12 @@ export function makeDraft(context, saved) {
 
 function exportData(context, draft) {
   const { date, calendar, celebration, themes } = context;
-  const { acknowledged, additions, timeline, omittedIntentions, furtherIntentions, ...plan } = draft;
+  const { acknowledged, additions, timeline, omittedIntentions, furtherIntentions, massDay, ...plan } = draft;
   const intentions = Object.fromEntries(Object.entries(plan.intentions).filter(([part]) => !omittedIntentions.includes(part)));
   const { rows, ends } = schedule(timeline, additions);
   const times = timeline.on ? Object.fromEntries(rows.map(({ key, begins, minutes }) => [key, { begins, minutes }])) : {};
   const parts = Object.fromEntries(rows.filter(({ addition }) => !addition).map(({ key }) => [key, times[key]]));
-  return { schema_version: 1, date, language, calendar, celebration, themes, ...plan, intentions,
+  return { schema_version: 1, date, mass_date: massDate(date, draft), language, calendar, celebration, themes, ...plan, intentions,
     furtherIntentions: furtherIntentions.filter(({ text }) => text.trim()).map(({ id, reason, ...intention }) => intention), additions: writtenAdditions(additions, times),
     ...(timeline.on ? { timeline: { start: timeline.start, ends, parts } } : {}) };
 }
@@ -379,7 +410,7 @@ function downloadJSON(plan, massNumber) {
 }
 
 function planForSharing(plan) {
-  const date = formatDate(plan.date);
+  const date = plan.mass_date === plan.date ? formatDate(plan.date) : formatWeekday(plan.mass_date);
   const music = (key) => plan.music[key].text.trim() && `${t(`plan.${key}`)} — ${plan.music[key].text.trim()}`;
   const psalm = plan.sung.psalm.text.trim();
   const acclamation = plan.sung.acclamation.text.trim();
@@ -482,7 +513,7 @@ function shareControls(getPlan, { review, acknowledged, acknowledge, focusField,
   };
   prepareMessage();
   const mailSubject = () => {
-    const { celebration, date } = getPlan();
+    const { celebration, mass_date: date } = getPlan();
     return [celebration.name, formatDate(date), t("plan.subject")].join(" · ");
   };
   async function copy() {
@@ -672,7 +703,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   };
   const heading = node("h2", t("plan.title"));
   heading.tabIndex = -1;
-  const occasion = node("p", [formatDate(context.date), context.celebration.name, draft.readingSet && readingLabel(draft.readingSet)].filter(Boolean).join(" · "),
+  const occasion = node("p", [printedDate(context.date, draft), context.celebration.name, draft.readingSet && readingLabel(draft.readingSet)].filter(Boolean).join(" · "),
     "quiet plan-occasion");
   const fields = [];
   const edit = (kind, key, label, options) => {
@@ -696,9 +727,16 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   const changeReadingSet = (set) => {
     draft.readings = makeDraft(context, { ...draft, readingSet: set }).readings;
     draft.readingSet = set;
+    delete draft.massDay;
     save();
     redraw();
     target.querySelector("[data-reading-set]")?.focus();
+  };
+  const changeMassDay = (massDay) => {
+    draft.massDay = massDay;
+    save();
+    redraw();
+    target.querySelector("[data-mass-day]")?.focus();
   };
   const section = (title, ...children) => {
     const card = node("section", "", "card plan-fields");
@@ -764,7 +802,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     return restore;
   }));
   const liturgySections = [
-    section(t("plan.details"), ...(context.readingSets.length ? [readingSetField(context, draft, changeReadingSet)] : []), edit("service", null, t("plan.parish")), edit("ministers", null, t("plan.ministers"), { multiline: true }),
+    section(t("plan.details"), ...(context.readingSets.length ? [readingSetField(context, draft, changeReadingSet)] : []), massDayField(context, draft, changeMassDay), edit("service", null, t("plan.parish")), edit("ministers", null, t("plan.ministers"), { multiline: true }),
       ...(context.songLanguages.length > 1 ? [songLanguageField(context, draft, changeSongLanguage)] : [])),
     section(t("plan.introductory"), music("entrance"), parts("introductoryParts")),
     section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
@@ -822,7 +860,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     takeOver(next) {
       const places = (plan) => [...plan.omittedIntentions, ...plan.furtherIntentions.map(({ id }) => id), ...plan.additions.map(({ id, place }) => `${id} ${place}`)].join();
       if (places(next) !== places(draft) || next.timeline.on !== draft.timeline.on) return false;
-      if (next.songLanguage !== draft.songLanguage || next.readingSet !== draft.readingSet || JSON.stringify(next.readings) !== JSON.stringify(draft.readings)) return false;
+      if (next.songLanguage !== draft.songLanguage || next.readingSet !== draft.readingSet || next.massDay !== draft.massDay || JSON.stringify(next.readings) !== JSON.stringify(draft.readings)) return false;
       draft.acknowledged = next.acknowledged;
       for (const field of fields) field(next);
       Object.assign(draft.timeline, next.timeline);

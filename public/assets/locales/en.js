@@ -167,6 +167,7 @@ export default {
     "plan.details": "Service details",
     "plan.parish": "Parish and Mass time",
     "plan.whichMass": "Which Mass is it?",
+    "plan.massDay": "Day of this Mass",
     "plan.whichMassHint": "Each of these Masses has its own readings.",
     "plan.vigilHint": "The vigil Mass is celebrated the evening before.",
     "plan.ministers": "Ministers and notes",

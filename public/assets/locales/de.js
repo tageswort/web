@@ -180,6 +180,7 @@ export default {
     "plan.details": "Angaben zum Gottesdienst",
     "plan.parish": "Pfarrei und Uhrzeit",
     "plan.whichMass": "Welche Messe ist es?",
+    "plan.massDay": "Tag dieser Messe",
     "plan.whichMassHint": "Jede dieser Messen hat eigene Lesungen.",
     "plan.vigilHint": "Die Messe am Vorabend wird am Abend vor dem Festtag gefeiert.",
     "plan.ministers": "Dienste und Notizen",
