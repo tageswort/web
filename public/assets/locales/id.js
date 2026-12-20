@@ -26,6 +26,7 @@ export default {
     "footer.about": "Situs gratis dengan Sabda harian, bacaan Misa, dan doa.",
     "footer.translated": "Terjemahan ini dibuat dengan bantuan AI. Mohon maaf atas kesalahan yang ada, dan bantulah kami memperbaikinya.",
     "footer.translatedLink": "Usulkan perbaikan",
+    "footer.sources": "Sumber",
     "footer.aboutLink": "Tentang",
     "feedback.report": "Laporkan masalah",
     "feedback.footer": "Masukan",

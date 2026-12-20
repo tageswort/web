@@ -24,6 +24,7 @@ export default {
     "footer.about": "A free website with daily Scripture, Mass readings, and prayer.",
     "footer.translated": "This site was translated with the help of AI. Please forgive any mistakes, and help us improve it.",
     "footer.translatedLink": "Suggest a correction",
+    "footer.sources": "Sources",
     "footer.aboutLink": "About",
     "feedback.report": "Report a problem",
     "feedback.footer": "Feedback",

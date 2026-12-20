@@ -37,6 +37,7 @@ export default {
     "footer.about": "Um site gratuito com a Palavra diária, as leituras da missa e orações.",
     "footer.translated": "Esta tradução foi feita com a ajuda da IA. Pedimos desculpa pelos erros. Cada correção ajuda a melhorá-la.",
     "footer.translatedLink": "Sugerir uma correção",
+    "footer.sources": "Fontes",
     "footer.aboutLink": "Sobre (em inglês)",
     "feedback.report": "Relatar um problema",
     "feedback.footer": "Comentários",

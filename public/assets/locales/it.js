@@ -37,6 +37,7 @@ export default {
     "footer.about": "Un sito gratuito con la Parola quotidiana, le letture della Messa e preghiere.",
     "footer.translated": "Questa traduzione è stata realizzata con l’aiuto dell’IA. Ci scusiamo per gli errori: ogni correzione ci aiuta a migliorarla.",
     "footer.translatedLink": "Proporre una correzione",
+    "footer.sources": "Fonti",
     "footer.aboutLink": "Chi siamo (in inglese)",
     "feedback.report": "Segnala un problema",
     "feedback.footer": "Commenti",

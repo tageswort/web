@@ -260,3 +260,18 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
   nav { gap: 0.15rem 0.2rem; }
   nav a { padding-inline: 0.45rem; }
 }
+
+/* Sources and licenses */
+.sources dl { margin: 0.8rem 0 0; }
+.sources dl > div { padding: 0.8rem 0; border-top: 1px solid var(--line); }
+.sources dt { font-weight: 600; }
+.sources dd { margin: 0; }
+.sources dd p { margin-top: 0.25rem; }
+.sources .legend { padding: 0; list-style: none; }
+.sources details { border-top: 1px solid var(--line); padding: 0.7rem 0; }
+.sources summary { cursor: pointer; }
+.sources summary h3 { display: inline; }
+.status { display: inline-block; padding: 0 0.55rem; border: 1px solid var(--line); border-radius: 0.8rem; font-size: 0.85rem; font-weight: 600; white-space: nowrap; }
+.status.free { border-color: var(--accent); background: var(--tab); color: var(--accent); }
+.status.link { background: var(--card); }
+.status.asked { border: 1px dashed var(--ink); }

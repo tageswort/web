@@ -37,6 +37,7 @@ export default {
     "footer.about": "Een gratis website met dagelijks Schriftwoord, mislezingen en gebed.",
     "footer.translated": "Deze vertaling is met hulp van AI gemaakt. Onze excuses voor eventuele fouten. Elke correctie helpt ons verder.",
     "footer.translatedLink": "Correctie voorstellen",
+    "footer.sources": "Bronnen",
     "footer.aboutLink": "Over Tageswort (Engels)",
     "feedback.report": "Probleem melden",
     "feedback.footer": "Feedback",

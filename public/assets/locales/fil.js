@@ -27,6 +27,7 @@ export default {
     "footer.about": "Isang libreng website para sa araw-araw na Salita ng Diyos, mga pagbasa sa Misa, at panalangin.",
     "footer.translated": "Isinalin ang website na ito sa tulong ng AI. Paumanhin po sa mga pagkakamali. Tulungan po ninyo kaming mapabuti ito.",
     "footer.translatedLink": "Magmungkahi ng pagwawasto",
+    "footer.sources": "Mga pinagmulan",
     "footer.aboutLink": "Tungkol dito",
     "feedback.report": "Mag-ulat ng problema",
     "feedback.footer": "Puna at mungkahi",

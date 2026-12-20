@@ -37,6 +37,7 @@ export default {
     "footer.about": "Eine kostenlose Website mit täglichem Schriftwort, Messlesungen und Gebeten.",
     "footer.translated": "Diese Übersetzung ist mit Hilfe von KI entstanden. Bitte verzeihen Sie Fehler und helfen Sie uns, sie zu verbessern.",
     "footer.translatedLink": "Korrektur vorschlagen",
+    "footer.sources": "Quellen",
     "footer.aboutLink": "Über Tageswort",
     "feedback.report": "Problem melden",
     "feedback.footer": "Rückmeldung",

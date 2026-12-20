@@ -77,7 +77,7 @@ test("the code only asks for text that exists", () => {
 
 // Mixed versions would load a module twice and serve stale files from a cache.
 test("every asset is requested with one version", () => {
-  const pages = ["privacy", "datenschutz", "terms", "nutzungsbedingungen", "about"].map((name) => readFileSync(new URL(`../public/${name}/index.html`, import.meta.url), "utf8"));
+  const pages = ["privacy", "datenschutz", "terms", "nutzungsbedingungen", "about", "sources"].map((name) => readFileSync(new URL(`../public/${name}/index.html`, import.meta.url), "utf8"));
   const sources = [html, ...pages, ...readdirSync(assets).filter((name) => name.endsWith(".js")).map((name) => readFileSync(new URL(name, assets), "utf8"))];
   const requests = sources.flatMap((source) => [...source.matchAll(/(?:from |import\(|src=|href=)["'`]((?:\.\/|\/assets\/)[^"'`]+)["'`]/g)].map(([, url]) => url));
   assert.ok(requests.length > 20);
