@@ -17,7 +17,7 @@ The site uses the time zone and browser locale to suggest a calendar, and the br
 
 The Liturgy Helper covers the usual Eucharist only. Whatever a community adds to it, such as the Stations of the Cross, another prayer, or an event, goes into items of free text with a place in the celebration (`additions.js`). A timeline (`timeline.js`) can be switched on: it counts from the beginning of the Mass with minutes that can be changed.
 
-Readers can save up to 100 prayers of their own (`my-prayers.js`), from an intention in a plan or in Settings, and use them in any plan. Each one is a document of its own, so devices that sync don't overwrite each other's prayers. An AI draft can be saved only after someone has changed it.
+Readers can save up to 100 prayers of their own (`my-prayers.js`), from an intention in a plan or in Settings, and use them in any plan. Each one is a document of its own, and a changed prayer is a new document, so devices that sync don't overwrite each other's prayers, even if both change the same one. An AI draft can be saved only after someone has changed it.
 
 ## Languages and calendars
 

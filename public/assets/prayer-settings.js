@@ -1,6 +1,6 @@
-import { language, t } from "./i18n.js?v=43";
-import { prayerLimits, removePrayer, savedPrayers, savePrayer } from "./my-prayers.js?v=43";
-import { onStorageChange, prayerPrefix } from "./storage.js?v=43";
+import { language, t } from "./i18n.js?v=44";
+import { prayerLimits, removePrayer, savedPrayers, savePrayer } from "./my-prayers.js?v=44";
+import { onStorageChange, prayerPrefix } from "./storage.js?v=44";
 
 function button(text, action, className = "secondary") {
   const control = document.createElement("button");
@@ -17,7 +17,7 @@ const unfinishedKey = "tageswort.prayer-form";
 function readUnfinished() {
   try {
     const { text, opened } = JSON.parse(sessionStorage.getItem(unfinishedKey)) ?? {};
-    return typeof text === "string" ? { text, opened: typeof opened?.key === "string" ? opened : null } : null;
+    return typeof text === "string" ? { text, opened: typeof opened?.text === "string" ? opened : null } : null;
   } catch {
     return null;
   }
@@ -48,36 +48,38 @@ export function initPrayerSettings(section) {
   const add = section.querySelector("[data-prayer-add]");
   const form = section.querySelector("form");
   const field = form.elements.prayer;
+  // Why a prayer can't be saved stands beside the form, which can be far from the end of the list.
+  const problem = form.querySelector("[data-prayer-problem]");
   let isOpen = false;
   // The prayer in the form as it was when it was opened, or null for a new one.
   let opened = null;
 
-  const itemOf = (key) => [...list.children].find((item) => item.dataset.prayer === key);
+  const itemWith = (text) => [...list.children].find((item) => item.firstChild.textContent === text);
   const hasChanges = () => field.value.trim() !== (opened?.text ?? "");
   isWriting = () => isOpen && hasChanges();
 
-  /** Opens the form in place of the prayer, or below the list. The other buttons wait, so that no text is replaced. */
+  /** Opens the form in place of the prayer, or below the list. No other prayer can be edited then, but removed to make room. */
   function open(prayer = null, text = prayer?.text ?? "") {
     isOpen = true;
     opened = prayer;
     field.value = text;
-    itemOf(prayer?.key)?.replaceChildren(form);
-    for (const control of list.querySelectorAll("li > .actions button")) control.disabled = true;
+    itemWith(prayer?.text)?.replaceChildren(form);
+    for (const control of list.querySelectorAll("[data-prayer-edit]")) control.disabled = true;
     form.hidden = false;
     add.hidden = true;
     status.textContent = "";
+    problem.textContent = "";
   }
 
   /** Goes back to the prayer that was open, or to the button for another one. */
-  function close() {
-    const key = opened?.key;
+  function close(text = opened?.text) {
     isOpen = false;
     opened = null;
     keepUnfinished(null);
     form.hidden = true;
     list.after(form);
     show();
-    (itemOf(key)?.querySelector("button") ?? add).focus();
+    (itemWith(text)?.querySelector("button") ?? add).focus();
     const action = postponed;
     postponed = undefined;
     action?.();
@@ -89,7 +91,6 @@ export function initPrayerSettings(section) {
     add.hidden = false;
     list.replaceChildren(...savedPrayers(language).map((prayer) => {
       const item = document.createElement("li");
-      item.dataset.prayer = prayer.key;
       const text = document.createElement("p");
       text.className = "own-prayer";
       text.textContent = prayer.text;
@@ -101,12 +102,16 @@ export function initPrayerSettings(section) {
         open(prayer);
         field.focus();
       });
+      edit.dataset.prayerEdit = "";
       const remove = button(t("plan.removeItem"), () => {
         if (!confirm(t("plan.removeItemConfirm", { title: name }))) return;
         status.textContent = "";
-        removePrayer(prayer);
+        problem.textContent = "";
+        removePrayer(prayer.text);
+        // While someone is writing, only this entry goes. The list is drawn again afterwards.
+        item.remove();
         show();
-        add.focus();
+        (isOpen ? field : add).focus();
       });
       edit.setAttribute("aria-label", `${t("prayers.edit")} · ${name}`);
       remove.setAttribute("aria-label", `${t("plan.removeItem")} · ${name}`);
@@ -132,10 +137,10 @@ export function initPrayerSettings(section) {
     if (["saved", "separate", "waiting"].includes(result)) {
       // While the browser refuses to store it, the notice at the bottom of the page says so.
       status.textContent = result === "waiting" ? "" : t(result === "saved" ? "prayers.kept" : "prayers.separate");
-      close();
+      close(field.value.trim());
       return;
     }
-    status.textContent = result === "empty" ? "" : t(`prayers.${result}`, { count: result === "full" ? prayerLimits.items : prayerLimits.text });
+    problem.textContent = result === "empty" ? "" : t(`prayers.${result}`, { count: result === "full" ? prayerLimits.items : prayerLimits.text });
     field.focus();
   });
   onStorageChange(({ key }) => {

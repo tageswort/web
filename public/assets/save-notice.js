@@ -1,5 +1,5 @@
-import { t } from "./i18n.js?v=43";
-import { onUnsavedChange, planPrefix, prayerPrefix, saveAgain, unsavedKeys } from "./storage.js?v=43";
+import { t } from "./i18n.js?v=44";
+import { onUnsavedChange, planPrefix, prayerPrefix, saveAgain, unsavedKeys } from "./storage.js?v=44";
 
 const hasPlan = (keys) => keys.some((key) => key.startsWith(planPrefix));
 const hasOwnText = (keys) => hasPlan(keys) || keys.some((key) => key.startsWith(prayerPrefix));

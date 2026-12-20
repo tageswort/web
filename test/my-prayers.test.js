@@ -8,7 +8,7 @@ class FakeStorage {
 }
 globalThis.localStorage = new FakeStorage();
 const { prayerLimits, removePrayer, savedPrayers, savePrayer } = await import("../public/assets/my-prayers.js");
-const { isSynced, prayerPrefix, syncedDocuments } = await import("../public/assets/storage.js");
+const { isSynced, prayerPrefix, syncedDocuments, writeLocal } = await import("../public/assets/storage.js");
 const { furtherLimits } = await import("../public/assets/further-intentions.js");
 const texts = (language = "en") => savedPrayers(language).map(({ text }) => text);
 
@@ -33,14 +33,16 @@ test("a prayer that can't be saved says why", () => {
   assert.equal(prayerLimits.text, furtherLimits.text, "a saved prayer fits into every intention");
 });
 
-test("a changed prayer keeps its place, language, and key", () => {
+test("a changed prayer keeps its place and language, and the old text goes", () => {
   savePrayer("For our choir.", { language: "id", now: 1000 });
   savePrayer("For those who travel.", { language: "en", now: 2000 });
   const [opened] = savedPrayers("id");
   assert.equal(savePrayer("For our choir and organist.", { language: "en", opened, now: 5000 }), "saved");
   const [, changed] = savedPrayers("en");
-  assert.deepEqual(changed, { key: opened.key, text: "For our choir and organist.", language: "id", added: new Date(1000).toISOString() });
-  assert.equal(savePrayer(changed.text, { language: "en", opened: changed }), "saved", "unchanged is fine, too");
+  assert.deepEqual({ ...changed, key: "" }, { key: "", text: "For our choir and organist.", language: "id", added: new Date(1000).toISOString() });
+  assert.deepEqual(syncedDocuments().get(opened.key).value, { removed: new Date(5000).toISOString() });
+  assert.equal(savePrayer(`${changed.text} `, { language: "en", opened: changed }), "saved", "unchanged is fine, too");
+  assert.equal(texts().length, 2);
 });
 
 test("a prayer changed or removed elsewhere while it is open here isn't replaced", () => {
@@ -50,27 +52,51 @@ test("a prayer changed or removed elsewhere while it is open here isn't replaced
   assert.equal(savePrayer("For our choir and organist.", { language: "en", opened, now: 2000 }), "separate");
   assert.deepEqual(savedPrayers("id").map(({ text, language }) => [text, language]),
     [["For our choir and organist.", "id"], ["For our choir and its conductor.", "id"]]);
-
-  const [removed] = savedPrayers("id");
-  removePrayer(removed);
-  assert.equal(savePrayer("For our choir at Easter.", { language: "en", opened: removed, now: 3000 }), "separate");
-  assert.deepEqual(syncedDocuments().get(removed.key).value.text, undefined, "the removed one stays removed");
 });
 
-test("a key that belongs to another prayer by now is left alone", () => {
-  const key = `${prayerPrefix}a`;
-  const opened = { key, text: "Old", language: "en", added: "2026-01-01T00:00:00.000Z" };
-  localStorage.setItem(key, JSON.stringify({ ...opened, key: undefined, text: "Another prayer", added: "2026-12-20T00:00:00.000Z" }));
-  assert.equal(savePrayer("Old, changed", { language: "en", opened }), "separate");
-  removePrayer(opened);
-  assert.deepEqual(texts().sort(), ["Another prayer", "Old, changed"]);
+// Each device works on a copy of its own, and neither knows what the other one does.
+test("two devices that change the same prayer before they sync keep both texts", async () => {
+  const { reconcile } = await import("../public/assets/sync.js");
+  const account = new Map();
+  const devices = [{}, {}];
+  const on = (device, action) => {
+    for (const key of Object.keys(localStorage)) localStorage.removeItem(key);
+    Object.assign(localStorage, devices[device]);
+    const result = action();
+    devices[device] = { ...localStorage };
+    return result;
+  };
+  const sync = () => {
+    const { apply, push } = reconcile(syncedDocuments(), [...account.values()]);
+    for (const { key, value, modified_at: modified } of apply) writeLocal(key, value, { modified, source: "sync" });
+    for (const row of push) account.set(row.key, row);
+  };
+  const change = (text, now) => savePrayer(text, { language: "en", now, opened: savedPrayers("en").find((prayer) => prayer.text.startsWith("For our choir")) });
+
+  on(0, () => { savePrayer("For our choir.", { language: "en", now: 1000 }); sync(); });
+  on(1, sync);
+  assert.equal(on(0, () => change("For our choir and organist.", 2000)), "saved");
+  assert.equal(on(1, () => change("For our choir and its conductor.", 3000)), "saved");
+  on(1, sync); on(0, sync); on(1, sync);
+  const both = ["For our choir and its conductor.", "For our choir and organist."];
+  assert.deepEqual([on(0, texts).sort(), on(1, texts).sort()], [both, both]);
+
+  // One device changes a prayer, the other removes it: the change stays. The same change on both appears once.
+  on(0, () => { removePrayer("For our choir and organist."); change("For our singers.", 5000); });
+  on(1, () => { savePrayer("For our organist.", { language: "en", opened: { text: "For our choir and organist." }, now: 6000 }); change("For our singers.", 7000); });
+  on(0, sync); on(1, sync); on(0, sync);
+  const after = ["For our organist.", "For our singers."];
+  assert.deepEqual([on(0, texts).sort(), on(1, texts).sort()], [after, after]);
+  on(0, () => { removePrayer("For our singers."); sync(); });
+  on(1, sync);
+  assert.deepEqual([on(0, texts), on(1, texts)], [["For our organist."], ["For our organist."]]);
 });
 
 test("a removed prayer leaves only a mark, which syncs and gives way late", () => {
   for (let index = 0; index < prayerLimits.items; index++) assert.equal(savePrayer(`Prayer ${index}`, { language: "en", now: 1000 + index }), "saved");
   assert.equal(savePrayer("One more", { language: "en" }), "full");
   const first = savedPrayers("en").at(-1);
-  removePrayer(first, 5000);
+  removePrayer(first.text, 5000);
   assert.equal(texts().length, prayerLimits.items - 1);
   assert.deepEqual(syncedDocuments().get(first.key).value, { removed: new Date(5000).toISOString() });
   assert.equal(savePrayer("One more", { language: "en", now: 6000 }), "saved");
@@ -78,7 +104,7 @@ test("a removed prayer leaves only a mark, which syncs and gives way late", () =
 
   // After a hundred removals the oldest mark gives way, so the documents never fill the account.
   for (let index = 0; index < 150; index++) {
-    removePrayer(savedPrayers("en").at(-1), 10000 + index);
+    removePrayer(savedPrayers("en").at(-1).text, 10000 + index);
     assert.equal(savePrayer(`Next ${index}`, { language: "en", now: 20000 + index }), "saved");
   }
   assert.equal(syncedDocuments().size, prayerLimits.items * 2);
