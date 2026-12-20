@@ -2,7 +2,7 @@
  * The Prayer of the Faithful usually has four intentions: for the Church, the world, people in
  * need, and the community. A team can leave some out and add others of its own.
  */
-import { validSource } from "./intentions.js?v=39";
+import { validSource } from "./intentions.js?v=40";
 
 export const furtherLimits = { items: 6, text: 600 };
 

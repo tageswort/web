@@ -32,3 +32,30 @@ test("a saved plan keeps its prayers either way", () => {
   chooseIntentionDrafts(true);
   assert.deepEqual(texts(makeDraft(context, saved)), ["Draft for church", "Draft for world", "For Maria.", "Draft for community"]);
 });
+
+test("the suggested prayers follow the readings and don't repeat from one Sunday to the next", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { liturgySuggestions } = await import("../public/assets/liturgy-suggestions.js");
+  const { themeVocabulary } = await import("../public/assets/repertoire.js");
+  const { default: english } = await import("../public/assets/locales/en.js");
+  const read = (path) => JSON.parse(readFileSync(new URL(`../public/api/${path}`, import.meta.url)));
+  assert.deepEqual(Object.keys(english.plan.themed).sort(), [...themeVocabulary].sort(), "a prayer for every theme");
+  const { celebrations } = read("reading-themes.json");
+  let before;
+  let sundays = 0;
+  const repeated = Object.fromEntries(parts.map((part) => [part, 0]));
+  for (const day of [2026, 2027].flatMap((year) => read(`calendar/${year}/us.json`).days)) {
+    if (new Date(`${day.date}T00:00:00Z`).getUTCDay() !== 0) continue;
+    const event = day.events.reduce((highest, item) => (item.rank > highest.rank ? item : highest));
+    const themes = celebrations[event.key][day.sunday_cycle];
+    const { intentions } = liturgySuggestions(day.season, { ...event, readings: { gospel: "" } }, { content: english.plan, themes, date: day.date });
+    const first = Object.fromEntries(parts.map((part) => [part, intentions[part][0][0]]));
+    assert.equal(first.church, english.plan.themed[themes[0]]);
+    for (const part of parts) repeated[part] += first[part] === before?.[part];
+    before = first;
+    sundays += 1;
+  }
+  assert.deepEqual([repeated.world, repeated.needs, repeated.community], [0, 0, 0]);
+  // Some neighbouring Sundays share their main theme.
+  assert.ok(repeated.church <= sundays / 8, String(repeated.church));
+});

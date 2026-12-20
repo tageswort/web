@@ -1,7 +1,7 @@
-import { formatCitation } from "./citations.js?v=39";
-import { formatDate, locale, t } from "./i18n.js?v=39";
-import { draftDate } from "./intentions.js?v=39";
-import { songParts, suggestSongs } from "./repertoire.js?v=39";
+import { formatCitation } from "./citations.js?v=40";
+import { formatDate, locale, t } from "./i18n.js?v=40";
+import { draftDate } from "./intentions.js?v=40";
+import { songParts, suggestSongs } from "./repertoire.js?v=40";
 
 // Each locale explains these passages in the same order.
 const reflectionPassages = {
@@ -26,12 +26,20 @@ export function themeNames(themes, names = locale.themes) {
   return themes.map((theme) => names[theme] ?? theme);
 }
 
+/** The usual intentions take turns, so that two Sundays in a row don't offer the same ones first. */
+function takeTurns(list, date) {
+  const turn = (date ? Math.floor(Date.parse(`${date}T00:00:00Z`) / (7 * 86400000)) : 0) % list.length;
+  return [...list.slice(turn), ...list.slice(0, turn)];
+}
+
 /** Music comes from the active song list. The other suggestions come with the language. */
 export function liturgySuggestions(season, event, { repertoire = null, content = locale.plan, themes = [], news = { world: [], needs: [] }, songLanguage, date } = {}) {
   // News drafts follow the usual intention, which stays the default, each with its reason and a link to the report.
   const fromNews = (list) => list.map(({ text, source }) => [text, [t("plan.newsReason", { outlet: source.outlet }),
     source.generated && t("plan.newsDate", { date: formatDate(draftDate(source.generated)) })].filter(Boolean).join(" "), source]);
   const describe = (shared) => t("plan.themesMatch", { themes: themeNames(shared).join(", ") });
+  const world = takeTurns(content.intentions.world, date);
+  const needs = takeTurns(content.intentions.needs, date);
   const gospel = gospelPassages.findIndex(([citation]) => event.readings.gospel.includes(citation));
   return {
     reflection: [
@@ -41,9 +49,11 @@ export function liturgySuggestions(season, event, { repertoire = null, content =
     music: Object.fromEntries(songParts.map((part) => [part, suggestSongs(repertoire, part, { key: event.key, season, themes, language: songLanguage, date }, 5, describe)])),
     intentions: {
       ...content.intentions,
-      church: [[content.church[season], content.churchReason], ...content.intentions.church],
-      world: [content.intentions.world[0], ...fromNews(news.world), ...content.intentions.world.slice(1)],
-      needs: [content.intentions.needs[0], ...fromNews(news.needs), ...content.intentions.needs.slice(1)],
+      // The prayer for the Church follows the readings. The one of the season comes next.
+      church: [...themes.map((theme) => [content.themed[theme], describe([theme])]), [content.church[season], content.churchReason], ...content.intentions.church],
+      world: [world[0], ...fromNews(news.world), ...world.slice(1)],
+      needs: [needs[0], ...fromNews(news.needs), ...needs.slice(1)],
+      community: takeTurns(content.intentions.community, date),
     },
   };
 }

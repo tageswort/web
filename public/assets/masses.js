@@ -18,6 +18,12 @@ export function massesOf(first, keys, read) {
   return [first, ...others.sort()];
 }
 
+/** The calendar, date, and language of a plan's key, such as "us.2026-12-25.es.m-abc" without the prefix. English has no code. */
+export function planSetting(key) {
+  const [calendar, date, ...rest] = key.split(".");
+  return { calendar, date, language: rest.find((part) => /^[a-z]{2,3}$/.test(part)) ?? "en" };
+}
+
 export function isMassOf(first, key) {
   return key === first || key.startsWith(first + marker);
 }

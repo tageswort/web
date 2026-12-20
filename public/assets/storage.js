@@ -3,7 +3,7 @@ export const novenaPrefix = "tageswort.novena.";
 /** The progress of the first novena, which keeps its key from before there were several. */
 export const rosaryKey = "tageswort.rosary";
 export const planPrefix = "tageswort.liturgy-plan.v1.";
-const modifiedKey = "tageswort.modified";
+export const modifiedKey = "tageswort.modified";
 const listeners = new Set();
 // Edits this page couldn't save, by key. They stay here until a later attempt succeeds.
 const unsaved = new Map();
@@ -24,6 +24,11 @@ function readStored(key, fallback) {
   } catch {
     return fallback;
   }
+}
+
+/** When the reader last edited a document, or undefined for one that was only generated. */
+export function lastEdit(key) {
+  return readLocal(modifiedKey, {})[key];
 }
 
 /** Reports changes made by sync ("sync"), another tab ("tab"), or this page ("user"). */
@@ -144,5 +149,6 @@ export function syncedDocuments() {
 }
 
 globalThis.addEventListener?.("storage", ({ key }) => {
-  if (key && isSynced(key)) notify(key, "tab");
+  // The times of the edits come in an event of their own, after the document.
+  if (key && (isSynced(key) || key === modifiedKey)) notify(key, "tab");
 });

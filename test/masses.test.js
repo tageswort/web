@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "../public/assets/masses.js";
+import { anotherMass, copyForMass, isMassOf, massesOf, removedMass, planSetting } from "../public/assets/masses.js";
 import { reconcile } from "../public/assets/sync.js";
 
 const first = "tageswort.liturgy-plan.v1.nz.2026-12-20";
@@ -37,4 +37,10 @@ test("removing a Mass reaches the account instead of being undone by it", () => 
   const plan = reconcile(new Map([[key, { value: removedMass, modified: "2026-12-18T06:00:00.000Z" }]]), [{ key, value: { service: {} }, modified_at: "2026-12-18T05:00:00.000Z" }]);
   assert.deepEqual(plan.push.map((row) => row.value), [removedMass]);
   assert.equal(plan.apply.length, 0);
+});
+
+test("a key tells the calendar, date, and language of its plan", () => {
+  assert.deepEqual(planSetting("us.2026-12-20"), { calendar: "us", date: "2026-12-20", language: "en" });
+  assert.deepEqual(planSetting("us-ascension-thursday.2026-12-20.es.m-abc12"), { calendar: "us-ascension-thursday", date: "2026-12-20", language: "es" });
+  assert.deepEqual(planSetting("be.2026-12-20.m-fil12"), { calendar: "be", date: "2026-12-20", language: "en" });
 });

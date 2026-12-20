@@ -275,3 +275,6 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 .status.free { border-color: var(--accent); background: var(--tab); color: var(--accent); }
 .status.link { background: var(--card); }
 .status.asked { border: 1px dashed var(--ink); }
+.plans-elsewhere { margin: 0 0 1rem; padding: 0.7rem 1rem; border-inline-start: 3px solid var(--accent); background: var(--card); }
+.plans-elsewhere p { margin: 0; }
+.plans-elsewhere p + p { margin-top: 0.4rem; }

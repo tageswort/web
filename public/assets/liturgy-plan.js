@@ -1,21 +1,22 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=39";
-import { formatCitation, readingLabel } from "./citations.js?v=39";
-import { formatDate, formatTime, formatWeekday, language, locale, t } from "./i18n.js?v=39";
-import { icon } from "./icons.js?v=39";
-import { feedbackLink } from "./feedback.js?v=39";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=39";
-import { newsIntentions, validSource } from "./intentions.js?v=39";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=39";
-import { anotherMass, copyForMass, isMassOf, massesOf, removedMass } from "./masses.js?v=39";
-import { songIndex, songProblems } from "./plan-check.js?v=39";
-import { planOutline } from "./plan-outline.js?v=39";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=39";
-import { readingText } from "./reading-text.js?v=39";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=39";
-import { songLabel, songLanguages } from "./repertoire.js?v=39";
-import { loadRepertoire, readingThemes } from "./songs.js?v=39";
-import { onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=39";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=39";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=40";
+import { formatCitation, readingLabel } from "./citations.js?v=40";
+import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=40";
+import { icon } from "./icons.js?v=40";
+import { feedbackLink } from "./feedback.js?v=40";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=40";
+import { newsIntentions, validSource } from "./intentions.js?v=40";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=40";
+import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=40";
+import { songIndex, songProblems } from "./plan-check.js?v=40";
+import { planOutline } from "./plan-outline.js?v=40";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=40";
+import { profileLabel, profiles } from "./profiles.js?v=40";
+import { readingText } from "./reading-text.js?v=40";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=40";
+import { songLabel, songLanguages } from "./repertoire.js?v=40";
+import { loadRepertoire, readingThemes } from "./songs.js?v=40";
+import { lastEdit, modifiedKey, onStorageChange, planPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=40";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=40";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -902,6 +903,27 @@ export function initLiturgyPlan(section, onPlan) {
       return [];
     }
   };
+  const elsewhere = section.querySelector("[data-plans-elsewhere]");
+  /** Plans the reader edited for the same day under another calendar or language. They are easily taken for lost after a change in Settings. */
+  function showElsewhere() {
+    const places = new Map();
+    for (const stored of context ? storedKeys() : []) {
+      if (!stored.startsWith(planPrefix) || !lastEdit(stored) || readLocal(stored, null)?.removed) continue;
+      const setting = planSetting(stored.slice(planPrefix.length));
+      if (setting.date !== context.date || !Object.hasOwn(profiles, setting.calendar) || !Object.hasOwn(languages, setting.language)) continue;
+      if (setting.calendar === context.calendar.id && setting.language === language) continue;
+      places.set(`${setting.calendar} ${setting.language}`, setting);
+    }
+    const names = new Intl.DisplayNames([language], { type: "language", fallback: "code" });
+    elsewhere.replaceChildren(...[...places.values()].map((setting) => {
+      const line = node("p", `${t("plan.elsewhere", { place: `${languageName(names, setting.language)} (${profileLabel(setting.calendar)})` })} `);
+      const link = node("a", t("plan.openElsewhere"));
+      link.href = `/?lang=${setting.language}&calendar=${setting.calendar}#liturgy/${setting.date}`;
+      line.append(link);
+      return line;
+    }));
+    elsewhere.hidden = !places.size;
+  }
   const masses = () => massesOf(first, [...storedKeys(), ...visitDrafts.keys()], read);
   const massNumber = () => masses().indexOf(key) + 1;
   // The plan on the screen: its key, its heading, and how it takes over another version.
@@ -1014,6 +1036,7 @@ export function initLiturgyPlan(section, onPlan) {
     if (context && (visitDrafts.has(key) || readLocal(key, null))) showDraft(false);
   }
   onStorageChange(({ key: changed, source }) => {
+    if (changed === modifiedKey || (source !== "user" && changed.startsWith(planPrefix))) showElsewhere();
     if (source === "user" || !changed.startsWith(planPrefix)) return;
     // An edit that still waits to be saved is newer than what another tab or device wrote.
     if (unsavedKeys().includes(changed)) return;
@@ -1051,5 +1074,6 @@ export function initLiturgyPlan(section, onPlan) {
     first = context && planPrefix + [context.calendar.id, context.date, ...(language === "en" ? [] : [language])].join(".");
     key = context && lastOpenMass();
     showSelection();
+    showElsewhere();
   };
 }
