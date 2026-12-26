@@ -4,7 +4,7 @@
  * the last edit of a document, so two devices that change the same prayer must not write to the
  * same one. This way both texts remain, also after a time offline.
  */
-import { prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=45";
+import { prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=46";
 
 export const prayerLimits = { items: 100, text: 600 };
 

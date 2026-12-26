@@ -17,6 +17,8 @@ The site uses the time zone and browser locale to suggest a calendar, and the br
 
 The Liturgy Helper covers the usual Eucharist only. Whatever a community adds to it, such as the Stations of the Cross, another prayer, or an event, goes into items of free text with a place in the celebration (`additions.js`). A timeline (`timeline.js`) can be switched on: it counts from the beginning of the Mass with minutes that can be changed.
 
+Every part of the Mass stands in its place in the plan, from the greeting to the dismissal (`mass-order.js`). Each opens to show who leads it, what fits the day, and the words of the people's prayers. Fixed rules decide about the Gloria, Alleluia, sequence, genuflection, and vestments from the calendar. The explanations are our own summaries with the numbers of the General Instruction of the Roman Missal; AI helped to draft them, and no Church authority has reviewed them. The words appear in Latin. Only the Apostles' Creed and the Our Father also appear in each language, in the usual words, because publishers hold the rights to modern translations of the Missal. The homily belongs to an ordained minister, so the planner suggests nothing for it.
+
 Readers can save up to 100 prayers of their own (`my-prayers.js`), from an intention in a plan or in Settings, and use them in any plan. Each one is a document of its own, and a changed prayer is a new document, so devices that sync don't overwrite each other's prayers, even if both change the same one. An AI draft can be saved only after someone has changed it.
 
 ## Languages and calendars

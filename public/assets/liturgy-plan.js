@@ -1,23 +1,24 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=45";
-import { formatCitation, readingLabel } from "./citations.js?v=45";
-import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=45";
-import { icon } from "./icons.js?v=45";
-import { feedbackLink } from "./feedback.js?v=45";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=45";
-import { newsIntentions, validSource } from "./intentions.js?v=45";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=45";
-import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=45";
-import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=45";
-import { songIndex, songProblems } from "./plan-check.js?v=45";
-import { planOutline } from "./plan-outline.js?v=45";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=45";
-import { profileLabel, profiles } from "./profiles.js?v=45";
-import { readingText } from "./reading-text.js?v=45";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=45";
-import { songLabel, songLanguages } from "./repertoire.js?v=45";
-import { loadRepertoire, readingThemes } from "./songs.js?v=45";
-import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=45";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=45";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=46";
+import { formatCitation, readingLabel } from "./citations.js?v=46";
+import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=46";
+import { icon } from "./icons.js?v=46";
+import { feedbackLink } from "./feedback.js?v=46";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=46";
+import { newsIntentions, validSource } from "./intentions.js?v=46";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=46";
+import { latinTexts, massOrder, ruleNumbers, vestments, withoutAmen } from "./mass-order.js?v=46";
+import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=46";
+import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=46";
+import { songIndex, songProblems } from "./plan-check.js?v=46";
+import { planOutline } from "./plan-outline.js?v=46";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=46";
+import { profileLabel, profiles } from "./profiles.js?v=46";
+import { readingText } from "./reading-text.js?v=46";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=46";
+import { songLabel, songLanguages } from "./repertoire.js?v=46";
+import { loadRepertoire, readingThemes } from "./songs.js?v=46";
+import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=46";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=46";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -185,6 +186,65 @@ function editField(label, entry, save, { options, multiline = false, name, repor
   return group;
 }
 
+/** The Vatican has the General Instruction in these languages; the others get the English one. */
+const instructionLanguages = { en: "en", es: "sp", fr: "fr", it: "it" };
+
+function orderIntro() {
+  const { intro, source } = locale.order;
+  const code = instructionLanguages[language] ?? "en";
+  const link = articleLink(`https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20030317_ordinamento-messale_${code}.html`, source);
+  link.hreflang = code === "sp" ? "es" : code;
+  const line = node("p", `${intro} `, "quiet");
+  line.dataset.orderIntro = "";
+  line.append(link, code === language || code === "sp" ? "." : ` ${locale.order.inEnglish}.`);
+  return line;
+}
+
+const partLabel = ({ name, state }) => locale.order.parts[name] + (state ? ` — ${locale.order[state]}` : "");
+
+/** What the people pray in this part: in their language where the text is free to use, and in Latin. */
+function peoplesWords(name) {
+  const { latin, traditional } = locale.order;
+  const own = name === "creed" ? locale.prayers.creed : name === "father" ? [locale.prayers.father[0], withoutAmen(locale.prayers.father[1])] : null;
+  const words = (text, lang, note) => {
+    const quote = node("blockquote", "", "mass-words");
+    const prayer = node("p", text);
+    prayer.lang = lang;
+    quote.append(prayer, node("p", note, "quiet"));
+    return quote;
+  };
+  const inLatin = words(latinTexts[name], "la", latin);
+  if (!own) return [inLatin];
+  const latinName = languageName(new Intl.DisplayNames([language], { type: "language", fallback: "code" }), "la");
+  return [node("h4", own[0]), words(own[1], language, traditional), node("h4", latinName), inLatin];
+}
+
+function ruleLine(rule, text = locale.order.rules[rule]) {
+  const line = node("p", text);
+  if (ruleNumbers[rule]) line.append(" ", node("span", locale.order.number.replace("{n}", ruleNumbers[rule]), "quiet"));
+  return line;
+}
+
+/** Parts of the Mass, each to open for who leads it, what fits the day, and the words of the people. */
+function massParts(parts) {
+  const list = node("div", "", "mass-parts");
+  list.append(...parts.map((part) => {
+    const details = node("details");
+    details.dataset.massPart = part.name;
+    details.append(node("summary", partLabel(part)), ...part.rules.map((rule) => ruleLine(rule)));
+    if (latinTexts[part.name] && part.state !== "notToday") details.append(...peoplesWords(part.name));
+    return details;
+  }));
+  return list;
+}
+
+const orderOf = ({ date, celebration }, readingSet) => massOrder({ key: celebration.id, season: celebration.season, date, readingSet });
+
+function vestmentsLine({ calendar, celebration }) {
+  const color = vestments(celebration.id, calendar.id);
+  return color && locale.order.vestments.replace("{color}", locale.order.colors[color]);
+}
+
 function languageName(names, code) {
   const name = names.of(code) ?? code;
   return name.charAt(0).toLocaleUpperCase(language) + name.slice(1);
@@ -265,10 +325,9 @@ function refillMusic(music, options, listSongs) {
   }
 }
 
-/** `sung` holds the fields for what people sing at a reading, such as the response of the psalm. */
-function readingFields(readings, draft, save, sung) {
+/** `sung` holds the fields for what people sing at a reading, such as the response of the psalm. A `sequence` follows the second reading. */
+function readingFields(readings, draft, save, sung = {}, sequence) {
   const group = node("div", "", "plan-field");
-  group.append(node("h4", t("plan.appointed")));
   const list = node("dl", "", "readings");
   for (const [key, choices] of Object.entries(readings)) {
     const label = readingLabel(key);
@@ -297,6 +356,14 @@ function readingFields(readings, draft, save, sung) {
     }
     citation.append(text, ...(sung[key] ? [sung[key]] : []));
     list.append(row);
+    if (key === "second_reading" && sequence) {
+      const place = node("div");
+      place.dataset.massPart = sequence.name;
+      const rules = node("dd");
+      rules.append(...sequence.rules.map((rule) => ruleLine(rule)));
+      place.append(node("dt", partLabel(sequence)), rules);
+      list.append(place);
+    }
   }
   group.append(list);
   return group;
@@ -321,8 +388,6 @@ const isSunday = (date) => new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
 // Their liturgy has an order of its own; All Souls has neither Gloria nor Creed.
 const ownOrder = new Set(["AshWednesday", "HolyThurs", "GoodFri", "EasterVigil", "AllSouls"]);
 const solemnity = 6;
-// General Instruction of the Roman Missal, no. 137.
-const genuflectionInCreed = new Set(["Christmas", "Annunciation"]);
 
 /** Why a day can't be planned as a usual Mass, as the key of a text, or nothing for Sundays and solemnities with all their readings. */
 export function planObstacle(day, event) {
@@ -473,9 +538,17 @@ function planForSharing(plan) {
   const music = (key) => plan.music[key].text.trim() && `${t(`plan.${key}`)} — ${plan.music[key].text.trim()}`;
   const psalm = plan.sung.psalm.text.trim();
   const acclamation = plan.sung.acclamation.text.trim();
-  const lectionary = Object.entries(plan.readings).flatMap(([key, reference]) => {
+  const order = orderOf(plan, plan.readingSet);
+  const sequence = order.word.find(({ name }) => name === "sequence");
+  const names = (parts) => parts.filter((part) => !part.advice && part !== sequence).map(partLabel).join(" · ");
+  const communion = order.eucharist.findIndex(({ name }) => name === "communion");
+  const kneels = order.word.some(({ rules }) => rules.includes("genuflect"));
+  const { palm_gospel: palmGospel, ...massReadings } = plan.readings;
+  const lectionary = Object.entries(massReadings).flatMap(([key, reference]) => {
     const line = (name, ...words) => `${readingLabel(name)} — ${words.filter(Boolean).join(" · ")}`;
     const citation = formatCitation(reference);
+    // The sequence stands before the Alleluia, which follows the second reading.
+    if (key === "second_reading" && sequence) return [line(key, citation), partLabel(sequence)];
     if (key === "responsorial_psalm") return line(key, citation, psalm);
     if (key === "gospel_acclamation") return line(key, acclamation, citation);
     return key === "gospel" && acclamation && !plan.readings.gospel_acclamation ? [line("gospel_acclamation", acclamation), line(key, citation)] : line(key, citation);
@@ -486,18 +559,18 @@ function planForSharing(plan) {
   const part = (place) => at(plan.timeline?.parts[place]?.begins, t(`plan.${place}`));
   const sections = [
     [t("plan.before"), added("before")],
-    [part("introductory"), [music("entrance"), t("plan.introductoryParts"), ...added("introductory")]],
-    [part("word"), [plan.themes?.length && `${t("plan.themes")} — ${themeNames(plan.themes).join(", ")}`, ...lectionary, t("plan.wordParts"), genuflectionInCreed.has(plan.celebration.id) && t("plan.genuflect"), plan.reflection.text.trim() && `${t("plan.reflection")} — ${plan.reflection.text.trim()}`, ...added("word")]],
+    [part("introductory"), [music("entrance"), palmGospel && `${readingLabel("palm_gospel")} — ${formatCitation(palmGospel)}`, names(order.introductory), ...added("introductory")]],
+    [part("word"), [plan.themes?.length && `${t("plan.themes")} — ${themeNames(plan.themes).join(", ")}`, ...lectionary, names(order.word), kneels && locale.order.rules.genuflect, plan.reflection.text.trim() && `${t("plan.reflection")} — ${plan.reflection.text.trim()}`, ...added("word")]],
     [part("faithful"), [plan.response.text.trim() && `${t("plan.response")} — ${plan.response.text.trim()}`, ...intents, ...added("faithful")]],
-    [part("eucharist"), [music("gifts"), t("plan.eucharistParts"), music("communion"), t("plan.afterCommunion"), ...added("eucharist")]],
-    [part("concluding"), [t("plan.concludingParts"), music("closing"), ...added("concluding")]],
+    [part("eucharist"), [music("gifts"), names(order.eucharist.slice(0, communion)), music("communion"), names(order.eucharist.slice(communion)), ...added("eucharist")]],
+    [part("concluding"), [names(order.concluding), music("closing"), ...added("concluding")]],
     [t("plan.after"), added("after")],
     [t("plan.timeline"), plan.timeline ? [t("plan.ends", { time: formatTime(plan.timeline.ends) })] : []],
   ].filter(([, lines]) => lines.length);
   if (plan.ministers.text.trim()) sections.push([t("plan.ministers"), [plan.ministers.text.trim()]]);
   return {
     title: plan.celebration.name,
-    meta: [date, plan.readingSet && readingLabel(plan.readingSet), plan.calendar.label, plan.service.text.trim()].filter(Boolean).join(" · "),
+    meta: [date, plan.readingSet && readingLabel(plan.readingSet), plan.calendar.label, vestmentsLine(plan), plan.service.text.trim()].filter(Boolean).join(" · "),
     sections: sections.map(([title, lines]) => [title, lines.filter(Boolean)]),
   };
 }
@@ -802,7 +875,6 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     card.append(node("h3", title), ...children);
     return card;
   };
-  const parts = (key) => node("p", t(`plan.${key}`), "quiet");
   const redrawAt = (selector) => {
     save();
     redraw();
@@ -860,21 +932,28 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     restore.dataset.restoreIntention = key;
     return restore;
   }));
+  const order = orderOf(context, draft.readingSet);
+  const communion = order.eucharist.findIndex(({ name }) => name === "communion");
+  const sequence = order.word.find(({ name }) => name === "sequence");
+  const day = node("div", "", "plan-day");
+  const vestmentsOfDay = vestmentsLine(context);
+  day.append(...(vestmentsOfDay ? [ruleLine("vestments", vestmentsOfDay)] : []), ...order.details.map((rule) => ruleLine(rule)));
+  const { palm_gospel: palmGospel, ...massReadings } = readings;
   const liturgySections = [
-    section(t("plan.details"), ...(context.readingSets.length ? [readingSetField(context, draft, changeReadingSet)] : []), massDayField(context, draft, changeMassDay), edit("service", null, t("plan.parish")), edit("ministers", null, t("plan.ministers"), { multiline: true }),
+    section(t("plan.details"), ...(day.childElementCount ? [day] : []), ...(context.readingSets.length ? [readingSetField(context, draft, changeReadingSet)] : []), massDayField(context, draft, changeMassDay), edit("service", null, t("plan.parish")), edit("ministers", null, t("plan.ministers"), { multiline: true }),
       ...(context.songLanguages.length > 1 ? [songLanguageField(context, draft, changeSongLanguage)] : [])),
-    section(t("plan.introductory"), music("entrance"), parts("introductoryParts")),
+    section(t("plan.introductory"), music("entrance"), ...(palmGospel ? [readingFields({ palm_gospel: palmGospel }, draft, save)] : []), massParts(order.introductory)),
     section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
-      readingFields(readings, draft, save, {
+      node("h4", t("plan.appointed")), readingFields(massReadings, draft, save, {
         responsorial_psalm: edit("sung", "psalm", t("plan.psalmResponse"), { multiline: true, limit: 200, placeholder: t("plan.psalmHint") }),
         gospel_acclamation: edit("sung", "acclamation", t("plan.acclamationText"), { multiline: true, limit: 200 }),
-      }), parts("wordParts"), ...(genuflectionInCreed.has(context.celebration.id) ? [parts("genuflect")] : []),
+      }, sequence), massParts(order.word.filter((part) => part !== sequence)),
       edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true }), node("p", t("plan.reflectionHint"), "quiet")),
-    section(t("plan.faithful"),
+    section(t("plan.faithful"), massParts(order.faithful),
       node("p", [t(holdsDrafts ? "plan.faithfulHint" : "plan.ownIntentions"), intentionDrafts && context.news && t("plan.newsHint"), intentionDrafts && t("plan.draftsRemembered")].filter(Boolean).join(" "), "quiet"), draftActions,
       edit("response", null, t("plan.response"), { multiline: true, limit: 200 }), ...usualIntentions, ...furtherIntentions, intentionActions),
-    section(t("plan.eucharist"), music("gifts"), parts("eucharistParts"), music("communion"), parts("afterCommunion")),
-    section(t("plan.concluding"), parts("concludingParts"), music("closing")),
+    section(t("plan.eucharist"), music("gifts"), massParts(order.eucharist.slice(0, communion)), music("communion"), massParts(order.eucharist.slice(communion))),
+    section(t("plan.concluding"), massParts(order.concluding), music("closing")),
   ];
   const additions = draft.additions.map((item, index) => additionField(item, index + 1, (key, label, options) => {
     const group = editField(label, item[key], save, { name: `additions.${item.id}.${key}`, ...options });
@@ -911,7 +990,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   }, t("feedback.draft")));
   outline = planOutline(t("plan.outline"), [...liturgySections, sharing.card]);
   showTimes();
-  target.replaceChildren(outline.nav, heading, occasion, ...liturgySections, sharing.card, report);
+  target.replaceChildren(outline.nav, heading, occasion, orderIntro(), ...liturgySections, sharing.card, report);
   outline.follow();
   return {
     heading,
@@ -1058,6 +1137,12 @@ export function initLiturgyPlan(section, onPlan) {
     tools.hidden = false;
   }
 
+  // The parts of the Mass that the reader opened stay open when the same plan is drawn again.
+  const openParts = () => [...target.querySelectorAll("details[data-mass-part][open]")].map((part) => part.dataset.massPart);
+  const openAgain = (names) => {
+    for (const name of names) target.querySelector(`details[data-mass-part="${name}"]`)?.setAttribute("open", "");
+  };
+
   function showDraft(focus) {
     const draftKey = key;
     const stored = readLocal(draftKey, null);
@@ -1069,7 +1154,11 @@ export function initLiturgyPlan(section, onPlan) {
       labelMasses();
     };
     // Whatever draws the plan, `shown` has to be that drawing, or changes from another tab reach fields nobody sees.
-    const draw = () => { shown = { key: draftKey, ...renderDraft(target, context.forSet(draft.readingSet), draft, save, massNumber, draw) }; };
+    const draw = () => {
+      const open = shown?.key === draftKey ? openParts() : [];
+      shown = { key: draftKey, ...renderDraft(target, context.forSet(draft.readingSet), draft, save, massNumber, draw) };
+      openAgain(open);
+    };
     draw();
     onPlan(true);
     showMasses();
@@ -1117,7 +1206,9 @@ export function initLiturgyPlan(section, onPlan) {
     }
     // Drawing the plan again would lose the field someone is typing in.
     const { dataset: { planField } = {}, selectionStart, selectionEnd } = target.contains(document.activeElement) ? document.activeElement : {};
+    const open = shown?.key === key ? openParts() : [];
     showSelection();
+    openAgain(open);
     const field = planField && target.querySelector(`[data-plan-field="${planField}"]`);
     if (field) {
       field.focus({ preventScroll: true });

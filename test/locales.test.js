@@ -25,7 +25,7 @@ test("the language menu offers every locale", () => {
 
 for (const locale of translations) {
   test(`${locale.code} translates everything`, () => {
-    for (const part of ["ui", "readings", "mysteries", "prayers", "themes"]) {
+    for (const part of ["ui", "readings", "mysteries", "prayers", "themes", "order"]) {
       assert.deepEqual(shape(locale[part]), shape(english[part]), part);
     }
     // Songs live in song lists, so every language plans with the same structure.
