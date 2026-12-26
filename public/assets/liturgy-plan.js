@@ -1,23 +1,23 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=44";
-import { formatCitation, readingLabel } from "./citations.js?v=44";
-import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=44";
-import { icon } from "./icons.js?v=44";
-import { feedbackLink } from "./feedback.js?v=44";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=44";
-import { newsIntentions, validSource } from "./intentions.js?v=44";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=44";
-import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=44";
-import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=44";
-import { songIndex, songProblems } from "./plan-check.js?v=44";
-import { planOutline } from "./plan-outline.js?v=44";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=44";
-import { profileLabel, profiles } from "./profiles.js?v=44";
-import { readingText } from "./reading-text.js?v=44";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=44";
-import { songLabel, songLanguages } from "./repertoire.js?v=44";
-import { loadRepertoire, readingThemes } from "./songs.js?v=44";
-import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=44";
-import { schedule, timeIn, validTimeline } from "./timeline.js?v=44";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=45";
+import { formatCitation, readingLabel } from "./citations.js?v=45";
+import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=45";
+import { icon } from "./icons.js?v=45";
+import { feedbackLink } from "./feedback.js?v=45";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=45";
+import { newsIntentions, validSource } from "./intentions.js?v=45";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=45";
+import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=45";
+import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=45";
+import { songIndex, songProblems } from "./plan-check.js?v=45";
+import { planOutline } from "./plan-outline.js?v=45";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=45";
+import { profileLabel, profiles } from "./profiles.js?v=45";
+import { readingText } from "./reading-text.js?v=45";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=45";
+import { songLabel, songLanguages } from "./repertoire.js?v=45";
+import { loadRepertoire, readingThemes } from "./songs.js?v=45";
+import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=45";
+import { schedule, timeIn, validTimeline } from "./timeline.js?v=45";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -404,7 +404,8 @@ export function makeDraft(context, saved) {
       const prior = saved?.readings?.[key];
       return [key, choices.includes(prior) ? prior : choices[0]];
     })),
-    reflection: draftEntry(saved?.reflection, suggestions.reflection),
+    // Starts empty: after the homily on a printed plan, a passage nobody chose could look like a replacement for it.
+    reflection: draftEntry(saved?.reflection ?? { text: "" }, suggestions.reflection),
     music: draftMusic(musicFor(songLanguage), saved?.music),
     // Drafts written with AI only come in when the reader asks for them; otherwise the fields start empty.
     intentions: Object.fromEntries(intentionParts.map((key) =>
@@ -868,7 +869,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
         responsorial_psalm: edit("sung", "psalm", t("plan.psalmResponse"), { multiline: true, limit: 200, placeholder: t("plan.psalmHint") }),
         gospel_acclamation: edit("sung", "acclamation", t("plan.acclamationText"), { multiline: true, limit: 200 }),
       }), parts("wordParts"), ...(genuflectionInCreed.has(context.celebration.id) ? [parts("genuflect")] : []),
-      edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true })),
+      edit("reflection", null, t("plan.reflection"), { options: suggestions.reflection, multiline: true }), node("p", t("plan.reflectionHint"), "quiet")),
     section(t("plan.faithful"),
       node("p", [t(holdsDrafts ? "plan.faithfulHint" : "plan.ownIntentions"), intentionDrafts && context.news && t("plan.newsHint"), intentionDrafts && t("plan.draftsRemembered")].filter(Boolean).join(" "), "quiet"), draftActions,
       edit("response", null, t("plan.response"), { multiline: true, limit: 200 }), ...usualIntentions, ...furtherIntentions, intentionActions),

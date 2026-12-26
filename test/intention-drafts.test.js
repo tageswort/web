@@ -7,7 +7,7 @@ const { makeDraft } = await import("../public/assets/liturgy-plan.js");
 const { chooseIntentionDrafts } = await import("../public/assets/preferences.js");
 
 const parts = ["church", "world", "needs", "community"];
-const suggestions = { reflection: [], intentions: Object.fromEntries(parts.map((part) => [part, [[`Draft for ${part}`, "why"]]])) };
+const suggestions = { reflection: [["Isaiah 40:3", "why"]], intentions: Object.fromEntries(parts.map((part) => [part, [[`Draft for ${part}`, "why"]]])) };
 const context = {
   celebration: { season: "ADVENT" }, readingSets: [], songLanguages: [], usualSet: "",
   forSet: () => ({ readings: {}, suggestions, musicFor: () => ({ entrance: [["Song"]], gifts: [], communion: [], closing: [] }) }),
@@ -58,4 +58,10 @@ test("the suggested prayers follow the readings and don't repeat from one Sunday
   assert.deepEqual([repeated.world, repeated.needs, repeated.community], [0, 0, 0]);
   // Some neighbouring Sundays share their main theme.
   assert.ok(repeated.church <= sundays / 8, String(repeated.church));
+});
+
+// The homily belongs to the priest or deacon, so no plan fills the place after it on its own.
+test("a new plan has no reflection passage, and a saved one stays", () => {
+  assert.equal(makeDraft(context, null).reflection.text, "");
+  assert.deepEqual(makeDraft(context, { reflection: { text: "Isaiah 40:3" } }).reflection, { text: "Isaiah 40:3", reason: "why" });
 });
