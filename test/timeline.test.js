@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { writtenAdditions } from "../public/assets/additions.js";
-import { schedule, timeIn, usualMinutes, validTimeline } from "../public/assets/timeline.js";
+import { schedule, startDiffers, startFrom, timeIn, usualMinutes, validTimeline } from "../public/assets/timeline.js";
 
 const item = (id, place, title = id) => ({ id, place, title: { text: title }, notes: { text: "" } });
 
@@ -26,9 +26,43 @@ test("what comes before Mass counts back, and additions stand in their place", (
 test("a vigil can cross midnight, and broken values fall back", () => {
   assert.equal(schedule(validTimeline({ start: "23:30" }), []).ends, "00:30");
   assert.equal(schedule(validTimeline({ start: "00:05" }, []), [item("a", "before")]).rows[0].begins, "23:55");
-  for (const broken of [undefined, null, "x", { start: "25:00", minutes: { word: -1 }, on: "yes" }]) assert.deepEqual(validTimeline(broken), { on: false, start: "10:00", minutes: usualMinutes });
+  for (const broken of [undefined, null]) assert.deepEqual(validTimeline(broken), { on: false, start: "10:00", by: "", minutes: usualMinutes });
+  for (const broken of ["x", { start: "25:00", minutes: { word: -1 }, on: "yes", by: "me" }]) assert.deepEqual(validTimeline(broken), { on: false, start: "10:00", by: undefined, minutes: usualMinutes });
 });
 
 test("the beginning comes from the service details when they hold a time", () => {
   assert.deepEqual(["St Mary, 18:30", "Sunday 9.15", "10h30", "Parish 7:00 pm", "12:15 am", "Room 12", "25:10", "", undefined].map(timeIn), ["18:30", "09:15", "10:30", "19:00", "00:15", undefined, undefined, undefined, undefined]);
+});
+
+test("a time is read the way people write it", () => {
+  const notes = { "St. Mary, 10 am": "10:00", "9am": "09:00", "7 p.m.": "19:00", "Messe 18 Uhr": "18:00", "18h": "18:00", "19.00 uur": "19:00", "24.12., 18:00": "18:00",
+    "18:30 am Samstag": "18:30", "10 am Sonntag": undefined, "2 Lektoren": undefined, "Halle 3": undefined };
+  for (const [note, time] of Object.entries(notes)) assert.equal(timeIn(note), time, note);
+});
+
+test("the beginning follows the service details until the team sets it", () => {
+  const follow = (timeline, service) => startFrom(timeline, service, { edited: true });
+  const inferred = follow(validTimeline(), "A 18:00");
+  assert.deepEqual([inferred.start, inferred.by], ["18:00", ""]);
+  assert.equal(follow(inferred, "A 19:00").start, "19:00");
+  assert.equal(follow(inferred, "A").start, "18:00", "no time says nothing");
+  assert.equal(follow({ ...inferred, start: "17:45", by: "hand" }, "A 19:00").start, "17:45");
+  const copied = follow({ ...inferred, by: "copy" }, "B 07:00");
+  assert.deepEqual([copied.start, copied.by], ["07:00", ""]);
+});
+
+test("a plan saved before keeps its beginning", () => {
+  const saved = (start, service) => startFrom(validTimeline({ on: true, start }), service);
+  assert.deepEqual([saved("18:00", "B 07:00").start, saved("18:00", "B 07:00").by], ["18:00", "hand"]);
+  assert.equal(saved("07:00", "B 07:00").by, "");
+  assert.equal(saved("10:00", "B").by, "");
+});
+
+test("a beginning that could be wrong is noticed", () => {
+  const at = (start, by = "") => ({ on: true, start, by });
+  assert.equal(startDiffers(at("18:00", "hand"), "B 07:00"), true);
+  assert.equal(startDiffers(at("07:00"), "B 07:00"), false);
+  assert.equal(startDiffers(at("18:00", "copy"), "Dawn Mass"), true, "still the time of the other Mass");
+  assert.equal(startDiffers(at("18:00", "hand"), "Dawn Mass"), false);
+  assert.equal(startDiffers({ ...at("18:00", "hand"), on: false }, "B 07:00"), false);
 });

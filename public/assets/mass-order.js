@@ -9,9 +9,9 @@ export const ruleNumbers = {
   readers: "57–59", psalm: 61, alleluia: 62, lentAcclamation: 62, passion: null, sequence: 64, optionalSequence: 64,
   homily: 66, homilySunday: 66, creed: "68, 137", bow: 137, genuflect: 137, apostlesCreed: null, baptismalPromises: null,
   intentionsLed: 71, intentionsOrder: 70, intentionsStyle: 71,
-  gifts: 73, offerings: "77, 146", preface: "78–79, 148", holy: 79, eucharisticPrayer: 147, prayerChoice: 365, mystery: 151,
+  gifts: 73, offerings: "77, 146", preface: "78–79, 148", holy: 79, eucharisticPrayer: 147, prayerChoice: 365, mystery: 151, doxology: "79, 151",
   father: 81, peace: 82, lamb: 83, invitation: 157, communion: 86, communionMinisters: 162, thanksgiving: 88, postcommunion: 89,
-  announcements: 90, blessing: 90, lentBlessing: null, dismissal: 90, doubleAlleluia: null,
+  announcements: 90, blessing: 90, lentBlessing: null, overPeople: null, dismissal: 90, doubleAlleluia: null,
   adventDecoration: "305, 313", lentDecoration: "305, 313", vestments: 346,
 };
 
@@ -46,18 +46,26 @@ export function vestments(key, calendar) {
   return white.has(key) || /^Easter[2-7]$/.test(key) ? "white" : undefined;
 }
 
+// Dioceses there say that the prayer over the people is required on the Sundays of Lent. Elsewhere the local Missal decides.
+const prayerOverPeople = new Set(["us", "us-ascension-thursday"]);
+
 const isSunday = (date) => new Date(`${date}T00:00:00Z`).getUTCDay() === 0;
 
 /**
  * The parts of a Mass by section. A part has the names of its `rules`, a `state` such as "notToday" if there is
- * one, and `advice` when it only explains and isn't a part to print. `season` and `key` come from the calendar.
+ * one, `advice` when it only explains and isn't a part to print, and `within` when it belongs to the part of that
+ * name. `season` and `key` come from the calendar, whose id is `calendar`.
  */
-export function massOrder({ key, season, date, readingSet = "" }) {
+export function massOrder({ key, season, date, calendar, readingSet = "" }) {
   const isPalmSunday = key === "PalmSun";
   const isPenitential = penitentialSunday.test(key);
   const isDay = readingSet !== "vigil";
   const mustHaveSequence = key === "Easter" || (key === "Pentecost" && isDay);
   const part = (name, rules = [name], more = {}) => ({ name, rules, ...more });
+  const isLentSunday = isPenitential && season === "LENT";
+  const needsPrayer = isLentSunday && prayerOverPeople.has(calendar);
+  // The Eucharistic Prayer goes from the Preface to the great Amen (General Instruction, no. 79).
+  const inPrayer = (name) => part(name, [name], { within: "eucharisticPrayer" });
   const kneels = key === "Christmas" || key === "Annunciation";
   return {
     // What the whole team should know first. Laetare Sunday and solemnities are exceptions from the rule for Lent.
@@ -78,12 +86,14 @@ export function massOrder({ key, season, date, readingSet = "" }) {
     ],
     faithful: [part("intentions", ["intentionsLed", "intentionsOrder", "intentionsStyle"], { advice: true })],
     eucharist: [
-      part("gifts"), part("offerings"), part("preface"), part("holy"), part("eucharisticPrayer", ["eucharisticPrayer", "prayerChoice"]), part("mystery"),
+      part("gifts"), part("offerings"),
+      part("eucharisticPrayer", ["eucharisticPrayer", "prayerChoice"]), inPrayer("preface"), inPrayer("holy"), inPrayer("mystery"), inPrayer("doxology"),
       part("father"), part("peace"), part("lamb"), part("communion", ["invitation", "communion", "communionMinisters", "thanksgiving"]), part("postcommunion"),
     ],
     concluding: [
       part("announcements"),
-      part("blessing", ["blessing", ...(isPenitential && season === "LENT" ? ["lentBlessing"] : [])]),
+      ...(needsPrayer ? [part("overPeople")] : []),
+      part("blessing", ["blessing", ...(isLentSunday && !needsPrayer ? ["lentBlessing"] : [])]),
       part("dismissal", ["dismissal", ...(["Easter", "Easter2", "Pentecost"].includes(key) ? ["doubleAlleluia"] : [])]),
     ],
   };

@@ -44,3 +44,9 @@ test("a key tells the calendar, date, and language of its plan", () => {
   assert.deepEqual(planSetting("us-ascension-thursday.2026-12-20.es.m-abc12"), { calendar: "us-ascension-thursday", date: "2026-12-20", language: "es" });
   assert.deepEqual(planSetting("be.2026-12-20.m-fil12"), { calendar: "be", date: "2026-12-20", language: "en" });
 });
+
+test("another Mass takes over the minutes, but its beginning is only the one of the first", () => {
+  const timeline = { on: true, start: "18:00", by: "hand", minutes: { word: 30 } };
+  assert.deepEqual(copyForMass({ timeline }).timeline, { ...timeline, by: "copy" });
+  assert.equal(timeline.by, "hand");
+});

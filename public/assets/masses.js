@@ -28,8 +28,8 @@ export function isMassOf(first, key) {
   return key === first || key.startsWith(first + marker);
 }
 
-/** A copy of a plan for another Mass: the same songs and prayers, but usually other ministers. */
+/** A copy of a plan for another Mass: the same songs, prayers, and minutes, but usually other ministers and another time. */
 export function copyForMass(draft) {
   const { acknowledged, ...copy } = structuredClone(draft);
-  return { ...copy, ministers: { text: "" } };
+  return { ...copy, ministers: { text: "" }, ...(copy.timeline ? { timeline: { ...copy.timeline, by: "copy" } } : {}) };
 }

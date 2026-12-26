@@ -18,12 +18,34 @@ const asTime = (minutes) => {
   return [Math.floor(inDay / 60), inDay % 60].map((part) => String(part).padStart(2, "0")).join(":");
 };
 
+// "18:30", "9.15", "10h30", "7 pm", "18 Uhr", or "18h". In German, "am" before a noun means "on the".
+const clock = /(?<![\d.:])(\d{1,2})(?:[:.h](\d{2})(?!\d))?(?:\s*([Aa]\.?[Mm]\b(?!\.?\s+\p{Lu})|[Pp]\.?[Mm]\b|[Uu]hr\b|[Uu]ur\b|h\b))?/gu;
+
 /** The time in a note such as "St Mary, 18:30", if there is one. */
 export function timeIn(text = "") {
-  const [, hour, minute, half] = text.match(/(?:^|[^\d])(\d{1,2})[:.h](\d{2})(?!\d)\s*(am|pm)?/i) ?? [];
-  if (!hour) return undefined;
-  const time = `${String(Number(hour) % (half ? 12 : 24) + (half?.toLowerCase() === "pm" ? 12 : 0)).padStart(2, "0")}:${minute}`;
-  return Number(hour) < 24 && isTime(time) ? time : undefined;
+  for (const [, hour, minute, word = ""] of text.matchAll(clock)) {
+    if (!minute && !word) continue;
+    const half = Number(hour) <= 12 && word.toLowerCase().match(/^[ap](?=\.?m)/)?.[0];
+    const time = `${String(half ? Number(hour) % 12 + (half === "p" ? 12 : 0) : Number(hour)).padStart(2, "0")}:${minute ?? "00"}`;
+    if (isTime(time)) return time;
+  }
+  return undefined;
+}
+
+/**
+ * The time follows the service details until the team sets it. `by` says where it comes from: "hand" for a time the
+ * team set, "copy" for the time of another Mass, or "". Older plans don't say, so a time of their own stays.
+ */
+export function startFrom(timeline, service, { edited = false } = {}) {
+  const said = timeIn(service);
+  if (timeline.by === undefined) return { ...timeline, by: [said, validTimeline().start].includes(timeline.start) ? "" : "hand" };
+  return edited && said && timeline.by !== "hand" ? { ...timeline, start: said, by: "" } : timeline;
+}
+
+/** Whether the time could be wrong: the service details name another one, or it still comes from another Mass. */
+export function startDiffers({ on, start, by }, service) {
+  const said = timeIn(service);
+  return on && (said ? said !== start : by === "copy");
 }
 
 export function validTimeline(saved, additions = []) {
@@ -31,7 +53,8 @@ export function validTimeline(saved, additions = []) {
   for (const key of [...Object.keys(usualMinutes), ...additions.map(({ id }) => id)]) {
     if (isMinutes(saved?.minutes?.[key])) minutes[key] = saved.minutes[key];
   }
-  return { on: saved?.on === true, start: isTime(saved?.start) ? saved.start : "10:00", minutes };
+  const by = saved ? ["", "hand", "copy"].find((source) => source === saved.by) : "";
+  return { on: saved?.on === true, start: isTime(saved?.start) ? saved.start : "10:00", by, minutes };
 }
 
 /** Every part and written addition in order, each with when it begins and how long it takes. */

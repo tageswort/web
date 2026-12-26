@@ -217,6 +217,7 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 .mass-parts { border-top: 1px solid var(--line); }
 .mass-parts details { border-bottom: 1px solid var(--line); }
 .mass-parts summary { padding: 0.6rem 0; cursor: pointer; }
+.mass-parts [data-within] { margin-inline-start: 1.2rem; }
 .mass-parts details[open] summary { font-weight: 600; }
 .mass-parts details > :not(summary) { margin-bottom: 0.7rem; }
 .plan-day { display: grid; gap: 0.4rem; }

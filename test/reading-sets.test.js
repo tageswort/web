@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { massDate, planObstacle, readingSets } from "../public/assets/liturgy-plan.js";
+import { massDate, massDays, planObstacle, readingSets } from "../public/assets/liturgy-plan.js";
 import { profiles } from "../public/assets/profiles.js";
 
 const mass = { first_reading: "Acts 2:1-11", responsorial_psalm: "Psalm 104:1", second_reading: "Galatians 5:16-25", gospel: "John 15:26-27" };
@@ -58,4 +58,13 @@ test("a Mass on the evening before has that date", () => {
   assert.equal(massDate("2026-12-25", { readingSet: "day" }), "2026-12-25");
   assert.equal(massDate("2027-01-01", { massDay: "before" }), "2026-12-31");
   assert.equal(massDate("2026-12-20"), "2026-12-20");
+});
+
+test("a Mass is only offered on a day when it can be celebrated", () => {
+  const days = (id, sets, set) => massDays({ celebration: { id }, readingSets: sets }, set);
+  const christmas = ["vigil", "night", "dawn", "day"];
+  assert.deepEqual(christmas.map((set) => days("Christmas", christmas, set)), [["before"], ["before", "same"], ["same"], ["same"]]);
+  assert.deepEqual(["vigil", "day"].map((set) => days("Pentecost", ["vigil", "day"], set)), [["before"], ["same"]]);
+  assert.deepEqual(days("Easter", [], undefined), ["same"], "the evening before belongs to the Easter Vigil");
+  assert.deepEqual(days("OrdSunday3", [], undefined), ["before", "same"], "a Saturday evening Mass");
 });

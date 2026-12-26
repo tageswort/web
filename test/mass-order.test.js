@@ -111,7 +111,7 @@ test("a usual Sunday has its parts in this order", () => {
     ["greeting", "penitential", "kyrie", "gloria", "collect"],
     ["readers", "homily", "creed"],
     ["intentions"],
-    ["gifts", "offerings", "preface", "holy", "eucharisticPrayer", "mystery", "father", "peace", "lamb", "communion", "postcommunion"],
+    ["gifts", "offerings", "eucharisticPrayer", "preface", "holy", "mystery", "doxology", "father", "peace", "lamb", "communion", "postcommunion"],
     ["announcements", "blessing", "dismissal"],
   ]);
 });
@@ -123,9 +123,9 @@ test("each rule names its place in the General Instruction", () => {
     readers: "57–59", psalm: 61, alleluia: 62, lentAcclamation: 62, passion: null, sequence: 64, optionalSequence: 64,
     homily: 66, homilySunday: 66, creed: "68, 137", bow: 137, genuflect: 137, apostlesCreed: null, baptismalPromises: null,
     intentionsLed: 71, intentionsOrder: 70, intentionsStyle: 71,
-    gifts: 73, offerings: "77, 146", preface: "78–79, 148", holy: 79, eucharisticPrayer: 147, prayerChoice: 365, mystery: 151,
+    gifts: 73, offerings: "77, 146", preface: "78–79, 148", holy: 79, eucharisticPrayer: 147, prayerChoice: 365, mystery: 151, doxology: "79, 151",
     father: 81, peace: 82, lamb: 83, invitation: 157, communion: 86, communionMinisters: 162, thanksgiving: 88, postcommunion: 89,
-    announcements: 90, blessing: 90, lentBlessing: null, dismissal: 90, doubleAlleluia: null,
+    announcements: 90, blessing: 90, lentBlessing: null, overPeople: null, dismissal: 90, doubleAlleluia: null,
     adventDecoration: "305, 313", lentDecoration: "305, 313", vestments: 346,
   });
 });
@@ -145,4 +145,29 @@ test("the Latin prayers are the ones that were checked", () => {
     communion: "f2b4fc01eeee1ec8",
   };
   assert.deepEqual(Object.fromEntries(Object.entries(latinTexts).map(([name, text]) => [name, createHash("sha256").update(text).digest("hex").slice(0, 16)])), digests);
+});
+
+test("the prayer over the people is a part of its own on the Sundays of Lent in the United States", () => {
+  const concluding = (celebration) => massOrder(celebration).concluding.map(({ name }) => name);
+  for (const calendar of ["us", "us-ascension-thursday"]) {
+    const lent = celebrations.filter((celebration) => celebration.calendar === calendar && concluding(celebration).includes("overPeople"));
+    assert.deepEqual(lent.map(({ key }) => key), ["Lent1", "Lent2", "Lent3", "Lent4", "Lent5", "PalmSun", "Lent1", "Lent2", "Lent3", "Lent4", "Lent5", "PalmSun"], calendar);
+    for (const celebration of lent) {
+      assert.deepEqual(concluding(celebration), ["announcements", "overPeople", "blessing", "dismissal"]);
+      assert.deepEqual(find(celebration, "blessing").rules, ["blessing"]);
+    }
+  }
+  // Elsewhere the local Missal decides, and a solemnity in Lent has no such prayer.
+  assert.deepEqual(find(sunday("Lent1", "LENT", { calendar: "nz" }), "blessing").rules, ["blessing", "lentBlessing"]);
+  assert.ok(!concluding(sunday("Lent1", "LENT", { calendar: "nz" })).includes("overPeople"));
+  assert.ok(!concluding({ key: "StJoseph", season: "LENT", date: "2027-03-19", calendar: "us" }).includes("overPeople"));
+});
+
+test("the Eucharistic Prayer goes from the Preface to the great Amen", () => {
+  const { eucharist } = massOrder(sunday("OrdSunday3"));
+  assert.deepEqual(eucharist.filter(({ within }) => within === "eucharisticPrayer").map(({ name }) => name), ["preface", "holy", "mystery", "doxology"]);
+});
+
+test("the two creeds have names of their own in every language", () => {
+  for (const { order } of locales) assert.notEqual(order.apostlesCreed, order.niceneCreed);
 });
