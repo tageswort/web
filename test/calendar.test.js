@@ -60,12 +60,26 @@ test("the suggested calendar follows the reader's location", () => {
   assert.equal(suggestProfile("Europe/London", ["en-GB"]), "gb-england-wales");
   assert.equal(suggestProfile("America/New_York", ["en-US"]), "us");
   assert.equal(suggestProfile("Asia/Tokyo", ["pt-BR", "en-US"]), "br");
-  assert.equal(suggestProfile("Europe/Zurich", ["de-CH", "de"]), "de");
+  // Switzerland has a calendar for each language region.
+  assert.equal(suggestProfile("Europe/Zurich", ["de-CH", "de"]), "ch");
+  assert.equal(suggestProfile("Europe/Zurich", ["fr-CH", "de"]), "ch-fr");
+  assert.equal(suggestProfile("Europe/Zurich", ["it", "de"]), "ch-it");
+  assert.equal(suggestProfile("Europe/Zurich", ["en-GB"]), "ch");
+  assert.equal(suggestProfile("Asia/Tokyo", ["fr-CH"]), "ch-fr");
+  // A language code isn't a country: ca is Catalan, ch is Chamorro.
+  assert.equal(suggestProfile("Asia/Tokyo", ["ca", "es-ES"]), "es");
+  assert.equal(suggestProfile("Pacific/Guam", ["ch", "en-US"]), "us");
   assert.equal(suggestProfile("Asia/Tokyo", ["ja-JP"]), "nz");
   assert.equal(suggestProfile("Asia/Jakarta", ["en-US"]), "id");
   // Indonesians abroad follow the calendar where they go to Mass.
   assert.equal(suggestProfile("Pacific/Auckland", ["id-ID"]), "nz");
   assert.equal(suggestProfile("Europe/Berlin", ["id-ID"]), "de");
+});
+
+test("variants of a calendar share the news of a calendar that has its own", () => {
+  for (const [id, { country, news }] of Object.entries(profiles)) {
+    if (news) assert.ok(profiles[news].country === country && !profiles[news].news, id);
+  }
 });
 
 test("calendar time zones are valid and belong to one country", () => {

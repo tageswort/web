@@ -1,24 +1,24 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=51";
-import { formatCitation, readingLabel } from "./citations.js?v=51";
-import { colon, formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=51";
-import { icon } from "./icons.js?v=51";
-import { feedbackLink } from "./feedback.js?v=51";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=51";
-import { newsIntentions, validSource } from "./intentions.js?v=51";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=51";
-import { latinTexts, massOrder, ruleNumbers, vestments, withoutAmen } from "./mass-order.js?v=51";
-import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=51";
-import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=51";
-import { songIndex, songProblems } from "./plan-check.js?v=51";
-import { planOutline } from "./plan-outline.js?v=51";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=51";
-import { profileLabel, profiles } from "./profiles.js?v=51";
-import { readingText } from "./reading-text.js?v=51";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=51";
-import { songLabel, songLanguages } from "./repertoire.js?v=51";
-import { loadRepertoire, readingThemes } from "./songs.js?v=51";
-import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=51";
-import { schedule, startDiffers, startFrom, validTimeline } from "./timeline.js?v=51";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=52";
+import { formatCitation, readingLabel } from "./citations.js?v=52";
+import { colon, formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=52";
+import { icon } from "./icons.js?v=52";
+import { feedbackLink } from "./feedback.js?v=52";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=52";
+import { newsIntentions, validSource } from "./intentions.js?v=52";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=52";
+import { latinTexts, massOrder, ruleNumbers, vestments, withoutAmen } from "./mass-order.js?v=52";
+import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=52";
+import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=52";
+import { songIndex, songProblems } from "./plan-check.js?v=52";
+import { planOutline } from "./plan-outline.js?v=52";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=52";
+import { profileLabel, profiles } from "./profiles.js?v=52";
+import { readingText } from "./reading-text.js?v=52";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=52";
+import { songLabel, songLanguages } from "./repertoire.js?v=52";
+import { loadRepertoire, readingThemes } from "./songs.js?v=52";
+import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=52";
+import { schedule, startDiffers, startFrom, validTimeline } from "./timeline.js?v=52";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -1063,8 +1063,9 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
 async function loadNews({ profileId, day }) {
   // Intentions are drafted only for Sundays, so other days need no request.
   if (!isSunday(day.date)) return undefined;
-  const where = { calendar: profileId, language, date: day.date };
-  const data = await fetch(`/api/intentions/${profileId}/${language}/${day.date}.json`).then((response) => response.ok ? response.json() : null).catch(() => null);
+  const calendar = profiles[profileId].news ?? profileId;
+  const where = { calendar, language, date: day.date };
+  const data = await fetch(`/api/intentions/${calendar}/${language}/${day.date}.json`).then((response) => response.ok ? response.json() : null).catch(() => null);
   return newsIntentions(data, where);
 }
 

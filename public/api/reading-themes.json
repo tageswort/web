@@ -1429,6 +1429,23 @@
     "mission",
     "faith"
    ]
+  },
+  "StNicholasFlue": {
+   "A": [
+    "peace",
+    "kingdom",
+    "calling"
+   ],
+   "B": [
+    "peace",
+    "kingdom",
+    "calling"
+   ],
+   "C": [
+    "peace",
+    "kingdom",
+    "calling"
+   ]
   }
  }
 }

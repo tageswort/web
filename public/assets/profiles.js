@@ -1,14 +1,25 @@
-import { language, t } from "./i18n.js?v=51";
+import { language, languages, t } from "./i18n.js?v=52";
 
 const universalis = (calendar) => ({ online: `https://universalis.com/${calendar}/mass.htm`, publisher: "Universalis" });
 const schott = { online: "https://schott.erzabtei-beuron.de/", publisher: "Schott" };
 const aelf = { online: "https://www.aelf.org/", publisher: "AELF" };
 const usccb = { online: "https://bible.usccb.org/daily-bible-reading", publisher: "USCCB" };
+const cei = { online: "https://www.chiesacattolica.it/liturgia-del-giorno/", publisher: "CEI" };
 const america = (names) => names.split(" ").map((name) => `America/${name}`);
 
-/** Calendar profiles from Verse. The first profile for a country is its default. */
+/**
+ * Calendar profiles from Verse. The first profile for a country is its default. A variant with
+ * other dates for a solemnity shares the news of the calendar named in `news`.
+ */
 export const profiles = {
   nz: { country: "NZ", ...universalis("nz"), zones: ["Pacific/Auckland", "Pacific/Chatham"] },
+  // One time zone covers three language regions, so the reader's language chooses between them.
+  ch: { country: "CH", label: "calendar.switzerlandGerman", ...schott, zones: ["Europe/Zurich"], byLanguage: { fr: "ch-fr", it: "ch-it" } },
+  "ch-corpus-christi-sunday": { country: "CH", label: "calendar.switzerlandGerman", variant: "calendar.sundayCorpusChristi", news: "ch", ...schott },
+  "ch-epiphany-january": { country: "CH", label: "calendar.switzerlandGerman", variant: "calendar.januaryEpiphany", news: "ch", ...schott },
+  "ch-fr": { country: "CH", label: "calendar.switzerlandFrench", ...aelf },
+  "ch-fr-corpus-christi-sunday": { country: "CH", label: "calendar.switzerlandFrench", variant: "calendar.sundayCorpusChristi", news: "ch-fr", ...aelf },
+  "ch-it": { country: "CH", label: "calendar.switzerlandItalian", ...cei },
   de: { country: "DE", ...schott, zones: ["Europe/Berlin", "Europe/Busingen"] },
   us: { country: "US", ...usccb, zones: [...america("New_York Detroit Chicago Denver Boise Phoenix Los_Angeles Anchorage Juneau"), "Pacific/Honolulu"] },
   "us-ascension-thursday": { country: "US", variant: "calendar.thursdayAscension", ...usccb },
@@ -22,7 +33,7 @@ export const profiles = {
   "gb-england-wales": { country: "GB", label: "calendar.englandWales", ...universalis("europe.england"), zones: ["Europe/London"] },
   ie: { country: "IE", online: "https://www.catholicbishops.ie/readings/", publisher: "Irish Catholic Bishops’ Conference", zones: ["Europe/Dublin"] },
   id: { country: "ID", online: "https://www.imankatolik.or.id/kalender.html", publisher: "Iman Katolik", zones: ["Asia/Jakarta", "Asia/Pontianak", "Asia/Makassar", "Asia/Jayapura"] },
-  it: { country: "IT", online: "https://www.chiesacattolica.it/liturgia-del-giorno/", publisher: "CEI", zones: ["Europe/Rome"] },
+  it: { country: "IT", ...cei, zones: ["Europe/Rome"] },
   mx: { country: "MX", online: "https://www.vaticannews.va/es/evangelio-de-hoy.html", publisher: "Vatican News", zones: america("Mexico_City Monterrey Merida Cancun Chihuahua Ciudad_Juarez Hermosillo Mazatlan Tijuana Matamoros Ojinaga Bahia_Banderas") },
   nl: { country: "NL", online: "https://rkliturgie.nl/", publisher: "Nationale Raad voor Liturgie", zones: ["Europe/Amsterdam"] },
   ph: { country: "PH", ...universalis("philippines"), zones: ["Asia/Manila"] },
@@ -40,15 +51,16 @@ export function profileLabel(id) {
 /** The time zone shows where a reader is, while many keep their browser in US English. */
 export function suggestProfile(zone, tags) {
   const ids = Object.keys(profiles);
+  const inLanguage = (id) => profiles[id].byLanguage?.[tags[0]?.split("-")[0].toLowerCase()] ?? id;
   const local = ids.find((id) => profiles[id].zones?.includes(zone));
-  if (local) return local;
+  if (local) return inLanguage(local);
   for (const tag of tags) {
     const [code, ...subtags] = tag.split("-");
     const region = subtags.find((part) => /^[a-z]{2}$/i.test(part))?.toUpperCase();
     const match = region
       ? ids.find((id) => profiles[id].country === region)
-      : ids.find((id) => id === code.toLowerCase());
-    if (match) return match;
+      : ids.find((id) => id === code.toLowerCase() && Object.hasOwn(languages, id));
+    if (match) return inLanguage(match);
   }
   return Object.hasOwn(profiles, language) ? language : "nz";
 }
