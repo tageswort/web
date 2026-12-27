@@ -66,6 +66,8 @@ export default {
     "readings.none": "Perayaan ini belum memiliki ayat bacaan.",
     "readings.mass": "Bacaan Misa",
     "readings.weekday": "Bacaan hari biasa: {day}",
+    "readings.own": "Khusus untuk peringatan ini: {parts}",
+    "readings.suggested": "Bacaan lain yang dianjurkan untuk peringatan ini",
     "readings.or": "atau",
     "readings.sources": "Sumber kalender",
     "readings.license": "Lisensi data",

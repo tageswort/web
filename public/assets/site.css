@@ -129,6 +129,8 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 .readings dt { color: var(--muted); font-size: 0.87rem; }
 .readings dd { margin: 0.1rem 0 0; }
 .reading-group { margin-top: 1rem; }
+.suggested-readings { margin-top: 1rem; }
+.suggested-readings > summary { cursor: pointer; color: var(--accent); }
 .day-buttons { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1.25rem 0; }
 .day-buttons button { min-width: 2.65rem; background: var(--paper); border-color: var(--line); color: var(--ink); }
 .day-buttons button[aria-pressed="true"] { border-color: var(--accent); background: var(--tab); }

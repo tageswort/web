@@ -108,7 +108,10 @@ for (const year of years) {
       assert.equal(country, profiles[id].country);
       assert.match(revision, /^[0-9a-f]{40}$/, `${id} names the revision of its citations`);
       assert.match(review, /^https:/, id);
-      for (const { events } of days) for (const { readings } of events) checkReadings(readings ?? {});
+      for (const { events } of days) for (const { readings, suggested_readings: suggested } of events) {
+        checkReadings(readings ?? {});
+        checkReadings(suggested ?? {});
+      }
     }
   });
 }

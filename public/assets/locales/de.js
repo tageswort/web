@@ -77,6 +77,8 @@ export default {
     "readings.none": "Für diesen Kalendereintrag sind keine Schriftstellen hinterlegt.",
     "readings.mass": "Lesungen der Messe",
     "readings.weekday": "Lesungen vom Wochentag: {day}",
+    "readings.own": "Eigens für diesen Gedenktag: {parts}",
+    "readings.suggested": "Weitere Lesungen, die für diesen Gedenktag vorgeschlagen sind",
     "readings.or": "oder",
     "readings.sources": "Kalenderquellen",
     "readings.license": "Datenlizenz",

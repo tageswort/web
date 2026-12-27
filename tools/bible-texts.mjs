@@ -12,6 +12,13 @@ import { join } from "node:path";
 // Book codes of the edition that the site keeps under another code.
 const sameBook = { ESG: "EST", DAG: "DAN" };
 
+// Places where the versification data doesn't fit the editions here. English Bibles begin Isaiah 64 with words that
+// belong to 63:19, the Latin ones keep all of Isaiah 8:22 apart from 8:23, and they number Jonah 2 as the lectionary does.
+export const corrections = {
+  eng: { "ISA 64:1": "ISA 63:19" },
+  vul: { "ISA 8:22": "ISA 8:22", "JON 2:1-10": "JON 2:1-10" },
+};
+
 // Lettered verses, such as the Greek additions in Esther 1:1a, aren't numbered verses and are left out.
 function parseReference(text) {
   const match = text.match(/^(\w+) (\d+):(\d+)(?:-(\d+))?$/);
@@ -23,15 +30,16 @@ function parseReference(text) {
 /**
  * Turns the mappedVerses of a versification into a function from its numbering to the
  * original one. A longer range wins over a single verse that overlaps it, such as a title.
+ * A verse that the original letters has no number there, so it becomes null.
  */
 export function mapping(mappedVerses, { skip = [] } = {}) {
   const ranges = Object.entries(mappedVerses).map(([from, to]) => [parseReference(from), parseReference(to)])
-    .filter(([from, to]) => from && to && !skip.includes(from.book))
+    .filter(([from]) => from && !skip.includes(from.book))
     .sort(([a], [b]) => (b.last - b.first) - (a.last - a.first));
   return (book, chapter, verse) => {
     for (const [from, to] of ranges) {
       if (from.book === book && from.chapter === chapter && verse >= from.first && verse <= from.last) {
-        return [to.book, to.chapter, to.first + verse - from.first];
+        return to && [to.book, to.chapter, to.first + verse - from.first];
       }
     }
     return [book, chapter, verse];
@@ -84,14 +92,15 @@ export function lectionaryChapters(translation, toOriginal, moved = () => {}) {
         if (!text) continue;
         // The Greek Daniel of some editions already counts like Catholic Bibles.
         const original = book.id === "DAG" && chapter.number <= 3 ? ["DAN", chapter.number, item.number] : toOriginal(book.id, chapter.number, item.number);
+        if (!original) continue;
         const [target, number, verse] = original[0] === "DAN" && book.id === "DAG" && chapter.number <= 3 ? original : lectionaryNumber(...original);
         if (!books.has(target)) books.set(target, new Map());
         const chapters = books.get(target);
         if (!chapters.has(number)) chapters.set(number, {});
         const verses = chapters.get(number);
-        // Where two verses meet in one place, as can happen at a book's edge, the first stays.
-        if (verses[verse] === undefined) moved(target, [chapter.number, item.number], [number, verse]);
-        verses[verse] ??= text;
+        // Where the lectionary counts two verses of the edition as one, it has the words of both.
+        moved(target, [chapter.number, item.number], [number, verse]);
+        verses[verse] = verses[verse] === undefined ? text : `${verses[verse]} ${text}`;
       }
     }
   }
@@ -137,7 +146,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const translation = JSON.parse(readFileSync(source, "utf8"));
   let toOriginal = (book, chapter, verse) => [book, chapter, verse];
   if (scheme !== "org") {
-    const mapped = JSON.parse(readFileSync(join(folder, `${scheme}.json`), "utf8")).mappedVerses;
+    const mapped = { ...JSON.parse(readFileSync(join(folder, `${scheme}.json`), "utf8")).mappedVerses, ...corrections[scheme] };
     // The Vulgate's Psalms follow the table above; its other books follow the mapping.
     const others = mapping(mapped, { skip: scheme === "vul" ? ["PSA"] : [] });
     toOriginal = scheme === "vul" ? (book, chapter, verse) => (book === "PSA" ? ["PSA", ...hebrewPsalm(chapter, verse)] : others(book, chapter, verse)) : others;

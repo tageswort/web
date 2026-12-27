@@ -1,9 +1,9 @@
-import { formatAlternatives, readingLabel } from "./citations.js?v=57";
-import { formatDate, language, t } from "./i18n.js?v=57";
-import { initLiturgyPlan, planObstacle } from "./liturgy-plan.js?v=57";
-import { populateProfiles, settings } from "./preferences.js?v=57";
-import { profileLabel, profiles } from "./profiles.js?v=57";
-import { readingText } from "./reading-text.js?v=57";
+import { formatAlternatives, readingLabel } from "./citations.js?v=58";
+import { formatDate, language, t } from "./i18n.js?v=58";
+import { initLiturgyPlan, planObstacle } from "./liturgy-plan.js?v=58";
+import { populateProfiles, settings } from "./preferences.js?v=58";
+import { profileLabel, profiles } from "./profiles.js?v=58";
+import { readingText } from "./reading-text.js?v=58";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -26,13 +26,13 @@ function loadJSON(url) {
 function eventNames(year) {
   if (language === "en") return {};
   // The calendar stays useful in English if the names can't be loaded.
-  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=57`).catch(() => ({}));
+  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=58`).catch(() => ({}));
 }
 
 async function calendarDay(profileId, date) {
   const year = Number(date.slice(0, 4));
   if (year < firstYear || year > lastYear) return null;
-  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=57`), eventNames(year)]);
+  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=58`), eventNames(year)]);
   const day = calendar.days.find((item) => item.date === date);
   if (!day) return null;
   const events = day.events.map((event) => {
@@ -170,17 +170,28 @@ function appendCitations(parent, readings, place = [], sources = {}) {
   }
 }
 
-/** `weekday` is given for a memorial that uses the readings of the weekday, so both stand in one card. */
+/** The readings the Lectionary suggests for a saint. They stay closed, because the ones of the weekday are the usual ones. */
+function suggestedReadings(event) {
+  const box = element("details", "", "suggested-readings");
+  box.append(element("summary", t("readings.suggested")));
+  appendCitations(box, event.suggested_readings, [event.title]);
+  return box;
+}
+
+/** `weekday` is given for a memorial that takes readings from the weekday, so both stand in one card. */
 function eventCard(event, title, isOneOfSeveral, weekday) {
   const card = element("article", "", "card");
   const heading = element("h2", title || event.title);
   if (!title) heading.lang = event.titleLanguage;
   card.append(heading);
   if (weekday) {
+    const own = Object.keys(event.readings).filter((label) => !event.weekday_readings.includes(label));
     card.append(element("p", t("readings.weekday", { day: weekday.title }), "quiet"));
-    appendCitations(card, weekday.readings);
-  } else if (event.readings) appendCitations(card, event.readings, isOneOfSeveral ? [event.title] : [], event.reading_sources);
+    if (own.length) card.append(element("p", t("readings.own", { parts: own.map((label) => readingLabel(label)).join(", ") }), "quiet"));
+  }
+  if (event.readings) appendCitations(card, event.readings, isOneOfSeveral ? [event.title] : [], event.reading_sources);
   else card.append(element("p", t("readings.none"), "quiet"));
+  if (event.suggested_readings) card.append(suggestedReadings(event));
   return card;
 }
 
@@ -284,7 +295,7 @@ export function initCalendar(section, forService, startDate) {
     const source = element("p", "", "quiet");
     source.append(`${scope} · `, link(t("readings.sources"), "/sources/"), " · ",
       link(t("readings.license"), "/data/liturgical-calendar.LICENSE"), " · ", onlineReadings(profileId, date));
-    const weekday = day.events.some((event) => event.weekday_readings) ? day.events.find((event) => event.rank === 0 && event.readings) : undefined;
+    const weekday = day.events.some((event) => event.weekday_readings) ? day.events.find((event) => event.rank === 0) : undefined;
     const events = day.events.filter((event) => event !== weekday);
     const cards = events.map((event) => eventCard(event, event.key === sundayEvent?.key && t("readings.mass"), events.length > 1,
       event.weekday_readings ? weekday : undefined));

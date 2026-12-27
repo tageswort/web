@@ -77,6 +77,8 @@ export default {
     "readings.none": "Esta celebração não tem referências incluídas.",
     "readings.mass": "Leituras da missa",
     "readings.weekday": "Leituras do dia de semana: {day}",
+    "readings.own": "Próprio desta memória: {parts}",
+    "readings.suggested": "Outras leituras propostas para esta memória",
     "readings.or": "ou",
     "readings.sources": "Fontes do calendário",
     "readings.license": "Licença dos dados",

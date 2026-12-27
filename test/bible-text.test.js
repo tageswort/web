@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
 import { bibleEditions, citationSpans, editionChoices, selectVerses } from "../public/assets/bible-text.js";
-import { hebrewPsalm, lectionaryChapters, lectionaryNumber, mapping, verseText } from "../tools/bible-texts.mjs";
+import { corrections, hebrewPsalm, lectionaryChapters, lectionaryNumber, mapping, verseText } from "../tools/bible-texts.mjs";
 
 const index = JSON.parse(readFileSync(new URL("../public/data/bible-index.json", import.meta.url)));
 const codes = Object.fromEntries(index.books.map((book) => [book.name, book.id]));
@@ -76,6 +76,23 @@ test("a verse keeps its words when its number changes", () => {
   assert.equal(built("JHN", 3, { 16: "For God so loved the world" })[16], "For God so loved the world");
 });
 
+// John 6:51 has two verses in the Vulgate, and Isaiah 63:19 ends with the first words of chapter 64 in English Bibles.
+test("no words are lost where two verses become one", () => {
+  const edition = (id, chapters) => ({ books: [{ id, chapters: Object.entries(chapters).map(([number, verses]) => ({ chapter: { number: Number(number),
+    content: Object.entries(verses).map(([verse, text]) => ({ type: "verse", number: Number(verse), content: [text] })) } })) }] });
+  const latin = mapping({ "JHN 6:51": "JHN 6:51", "JHN 6:52": "JHN 6:51", "JHN 6:53-72": "JHN 6:52-71", "ISA 8:22": "ISA 8:23", "ISA 9:1": "ISA 8:23", "ISA 9:2-21": "ISA 9:1-20",
+    "JON 1:17": "JON 2:1", "JON 2:1-10": "JON 2:2-11", ...corrections.vul });
+  const john = lectionaryChapters(edition("JHN", { 6: { 51: "I am the living bread", 52: "my flesh for the life of the world", 53: "strove" } }), latin).get("JHN").get(6);
+  assert.deepEqual(john, { 51: "I am the living bread my flesh for the life of the world", 52: "strove" });
+  const isaiah = lectionaryChapters(edition("ISA", { 8: { 22: "distress" }, 9: { 1: "Zabulon", 2: "a great light" } }), latin).get("ISA");
+  assert.deepEqual([isaiah.get(8), isaiah.get(9)], [{ 22: "distress", 23: "Zabulon" }, { 1: "a great light" }]);
+  assert.deepEqual(lectionaryChapters(edition("JON", { 2: { 1: "a great fish", 10: "praise", 11: "dry land" } }), latin).get("JON").get(2), { 1: "a great fish", 10: "praise", 11: "dry land" });
+  const english = mapping({ "ISA 64:2-12": "ISA 64:1-11", "ESG 1:2": "ESG 1:1b", "ESG 1:19-39": "ESG 1:2-22", ...corrections.eng });
+  const advent = lectionaryChapters(edition("ISA", { 63: { 19: "never ruled" }, 64: { 1: "tear the heavens", 2: "brushwood" } }), english).get("ISA");
+  assert.deepEqual([advent.get(63), advent.get(64)], [{ 19: "never ruled tear the heavens" }, { 1: "brushwood" }]);
+  assert.deepEqual(lectionaryChapters(edition("ESG", { 1: { 2: "a Greek addition", 19: "in those days" } }), english).get("EST").get(1), { 2: "in those days" });
+});
+
 // Citations that no free edition can match, read one by one. Anything new on these lists needs a look:
 // the first holds forms the site can't read, the others readings whose verses an edition numbers differently.
 const unreadable = ["Esther 4:17k, 17l-17m, 17r-17t", "Esther C:12, 14-16, 23-25"];
@@ -93,7 +110,7 @@ function bundledCitations() {
     if (Array.isArray(value)) value.forEach(walk);
     else if (value && typeof value === "object") {
       for (const [key, inner] of Object.entries(value)) {
-        if (key !== "readings") walk(inner);
+        if (key !== "readings" && key !== "suggested_readings") walk(inner);
         else for (const reading of Object.values(inner ?? {})) {
           for (const text of typeof reading === "string" ? [reading] : Object.values(reading ?? {})) {
             if (typeof text === "string") text.split("|").forEach((part) => citations.add(part.trim()));

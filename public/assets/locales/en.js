@@ -64,6 +64,8 @@ export default {
     "readings.none": "This calendar entry has no bundled reading references.",
     "readings.mass": "Mass readings",
     "readings.weekday": "Readings of the weekday: {day}",
+    "readings.own": "Proper to this memorial: {parts}",
+    "readings.suggested": "Other readings suggested for this memorial",
     "readings.or": "or",
     "readings.sources": "Calendar sources",
     "readings.license": "Data license",

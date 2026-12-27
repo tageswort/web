@@ -77,6 +77,8 @@ export default {
     "readings.none": "Voor deze viering zijn geen verwijzingen opgenomen.",
     "readings.mass": "Lezingen van de mis",
     "readings.weekday": "Lezingen van de weekdag: {day}",
+    "readings.own": "Eigen aan deze gedachtenis: {parts}",
+    "readings.suggested": "Andere lezingen die voor deze gedachtenis worden voorgesteld",
     "readings.or": "of",
     "readings.sources": "Bronnen van de kalender",
     "readings.license": "Licentie van de gegevens",

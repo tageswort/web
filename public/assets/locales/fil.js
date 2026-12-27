@@ -68,6 +68,8 @@ export default {
     "readings.none": "Walang nakatalang pagbasa para sa araw na ito sa kalendaryo.",
     "readings.mass": "Mga pagbasa sa Misa",
     "readings.weekday": "Mga pagbasa ng karaniwang araw: {day}",
+    "readings.own": "Sadya para sa paggunitang ito: {parts}",
+    "readings.suggested": "Iba pang pagbasang iminumungkahi para sa paggunitang ito",
     "readings.or": "o",
     "readings.sources": "Pinagmulan ng kalendaryo",
     "readings.license": "Lisensiya ng datos",
