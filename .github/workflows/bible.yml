@@ -29,7 +29,7 @@ jobs:
         with:
           repository: tageswort/verse
           # A fixed revision, so a change in Verse is taken over on purpose.
-          ref: 7640c7db78c5ee001ab07b5ff0c3d2e81dab7933
+          ref: d183c8b259996f54786bbab28dc9ba1fb3c9d630
           path: verse
       - uses: actions/setup-go@v7
         with:

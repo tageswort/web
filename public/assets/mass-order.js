@@ -9,7 +9,7 @@ export const ruleNumbers = {
   readers: "57–59", psalm: 61, alleluia: 62, lentAcclamation: 62, passion: null, sequence: 64, optionalSequence: 64,
   homily: 66, homilySunday: 66, creed: "68, 137", bow: 137, genuflect: 137, apostlesCreed: null, baptismalPromises: null,
   intentionsLed: 71, intentionsOrder: 70, intentionsStyle: 71,
-  gifts: 73, offerings: "77, 146", preface: "78–79, 148", holy: 79, eucharisticPrayer: 147, prayerChoice: 365, mystery: 151, doxology: "79, 151",
+  gifts: 73, offerings: "77, 146", preface: "78–79, 148", holy: 79, eucharisticPrayer: 147, prayerChoice: 365, mystery: 151, doxology: "79, 151, 180, 236",
   father: 81, peace: 82, lamb: 83, invitation: 157, communion: 86, communionMinisters: 162, thanksgiving: 88, postcommunion: 89,
   announcements: 90, blessing: 90, lentBlessing: null, overPeople: null, dismissal: 90, doubleAlleluia: null,
   adventDecoration: "305, 313", lentDecoration: "305, 313", vestments: 346,

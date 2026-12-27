@@ -1,9 +1,9 @@
-import { formatAlternatives, readingLabel } from "./citations.js?v=56";
-import { formatDate, language, t } from "./i18n.js?v=56";
-import { initLiturgyPlan, planObstacle } from "./liturgy-plan.js?v=56";
-import { populateProfiles, settings } from "./preferences.js?v=56";
-import { profileLabel, profiles } from "./profiles.js?v=56";
-import { readingText } from "./reading-text.js?v=56";
+import { formatAlternatives, readingLabel } from "./citations.js?v=57";
+import { formatDate, language, t } from "./i18n.js?v=57";
+import { initLiturgyPlan, planObstacle } from "./liturgy-plan.js?v=57";
+import { populateProfiles, settings } from "./preferences.js?v=57";
+import { profileLabel, profiles } from "./profiles.js?v=57";
+import { readingText } from "./reading-text.js?v=57";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -26,13 +26,13 @@ function loadJSON(url) {
 function eventNames(year) {
   if (language === "en") return {};
   // The calendar stays useful in English if the names can't be loaded.
-  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=56`).catch(() => ({}));
+  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=57`).catch(() => ({}));
 }
 
 async function calendarDay(profileId, date) {
   const year = Number(date.slice(0, 4));
   if (year < firstYear || year > lastYear) return null;
-  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=56`), eventNames(year)]);
+  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=57`), eventNames(year)]);
   const day = calendar.days.find((item) => item.date === date);
   if (!day) return null;
   const events = day.events.map((event) => {
@@ -137,8 +137,18 @@ function onlineReadings(profileId, date) {
   return link(t("readings.at", { publisher: profile.publisher }), profile.online);
 }
 
-/** `place` names the celebration or Mass the readings belong to, where a day has several. */
-function appendCitations(parent, readings, place = []) {
+/** Who uses a set of readings, if that is known, and the page it comes from. */
+function sourceLine({ name, publisher, url }) {
+  const line = element("p", "", "quiet");
+  line.append(...(name ? [name, " · "] : []), link(publisher, url));
+  return line;
+}
+
+/**
+ * `place` names the celebration or Mass the readings belong to, where a day has several. `sources` says where each
+ * of several sets comes from.
+ */
+function appendCitations(parent, readings, place = [], sources = {}) {
   const list = element("dl", "", "readings");
   for (const [label, citation] of Object.entries(readings)) {
     if (typeof citation !== "string") continue;
@@ -154,17 +164,22 @@ function appendCitations(parent, readings, place = []) {
     if (!entries || typeof entries !== "object") continue;
     const group = element("div", "", "reading-group");
     group.append(element("h3", readingLabel(label)));
+    if (sources[label]) group.append(sourceLine(sources[label]));
     appendCitations(group, entries, [readingLabel(label), ...place]);
     parent.append(group);
   }
 }
 
-function eventCard(event, title, isOneOfSeveral) {
+/** `weekday` is given for a memorial that uses the readings of the weekday, so both stand in one card. */
+function eventCard(event, title, isOneOfSeveral, weekday) {
   const card = element("article", "", "card");
   const heading = element("h2", title || event.title);
   if (!title) heading.lang = event.titleLanguage;
   card.append(heading);
-  if (event.readings) appendCitations(card, event.readings, isOneOfSeveral ? [event.title] : []);
+  if (weekday) {
+    card.append(element("p", t("readings.weekday", { day: weekday.title }), "quiet"));
+    appendCitations(card, weekday.readings);
+  } else if (event.readings) appendCitations(card, event.readings, isOneOfSeveral ? [event.title] : [], event.reading_sources);
   else card.append(element("p", t("readings.none"), "quiet"));
   return card;
 }
@@ -269,7 +284,10 @@ export function initCalendar(section, forService, startDate) {
     const source = element("p", "", "quiet");
     source.append(`${scope} · `, link(t("readings.sources"), "/sources/"), " · ",
       link(t("readings.license"), "/data/liturgical-calendar.LICENSE"), " · ", onlineReadings(profileId, date));
-    const cards = day.events.map((event) => eventCard(event, event.key === sundayEvent?.key && t("readings.mass"), day.events.length > 1));
+    const weekday = day.events.some((event) => event.weekday_readings) ? day.events.find((event) => event.rank === 0 && event.readings) : undefined;
+    const events = day.events.filter((event) => event !== weekday);
+    const cards = events.map((event) => eventCard(event, event.key === sundayEvent?.key && t("readings.mass"), events.length > 1,
+      event.weekday_readings ? weekday : undefined));
     readings = element("div", "", "stack");
     readings.append(...cards);
     result.replaceChildren(readings, source);

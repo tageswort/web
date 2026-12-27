@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { writtenAdditions } from "../public/assets/additions.js";
-import { schedule, startDiffers, startFrom, timeIn, usualMinutes, validTimeline } from "../public/assets/timeline.js";
+import { schedule, startDiffers, startFrom, timeIn, timesIn, usualMinutes, validTimeline } from "../public/assets/timeline.js";
 
 const item = (id, place, title = id) => ({ id, place, title: { text: title }, notes: { text: "" } });
 
@@ -38,6 +38,27 @@ test("a time is read the way people write it", () => {
   const notes = { "St. Mary, 10 am": "10:00", "9am": "09:00", "7 p.m.": "19:00", "Messe 18 Uhr": "18:00", "18h": "18:00", "19.00 uur": "19:00", "24.12., 18:00": "18:00",
     "18:30 am Samstag": "18:30", "10 am Sonntag": undefined, "2 Lektoren": undefined, "Halle 3": undefined };
   for (const [note, time] of Object.entries(notes)) assert.equal(timeIn(note), time, note);
+});
+
+test("a date isn't taken for a time", () => {
+  const notes = { "St. Peter, 09.05.2027, 18:00": ["18:00"], "09.05.2027": [], "9.5.27, 9.15 Uhr": ["09:15"], "Sonntag, 09.05., 18 Uhr": ["18:00"], "So 09.05. 2027 um 10.30": ["10:30"],
+    "2027-05-09 18:00": ["18:00"], "09/05/2027 10h30": ["10:30"], "Messe um 9.15. Danach Kaffee": ["09:15"], "18:00, 09.05.2027": ["18:00"], "05.23.2027 7 pm": ["19:00"] };
+  for (const [note, times] of Object.entries(notes)) assert.deepEqual(timesIn(note), times, note);
+});
+
+test("several times are all noticed, and a range counts once", () => {
+  const notes = { "Confession 17:30, Mass 18:00": ["17:30", "18:00"], "18:00–19:00": ["18:00"], "18:00 - 19:00, rehearsal 17:00": ["18:00", "17:00"], "10–11 Uhr": ["10:00"], "7-8 pm": ["19:00"],
+    "18:00 and 18:00": ["18:00"] };
+  for (const [note, times] of Object.entries(notes)) assert.deepEqual(timesIn(note), times, note);
+  const at = (start, by) => ({ on: true, start, by });
+  assert.equal(startDiffers(at("17:30", ""), "Confession 17:30, Mass 18:00"), true, "nobody chose between the two");
+  assert.equal(startDiffers(at("18:00", "hand"), "Confession 17:30, Mass 18:00"), false, "the team chose one of them");
+  assert.equal(startDiffers(at("08:00", "hand"), "Confession 17:30, Mass 18:00"), true);
+});
+
+test("a beginning read from a date before is corrected when the plan opens", () => {
+  const open = (by) => startFrom({ ...validTimeline({ on: true, start: "09:05", by }) }, "St. Peter, 09.05.2027, 18:00").start;
+  assert.deepEqual(["", "hand", "copy"].map(open), ["18:00", "09:05", "09:05"]);
 });
 
 test("the beginning follows the service details until the team sets it", () => {

@@ -1,24 +1,24 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=56";
-import { formatCitation, readingLabel } from "./citations.js?v=56";
-import { colon, formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=56";
-import { icon } from "./icons.js?v=56";
-import { feedbackLink } from "./feedback.js?v=56";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=56";
-import { newsIntentions, validSource } from "./intentions.js?v=56";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=56";
-import { latinTexts, massOrder, ruleNumbers, vestments, withoutAmen } from "./mass-order.js?v=56";
-import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=56";
-import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=56";
-import { songIndex, songProblems } from "./plan-check.js?v=56";
-import { planOutline } from "./plan-outline.js?v=56";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=56";
-import { profileLabel, profiles } from "./profiles.js?v=56";
-import { readingText } from "./reading-text.js?v=56";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=56";
-import { songLabel, songLanguages } from "./repertoire.js?v=56";
-import { loadRepertoire, readingThemes } from "./songs.js?v=56";
-import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=56";
-import { schedule, startDiffers, startFrom, validTimeline } from "./timeline.js?v=56";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=57";
+import { formatCitation, readingLabel } from "./citations.js?v=57";
+import { colon, formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=57";
+import { icon } from "./icons.js?v=57";
+import { feedbackLink } from "./feedback.js?v=57";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=57";
+import { newsIntentions, validSource } from "./intentions.js?v=57";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=57";
+import { latinTexts, massOrder, ruleNumbers, vestments, withoutAmen } from "./mass-order.js?v=57";
+import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=57";
+import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=57";
+import { songIndex, songProblems } from "./plan-check.js?v=57";
+import { planOutline } from "./plan-outline.js?v=57";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=57";
+import { profileLabel, profiles } from "./profiles.js?v=57";
+import { readingText } from "./reading-text.js?v=57";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=57";
+import { songLabel, songLanguages } from "./repertoire.js?v=57";
+import { loadRepertoire, readingThemes } from "./songs.js?v=57";
+import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=57";
+import { schedule, startDiffers, startFrom, timesIn, validTimeline } from "./timeline.js?v=57";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -533,11 +533,17 @@ function exportData(context, draft) {
     ...(timeline.on ? { timeline: { start: timeline.start, ends, parts } } : {}) };
 }
 
-/** Notes for the team before a plan leaves the browser, each with the field it concerns. */
+/**
+ * Notes for the team before a plan leaves the browser, each with the field it concerns. `about` tells two notes
+ * apart that read the same, so agreeing to one doesn't hide the other.
+ */
 async function reviewDraft(context, draft) {
   const notes = [];
   if (hasWrongDay(context, draft)) notes.push({ field: "massDay", text: wrongDay(context, draft) });
-  if (startDiffers(draft.timeline, draft.service.text)) notes.push({ field: "start", text: t("plan.checkStart", { time: formatTime(draft.timeline.start) }) });
+  if (startDiffers(draft.timeline, draft.service.text)) {
+    notes.push({ field: "start", text: t("plan.checkStart", { time: formatTime(draft.timeline.start) }),
+      about: ["start", draft.timeline.start, ...timesIn(draft.service.text)].join(" ") });
+  }
   for (const problem of songProblems(draft.music, context.songs)) {
     if (problem.kind === "outside" && !context.songs.name) continue;
     const text = problem.kind === "outside" ? t("plan.checkOutside", { title: problem.title, list: context.songs.name })
@@ -641,7 +647,7 @@ function shareControls(getPlan, { review, acknowledged, acknowledge, focusField,
   // Quiet unless something needs a look; notes the team has seen don't come back.
   async function guard(action) {
     const notes = await review();
-    const signature = notes.map((note) => note.text).join("\n");
+    const signature = notes.map((note) => note.about ?? note.text).join("\n");
     if (!notes.length || signature === acknowledged()) {
       check.hidden = true;
       action();

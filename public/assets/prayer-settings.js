@@ -1,6 +1,6 @@
-import { language, t } from "./i18n.js?v=56";
-import { prayerLimits, removePrayer, savedPrayers, savePrayer } from "./my-prayers.js?v=56";
-import { onStorageChange, prayerPrefix } from "./storage.js?v=56";
+import { language, t } from "./i18n.js?v=57";
+import { prayerLimits, removePrayer, savedPrayers, savePrayer } from "./my-prayers.js?v=57";
+import { onStorageChange, prayerPrefix } from "./storage.js?v=57";
 
 function button(text, action, className = "secondary") {
   const control = document.createElement("button");
