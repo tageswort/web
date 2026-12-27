@@ -290,6 +290,7 @@
     {
       "title": "Isang Pagkain, Isang Katawan, Isang Bayan",
       "parts": [
+        "gifts",
         "communion"
       ],
       "themes": [
@@ -449,7 +450,8 @@
     {
       "title": "O Espiritu Santo",
       "parts": [
-        "entrance"
+        "entrance",
+        "communion"
       ],
       "celebrations": [
         "Pentecost"
@@ -463,7 +465,8 @@
       "title": "Aba Ginoong Maria",
       "parts": [
         "gifts",
-        "communion"
+        "communion",
+        "closing"
       ],
       "celebrations": [
         "MaryMotherOfGod",
