@@ -7,7 +7,8 @@ import { validateRepertoire } from "../public/assets/repertoire.js";
 
 const index = JSON.parse(readFileSync(new URL("../public/data/bible-index.json", import.meta.url)));
 const books = async (language) => (await import(`../public/assets/locales/${language}.js`)).default.books ?? {};
-const problems = async (language, text) => referenceProblems(text, index, bookAliases(index, await books(language)));
+const otherBooks = async (language) => (await import(`../public/assets/locales/${language}.js`)).default.otherBooks;
+const problems = async (language, text) => referenceProblems(text, index, bookAliases(index, await books(language), await otherBooks(language)));
 
 test("the Bible index has the 73 books with their chapters", () => {
   assert.equal(index.format, "tageswort.bible-index/1");
@@ -30,7 +31,7 @@ test("the Bible index has the 73 books with their chapters", () => {
 test("every book of every language can be found by its name", async () => {
   for (const language of ["de", "en", "es", "fil", "fr", "id", "it", "nl", "pt"]) {
     const names = await books(language);
-    const aliases = bookAliases(index, names);
+    const aliases = bookAliases(index, names, await otherBooks(language));
     for (const book of index.books) {
       const found = findBooks(names[book.name] ?? book.name, aliases);
       assert.equal(found[0], book.name, `${language}: ${names[book.name]}`);
@@ -44,7 +45,7 @@ test("references in each language's usual form pass", async () => {
     en: ["Jn 3:16", "Ps 51:3-4, 12-13", "Mt 5:1-12a", "Isaiah 8:23-9:3", "Phil 4:4-7", "Phlm 9-10", "Mt 5-7", "Ps 23 (22):1"],
     de: ["Joh 3,16", "Mt 5,1-12.48", "Jes 8,23 – 9,3", "Ps 22 (21),2-3", "1 Kor 13,4-13"],
     fil: ["Juan 3, 16", "Salmo 88, 2-3", "2 Corinto 5, 20 – 6, 2", "1 Mga Cronica 29, 10", "Mt 5:1-12"],
-    fr: ["Jn 6, 51-58, 60", "Ps 22 (21), 8-9, 17-18a, 19-20, 22c-24a", "Is 8, 23b – 9, 3"],
+    fr: ["Jn 6, 51-58, 60", "Ps 22 (21), 8-9, 17-18a, 19-20, 22c-24a", "Is 8, 23b – 9, 3", "Si 17, 24-29", "Siracide 3, 2", "Ecclésiaste 1, 2", "Habacuc 1, 2"],
     es: ["Jn 3, 16", "Mt 28, 16-20"],
     it: ["Gv 3, 16", "Sal 23, 1-6"],
     nl: ["Joh. 3, 16", "Mt. 5, 1-12a"],

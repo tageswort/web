@@ -1,24 +1,24 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=47";
-import { formatCitation, readingLabel } from "./citations.js?v=47";
-import { formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=47";
-import { icon } from "./icons.js?v=47";
-import { feedbackLink } from "./feedback.js?v=47";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=47";
-import { newsIntentions, validSource } from "./intentions.js?v=47";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=47";
-import { latinTexts, massOrder, ruleNumbers, vestments, withoutAmen } from "./mass-order.js?v=47";
-import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=47";
-import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=47";
-import { songIndex, songProblems } from "./plan-check.js?v=47";
-import { planOutline } from "./plan-outline.js?v=47";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=47";
-import { profileLabel, profiles } from "./profiles.js?v=47";
-import { readingText } from "./reading-text.js?v=47";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=47";
-import { songLabel, songLanguages } from "./repertoire.js?v=47";
-import { loadRepertoire, readingThemes } from "./songs.js?v=47";
-import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=47";
-import { schedule, startDiffers, startFrom, validTimeline } from "./timeline.js?v=47";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=48";
+import { formatCitation, readingLabel } from "./citations.js?v=48";
+import { colon, formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=48";
+import { icon } from "./icons.js?v=48";
+import { feedbackLink } from "./feedback.js?v=48";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=48";
+import { newsIntentions, validSource } from "./intentions.js?v=48";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=48";
+import { latinTexts, massOrder, ruleNumbers, vestments, withoutAmen } from "./mass-order.js?v=48";
+import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=48";
+import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=48";
+import { songIndex, songProblems } from "./plan-check.js?v=48";
+import { planOutline } from "./plan-outline.js?v=48";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=48";
+import { profileLabel, profiles } from "./profiles.js?v=48";
+import { readingText } from "./reading-text.js?v=48";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=48";
+import { songLabel, songLanguages } from "./repertoire.js?v=48";
+import { loadRepertoire, readingThemes } from "./songs.js?v=48";
+import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=48";
+import { schedule, startDiffers, startFrom, validTimeline } from "./timeline.js?v=48";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -549,7 +549,7 @@ async function reviewDraft(context, draft) {
   const index = reflection && await loadBibleIndex();
   if (index) {
     const bookName = (book) => locale.books?.[book] ?? book;
-    for (const problem of referenceProblems(reflection, index, bookAliases(index, locale.books))) {
+    for (const problem of referenceProblems(reflection, index, bookAliases(index, locale.books, locale.otherBooks))) {
       const values = { reference: problem.reference, book: bookName(problem.book ?? problem.suggestion), chapter: problem.chapter, count: problem.count };
       notes.push({ field: "reflection", text: t({ verse: "plan.checkVerse", chapter: "plan.checkChapter", book: "plan.checkBook" }[problem.kind], values) });
     }
@@ -991,7 +991,7 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
     section(t("plan.introductory"), music("entrance"), ...(palmGospel
       ? [massParts(entrance), readingFields({ palm_gospel: palmGospel }, draft, save, { palm_gospel: node("p", locale.order.withProcession, "quiet") }), massParts(opening)]
       : [massParts(order.introductory)])),
-    section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}: ${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
+    section(t("plan.word"), ...(context.themes.length ? [node("p", `${t("plan.themes")}${colon}${themeNames(context.themes).join(" · ")}`, "plan-themes")] : []),
       node("h4", t("plan.appointed")), readingFields(massReadings, draft, save, {
         responsorial_psalm: edit("sung", "psalm", t("plan.psalmResponse"), { multiline: true, limit: 200, placeholder: t("plan.psalmHint") }),
         gospel_acclamation: edit("sung", "acclamation", t("plan.acclamationText"), { multiline: true, limit: 200 }),
@@ -1032,8 +1032,8 @@ function renderDraft(target, context, draft, saveDraft, massNumber, redraw) {
   const report = node("p", "", "quiet");
   report.append(feedbackLink({
     ...about, topic: t("plan.title"),
-    quote: [context.celebration.name, context.themes.length && `${t("plan.themes")}: ${themeNames(context.themes).join(", ")}`,
-      ...musicParts.map((key) => draft.music[key].text.trim() && `${t(`plan.${key}`)}: ${draft.music[key].text.trim()}`)].filter(Boolean).join("\n"),
+    quote: [context.celebration.name, context.themes.length && `${t("plan.themes")}${colon}${themeNames(context.themes).join(", ")}`,
+      ...musicParts.map((key) => draft.music[key].text.trim() && `${t(`plan.${key}`)}${colon}${draft.music[key].text.trim()}`)].filter(Boolean).join("\n"),
   }, t("feedback.draft")));
   outline = planOutline(t("plan.outline"), [...liturgySections, sharing.card]);
   showTimes();

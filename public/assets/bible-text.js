@@ -33,6 +33,8 @@ export function citationSpans(citation, bookCodes) {
     if (named) book = bookCodes[named[1]];
     if (!book) return null;
     const part = named ? named[2] : whole;
+    // In Esther the letters number verses of the Greek text, as in "4:17k", not parts of verse 17.
+    if (book === "EST" && /\d[a-z]/.test(part)) return null;
     const single = ["OBA", "PHM", "2JN", "3JN", "JUD"].includes(book);
     // In a book of one chapter, such as Jude, the numbers are verses.
     const chapterMatch = single && !part.includes(":") ? ["", "1", part] : part.match(/^(\d+)(?:\s*:\s*(.+))?$/);

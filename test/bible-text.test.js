@@ -18,6 +18,7 @@ test("citations become the verses they name", () => {
   assert.deepEqual(spans("Psalm 110:1b-e, 2"), ["PSA 110:1-1", "PSA 110:2-2"]);
   assert.deepEqual(spans("Psalm 23"), ["PSA 23:1-end"]);
   assert.equal(spans("Esther C:12, 14-16"), undefined, "lettered chapters stay references");
+  assert.equal(spans("Esther 4:17k, 17l-17m"), undefined, "so do the lettered verses of Esther");
 });
 
 test("verses are taken only when every one is there", () => {
@@ -77,7 +78,7 @@ test("a verse keeps its words when its number changes", () => {
 
 // Citations that no free edition can match, read one by one. Anything new on these lists needs a look:
 // the first holds forms the site can't read, the others readings whose verses an edition numbers differently.
-const unreadable = ["Esther C:12, 14-16, 23-25"];
+const unreadable = ["Esther 4:17k, 17l-17m, 17r-17t", "Esther C:12, 14-16, 23-25"];
 const unmatched = {
   "web-catholic": [],
   "douay-rheims": ["1 Thessalonians 4:13-18", "2 Thessalonians 2:1-3a, 14-17", "Job 42:1-3, 5-6, 12-16", "Psalm 56:10c-12, 13-14"],
