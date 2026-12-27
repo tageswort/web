@@ -47,7 +47,7 @@ test("references in each language's usual form pass", async () => {
     fil: ["Juan 3, 16", "Salmo 88, 2-3", "2 Corinto 5, 20 – 6, 2", "1 Mga Cronica 29, 10", "Mt 5:1-12"],
     fr: ["Jn 6, 51-58, 60", "Ps 22 (21), 8-9, 17-18a, 19-20, 22c-24a", "Is 8, 23b – 9, 3", "Si 17, 24-29", "Siracide 3, 2", "Ecclésiaste 1, 2", "Habacuc 1, 2"],
     es: ["Jn 3, 16", "Mt 28, 16-20"],
-    it: ["Gv 3, 16", "Sal 23, 1-6"],
+    it: ["Gv 3,16", "Gv 3, 16", "Mt 5,1-12a", "Sal 23, 1-6"],
     nl: ["Joh. 3, 16", "Mt. 5, 1-12a"],
     pt: ["Jo 3, 16", "Jo 6, 60", "Jó 42, 1-6", "Sl 23, 1-6"],
   };
