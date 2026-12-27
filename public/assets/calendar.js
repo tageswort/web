@@ -1,9 +1,9 @@
-import { formatAlternatives, readingLabel } from "./citations.js?v=59";
-import { formatDate, language, t } from "./i18n.js?v=59";
-import { initLiturgyPlan, planObstacle } from "./liturgy-plan.js?v=59";
-import { populateProfiles, settings } from "./preferences.js?v=59";
-import { profileLabel, profiles } from "./profiles.js?v=59";
-import { readingText } from "./reading-text.js?v=59";
+import { formatAlternatives, readingLabel } from "./citations.js?v=60";
+import { formatDate, language, t } from "./i18n.js?v=60";
+import { initLiturgyPlan, planObstacle } from "./liturgy-plan.js?v=60";
+import { populateProfiles, settings } from "./preferences.js?v=60";
+import { profileLabel, profiles } from "./profiles.js?v=60";
+import { readingText } from "./reading-text.js?v=60";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -26,13 +26,13 @@ function loadJSON(url) {
 function eventNames(year) {
   if (language === "en") return {};
   // The calendar stays useful in English if the names can't be loaded.
-  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=59`).catch(() => ({}));
+  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=60`).catch(() => ({}));
 }
 
 async function calendarDay(profileId, date) {
   const year = Number(date.slice(0, 4));
   if (year < firstYear || year > lastYear) return null;
-  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=59`), eventNames(year)]);
+  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=60`), eventNames(year)]);
   const day = calendar.days.find((item) => item.date === date);
   if (!day) return null;
   const events = day.events.map((event) => {
@@ -65,9 +65,12 @@ function weekSunday(key) {
   return date.toISOString().slice(0, 10);
 }
 
+// On a weekday of Lent or at the end of the year a memorial is only a commemoration. The Mass of the day stays.
+const isCommemoration = (event) => event.rank === 1;
+
 function primaryEvent(day) {
   return day?.events.reduce((highest, event) =>
-    !highest || event.rank > highest.rank ? event : highest, null);
+    !highest || (event.rank > highest.rank && !isCommemoration(event)) ? event : highest, null);
 }
 
 function showCelebration(card, event, sunday) {
@@ -176,6 +179,11 @@ function suggestedReadings(event) {
   box.append(element("summary", t("readings.suggested")));
   appendCitations(box, event.suggested_readings, [event.title]);
   return box;
+}
+
+/** A saint who gives at most the collect. The name stands below the readings of the day, without any of its own. */
+function commemorationNote({ title }) {
+  return [element("h3", t("readings.commemoration", { name: title })), element("p", t("readings.commemorationNote"), "quiet")];
 }
 
 /** `weekday` is given for a memorial that takes readings from the weekday, so both stand in one card. */
@@ -296,9 +304,10 @@ export function initCalendar(section, forService, startDate) {
     source.append(`${scope} · `, link(t("readings.sources"), "/sources/"), " · ",
       link(t("readings.license"), "/data/liturgical-calendar.LICENSE"), " · ", onlineReadings(profileId, date));
     const weekday = day.events.some((event) => event.weekday_readings) ? day.events.find((event) => event.rank === 0) : undefined;
-    const events = day.events.filter((event) => event !== weekday);
+    const events = day.events.filter((event) => event !== weekday && !isCommemoration(event));
     const cards = events.map((event) => eventCard(event, event.key === sundayEvent?.key && t("readings.mass"), events.length > 1,
       event.weekday_readings ? weekday : undefined));
+    cards[0].append(...day.events.filter(isCommemoration).flatMap(commemorationNote));
     readings = element("div", "", "stack");
     readings.append(...cards);
     result.replaceChildren(readings, source);

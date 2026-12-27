@@ -84,6 +84,8 @@ export default {
     "readings.weekday": "Lectures de la férie : {day}",
     "readings.own": "Propre à cette mémoire : {parts}",
     "readings.suggested": "Autres lectures proposées pour cette mémoire",
+    "readings.commemoration": "Commémoraison : {name}",
+    "readings.commemorationNote": "La messe et les lectures sont celles du jour. Seule la prière d’ouverture (collecte) peut être prise à cette mémoire.",
     "readings.or": "ou",
     "readings.sources": "Sources du calendrier",
     "readings.license": "Licence des données",

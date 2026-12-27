@@ -79,6 +79,8 @@ export default {
     "readings.weekday": "Lecturas de la feria: {day}",
     "readings.own": "Propio de esta memoria: {parts}",
     "readings.suggested": "Otras lecturas propuestas para esta memoria",
+    "readings.commemoration": "Conmemoración: {name}",
+    "readings.commemorationNote": "La misa y las lecturas son las del día. Solo la oración colecta puede tomarse de esta memoria.",
     "readings.or": "o bien",
     "readings.sources": "Fuentes del calendario",
     "readings.license": "Licencia de los datos",

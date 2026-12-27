@@ -3,6 +3,8 @@
  * as the lectionary numbers them (tools/bible-texts.mjs, docs/bible-texts.md).
  */
 
+import { editionPassage } from "./bible-passages.js?v=60";
+
 /** Editions with all 73 books of the Catholic Bible, by the language they are written in. */
 export const bibleEditions = {
   "web-catholic": { language: "en", name: "World English Bible (Catholic)", license: "public domain" },
@@ -74,8 +76,9 @@ export function citationSpans(citation, bookCodes) {
 /**
  * The verses of the spans from the chapters loaded, as [{ book, chapter, verse, text, skipped }],
  * or null if any is missing. A verse the lectionary divides between two stanzas, as in "3a, 3b-4",
- * comes once, since the editions don't mark its halves. `skipped` says that the reading leaves out
- * verses just before this one; a number the edition itself doesn't have isn't left out.
+ * comes once, since the editions don't mark its halves. An empty text means that the words stand in the
+ * verse before, which is shown for it. `skipped` says that the reading leaves out verses just before
+ * this one; a number the edition itself doesn't have isn't left out.
  */
 export function selectVerses(spans, chapters) {
   const verses = [];
@@ -87,13 +90,14 @@ export function selectVerses(spans, chapters) {
     const numbers = Object.keys(text).map(Number).filter((verse) => verse >= from && verse <= to).sort((a, b) => a - b);
     // A whole psalm needs no verse 1, since some editions don't number its title.
     if (!numbers.length || (to !== Infinity && !numbers.includes(to)) || (!numbers.includes(from) && !span.whole)) return null;
-    for (const verse of numbers) {
+    for (const number of numbers) {
+      const verse = text[number] === "" ? number - 1 : number;
       const id = `${book} ${chapter}:${verse}`;
       if (shown.has(id)) continue;
       shown.add(id);
       const previous = verses.at(-1);
       const skipped = Boolean(previous) && (previous.book !== book || (previous.chapter === chapter
-        && (verse < previous.verse || Object.keys(text).some((number) => Number(number) > previous.verse && Number(number) < verse))));
+        && (verse < previous.verse || Object.keys(text).some((other) => text[other] && Number(other) > previous.verse && Number(other) < verse))));
       verses.push({ book, chapter, verse, text: text[verse], skipped });
     }
   }
@@ -103,7 +107,8 @@ export function selectVerses(spans, chapters) {
 const downloads = new Map();
 /** A chapter, or null if the edition doesn't have it. Any other failure throws and is asked for again next time. */
 function chapterFile(edition, book, chapter) {
-  const url = `/bible/${edition}/${book}/${chapter}.json`;
+  // The version keeps a browser from using an older text with a newer table of passages.
+  const url = `/bible/${edition}/${book}/${chapter}.json?v=60`;
   if (!downloads.has(url)) {
     const download = fetch(url).then((response) => {
       if (response.status === 404) return null;
@@ -119,7 +124,8 @@ function chapterFile(edition, book, chapter) {
 /** The text of a citation in an edition, or null when the edition can't show it. Throws when it couldn't be loaded. */
 export async function loadPassage(edition, citation, bookCodes) {
   if (!Object.hasOwn(bibleEditions, edition)) return null;
-  const spans = citationSpans(citation, bookCodes);
+  const passage = editionPassage(citation, bibleEditions[edition].vulgate);
+  const spans = passage && citationSpans(passage, bookCodes);
   if (!spans) return null;
   const chapters = new Map();
   for (const key of new Set(spans.map(({ book, chapter }) => `${book} ${chapter}`))) {

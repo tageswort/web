@@ -70,6 +70,8 @@ export default {
     "readings.weekday": "Mga pagbasa ng karaniwang araw: {day}",
     "readings.own": "Sadya para sa paggunitang ito: {parts}",
     "readings.suggested": "Iba pang pagbasang iminumungkahi para sa paggunitang ito",
+    "readings.commemoration": "Paggunita: {name}",
+    "readings.commemorationNote": "Ang Misa at ang mga pagbasa ay ang sa araw na ito. Ang Panalanging Pambungad lamang ang maaaring kunin sa paggunitang ito.",
     "readings.or": "o",
     "readings.sources": "Pinagmulan ng kalendaryo",
     "readings.license": "Lisensiya ng datos",

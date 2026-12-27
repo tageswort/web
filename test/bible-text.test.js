@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { test } from "node:test";
+import { editionPassage, passages } from "../public/assets/bible-passages.js";
 import { bibleEditions, citationSpans, editionChoices, selectVerses } from "../public/assets/bible-text.js";
-import { corrections, hebrewPsalm, lectionaryChapters, lectionaryNumber, mapping, verseText } from "../tools/bible-texts.mjs";
+import { corrections, hebrewPsalm, lectionaryChapters, lectionaryNumber, mapping, markJoined, verseText } from "../tools/bible-texts.mjs";
 
 const index = JSON.parse(readFileSync(new URL("../public/data/bible-index.json", import.meta.url)));
 const codes = Object.fromEntries(index.books.map((book) => [book.name, book.id]));
@@ -45,6 +46,29 @@ test("a verse divided between stanzas is shown once, and only skipped verses lea
   assert.deepEqual(shown("John 1:7; Luke 1:7", { "JHN 1": psalm, "LUK 1": psalm }), ["7", "… 7"]);
 });
 
+test("a verse without words of its own shows the one that holds them", () => {
+  const latin = new Map([["PSA 16", { 9: "i", 10: "j and k", 11: "" }]]);
+  const shown = (citation) => selectVerses(citationSpans(citation, codes), latin)?.map(({ verse, text, skipped }) => `${skipped ? "… " : ""}${verse} ${text}`);
+  assert.deepEqual(shown("Psalm 16:11"), ["10 j and k"]);
+  assert.deepEqual(shown("Psalm 16:9-11"), ["9 i", "10 j and k"]);
+  assert.deepEqual(shown("Psalm 16:9, 11"), ["9 i", "10 j and k"]);
+  const books = new Map([["PSA", new Map([[16, { 10: "j and k" }]])]]);
+  markJoined(books, ["PSA 16:11"]);
+  assert.deepEqual(books.get("PSA").get(16), { 10: "j and k", 11: "" });
+});
+
+test("a citation leads to the verses that hold its words in each edition", () => {
+  assert.equal(editionPassage("Sirach 17:20-24", false), "Sirach 17:24-29");
+  assert.equal(editionPassage("Sirach 17:20-24", true), "Sirach 17:20-28");
+  assert.equal(editionPassage("Judith 13:18-19", false), "Judith 13:18-19");
+  assert.equal(editionPassage("Cf. Luke 4:18", true), "Luke 4:18-19");
+  assert.equal(editionPassage("John 3:16", true), "John 3:16");
+  assert.equal(editionPassage("Sirach 1:1-10", true), null, "nobody has compared this reading yet");
+  for (const [citation, { english, vulgate }] of Object.entries(passages)) {
+    for (const passage of [citation, english, vulgate]) if (passage) assert.ok(citationSpans(passage, codes), passage);
+  }
+});
+
 test("each language offers its own translations first", () => {
   assert.deepEqual(editionChoices("en"), { choices: ["web-catholic", "douay-rheims", "vulgate"], preferred: "web-catholic" });
   assert.deepEqual(editionChoices("id"), { choices: ["web-catholic", "douay-rheims", "vulgate"], preferred: "none" });
@@ -62,6 +86,7 @@ test("the build renumbers verses as the lectionary does", () => {
   assert.deepEqual(lectionaryNumber("S3Y", 1, 29), ["DAN", 3, 52]);
   assert.deepEqual(lectionaryNumber("DAN", 3, 28), ["DAN", 3, 95]);
   assert.deepEqual(lectionaryNumber("SUS", 1, 1), ["DAN", 13, 1]);
+  assert.equal(verseText([{ text: "ALEPH", descriptive: true }, "Blessed are the undefiled"]), "Blessed are the undefiled");
   assert.equal(verseText(["[Miserere ", { text: "mei,", poem: 1 }, { noteId: 3 }, " Deus]"]), "Miserere mei, Deus");
 });
 
@@ -93,14 +118,47 @@ test("no words are lost where two verses become one", () => {
   assert.deepEqual(lectionaryChapters(edition("ESG", { 1: { 2: "a Greek addition", 19: "in those days" } }), english).get("EST").get(1), { 2: "in those days" });
 });
 
-// Citations that no free edition can match, read one by one. Anything new on these lists needs a look:
-// the first holds forms the site can't read, the others readings whose verses an edition numbers differently.
+// Forms that the site can't read. Anything new on this list needs a look.
 const unreadable = ["Esther 4:17k, 17l-17m, 17r-17t", "Esther C:12, 14-16, 23-25"];
-const unmatched = {
-  "web-catholic": [],
-  "douay-rheims": ["1 Thessalonians 4:13-18", "2 Thessalonians 2:1-3a, 14-17", "Job 42:1-3, 5-6, 12-16", "Psalm 56:10c-12, 13-14"],
-  vulgate: ["Job 42:1-3, 5-6, 12-16", "Psalm 16:1-2, 5, 7-8, 11", "Psalm 16:1-2, 5, 7-8, 9-10, 11", "Psalm 16:1-2a and 5, 7-8, 9-10, 11", "Psalm 16:1-2a, 5, 7-8, 11",
-    "Psalm 16:1b-2a, 5, 7-8, 11", "Psalm 16:1b-2ab, 4, 5ab, 8, 11", "Psalm 16:5, 8, 9-10, 11", "Psalm 56:10c-12, 13-14"],
+
+// The first and last words of readings that an edition counts or divides in its own way, read one by one. A build
+// that only finds every number can still show other verses, so these compare the words.
+const words = {
+  "web-catholic": {
+    "Daniel 3:52, 53, 54, 55, 56": ["“Blessed are you, O Lord, you God of our fathers", "Blessed are you in the firmament of heaven"],
+    "Daniel 3:57-59": ["O all you works of the Lord", "O you heavens, bless the Lord"],
+    "Daniel 3:68, 69, 70, 71, 72, 73, 74": ["O you dews and storms of snow", "O let the earth bless the Lord"],
+    "Daniel 6:12-28": ["Then these men assembled together, and found Daniel", "He delivers and rescues"],
+    "2 Corinthians 13:11-13": ["Finally, brothers, rejoice", "The grace of the Lord Jesus Christ"],
+    "Sirach 17:20-24": ["However to those who repent he grants a return", "How great is the mercy of the Lord"],
+    "Sirach 24:1-4, 12-16": ["Wisdom will praise her own soul", "I took root in a people that was honored"],
+    "Sirach 47:2-11": ["As is the fat when it is separated", "The Lord took away his sins"],
+    "Sirach 39:6-10": ["If the great Lord wills", "Nations will declare his wisdom"],
+    "Isaiah 63:16b-17, 19b; 64:2-7": ["For you are our Father", "But now, LORD, you are our Father"],
+  },
+  "douay-rheims": {
+    "Judith 13:18-19": ["And Ozias the prince of the people of Israel, said to her", "Because he hath so magnified thy name"],
+    "Psalm 11:4, 5 and 7": ["The Lord is in his holy temple", "For the Lord is just"],
+    "Psalm 126:5-6": ["They that sow in tears", "Going they went and wept, casting their seeds. But coming"],
+    "Psalm 44:24-25": ["Arise, why sleepest thou", "Why turnest thou"],
+    "Psalm 56:12-13": ["In God have I hoped", "In me, O God, are vows to thee"],
+    "Sirach 47:2-11": ["And as the fat taken away from the flesh", "The Lord took away his sins"],
+    "Sirach 39:6-10": ["For if it shall please the great Lord", "Nations shall declare his wisdom"],
+    "1 Thessalonians 4:13-18": ["And we will not have you ignorant", "Wherefore, comfort ye one another"],
+    "2 Thessalonians 2:14-17": ["Whereunto also he hath called you", "Exhort your hearts"],
+    "Isaiah 45:21-25": ["Tell ye, and come", "In the Lord shall all the seed of Israel"],
+    "Job 42:12-17": ["And the Lord blessed the latter end of Job", "And Job lived after these things"],
+  },
+  vulgate: {
+    "Judith 13:18-19": ["Porro Ozias princeps populi", "quia hodie nomen tuum ita magnificavit"],
+    "Psalm 11:4, 5 and 7": ["Dominus in templo sancto suo", "Quoniam justus Dominus"],
+    "Psalm 16:9-11": ["Propter hoc lætatum est cor meum", "Quoniam non derelinques animam meam"],
+    "Psalm 126:5-6": ["Qui seminant in lacrimis", "Euntes ibant et flebant, mittentes semina sua. Venientes"],
+    "Sirach 47:2-11": ["Et quasi adeps separatus a carne", "Dominus purgavit peccata ipsius"],
+    "1 Thessalonians 4:13-14": ["Nolumus autem vos ignorare", "Si enim credimus"],
+    "2 Timothy 4:10": ["Demas enim me reliquit", "Demas enim me reliquit"],
+    "John 11:56-57": ["Quærebant ergo Jesum", "Quærebant ergo Jesum"],
+  },
 };
 
 const calendars = new URL("../public/api/calendar/", import.meta.url);
@@ -130,25 +188,44 @@ test("every citation of the calendars can be read", { skip: !existsSync(calendar
   assert.deepEqual([...bundledCitations()].filter((citation) => !citationSpans(citation, codes)).sort(), unreadable);
 });
 
+// These books differ so much between the editions that each reading has to be compared by its words.
+test("every reading from Sirach, Tobit, and Judith was compared", { skip: !existsSync(calendars) && "export the calendar first" }, () => {
+  assert.deepEqual([...bundledCitations()].filter((citation) => editionPassage(citation, false) === null).sort(), []);
+});
+
 for (const edition of Object.keys(bibleEditions)) {
   const folder = new URL(`../public/bible/${edition}/`, import.meta.url);
-  test(`${edition} shows every reading it can, each verse once`, { skip: !existsSync(folder) && "public/bible isn't built" }, () => {
+  const files = new Map();
+  const chapterOf = (book, chapter) => {
+    const name = `${book}/${chapter}.json`;
+    if (!files.has(name)) files.set(name, existsSync(new URL(name, folder)) ? JSON.parse(readFileSync(new URL(name, folder))) : null);
+    return files.get(name);
+  };
+  const versesOf = (citation) => {
+    const found = citationSpans(editionPassage(citation, Boolean(bibleEditions[edition].vulgate)), codes);
+    return selectVerses(found, new Map(found.map(({ book, chapter }) => [`${book} ${chapter}`, chapterOf(book, chapter)])));
+  };
+  const skip = !existsSync(folder) && "public/bible isn't built";
+
+  test(`${edition} shows every reading, each verse once`, { skip }, () => {
     const missing = [];
     const repeated = [];
-    const files = new Map();
-    const chapterOf = (book, chapter) => {
-      const name = `${book}/${chapter}.json`;
-      if (!files.has(name)) files.set(name, existsSync(new URL(name, folder)) ? JSON.parse(readFileSync(new URL(name, folder))) : null);
-      return files.get(name);
-    };
     for (const citation of bundledCitations()) {
-      const found = citationSpans(citation, codes);
-      if (!found) continue;
-      const verses = selectVerses(found, new Map(found.map(({ book, chapter }) => [`${book} ${chapter}`, chapterOf(book, chapter)])));
+      if (unreadable.includes(citation)) continue;
+      const verses = versesOf(citation);
       if (!verses) missing.push(citation);
       else if (new Set(verses.map(({ book, chapter, verse }) => `${book} ${chapter}:${verse}`)).size < verses.length) repeated.push(citation);
     }
-    assert.deepEqual(missing.sort(), unmatched[edition].toSorted());
+    assert.deepEqual(missing.sort(), []);
     assert.deepEqual(repeated, []);
+  });
+
+  test(`${edition} begins and ends a reading where the lectionary does`, { skip }, () => {
+    for (const [citation, [first, last]] of Object.entries(words[edition])) {
+      const verses = versesOf(citation);
+      const begins = (verse, text) => assert.ok(verse.text.toLowerCase().includes(text.toLowerCase()), `${citation}: expected "${text}", got "${verse.text}"`);
+      begins(verses[0], first);
+      begins(verses.at(-1), last);
+    }
   });
 }

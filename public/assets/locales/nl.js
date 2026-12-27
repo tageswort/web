@@ -79,6 +79,8 @@ export default {
     "readings.weekday": "Lezingen van de weekdag: {day}",
     "readings.own": "Eigen aan deze gedachtenis: {parts}",
     "readings.suggested": "Andere lezingen die voor deze gedachtenis worden voorgesteld",
+    "readings.commemoration": "Gedachtenis: {name}",
+    "readings.commemorationNote": "De mis en de lezingen zijn die van de dag. Alleen het openingsgebed (collectagebed) kan van deze gedachtenis worden genomen.",
     "readings.or": "of",
     "readings.sources": "Bronnen van de kalender",
     "readings.license": "Licentie van de gegevens",

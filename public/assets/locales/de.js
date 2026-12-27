@@ -79,6 +79,8 @@ export default {
     "readings.weekday": "Lesungen vom Wochentag: {day}",
     "readings.own": "Eigens für diesen Gedenktag: {parts}",
     "readings.suggested": "Weitere Lesungen, die für diesen Gedenktag vorgeschlagen sind",
+    "readings.commemoration": "Kommemoration: {name}",
+    "readings.commemorationNote": "Messe und Lesungen sind vom Tag. Nur das Tagesgebet kann von diesem Gedenktag genommen werden.",
     "readings.or": "oder",
     "readings.sources": "Kalenderquellen",
     "readings.license": "Datenlizenz",

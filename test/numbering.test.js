@@ -20,6 +20,16 @@ test("a daily verse gets the lectionary's number where it differs", () => {
   assert.equal(lectionaryReference("Psalm 46:10", web, null), null);
 });
 
+test("a range gets one number only when its verses stay together", () => {
+  assert.equal(counted("2 Corinthians 13:12-14"), "2 Corinthians 13:12-13");
+  assert.equal(counted("2 Corinthians 13:14"), "2 Corinthians 13:13");
+  const moved = { format: "tageswort.numbering/1", translation: web, books: { Daniel: [[3, 70, 71, 3, 90], [3, 72, 72, 3, 40], [3, 73, 73, 3, 40]] } };
+  const there = (reference) => lectionaryReference(reference, web, moved);
+  assert.equal(there("Daniel 3:70-71"), "Daniel 3:90-91");
+  assert.equal(there("Daniel 3:71-72"), null, "the verses stand apart");
+  assert.equal(there("Daniel 3:72-73"), "Daniel 3:40", "both are one verse");
+});
+
 const psalm = "bible/web-catholic/PSA/46.json";
 test("the two numbers lead to the same words", { skip: !existsSync(new URL(`../public/${psalm}`, import.meta.url)) && "public/bible isn't built" }, () => {
   const codes = Object.fromEntries(read("data/bible-index.json").books.map((book) => [book.name, book.id]));

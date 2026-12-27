@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { repertoireFormat, seasons, songLabel, songLanguages, songParts, suggestSongs, themeVocabulary, validateRepertoire } from "../public/assets/repertoire.js";
 import english from "../public/assets/locales/en.js";
+import { planObstacle } from "../public/assets/liturgy-plan.js";
 import { profiles } from "../public/assets/profiles.js";
 
 const folder = new URL("../public/repertoires/", import.meta.url);
@@ -165,7 +166,8 @@ test("every Sunday and feast of the calendars has themes for its readings", () =
       for (const day of JSON.parse(readFileSync(new URL(`../public/api/calendar/${year}/${calendar}.json`, import.meta.url))).days) {
         const sunday = new Date(`${day.date}T00:00:00Z`).getUTCDay() === 0;
         const main = day.events.reduce((best, event) => !best || event.rank > best.rank ? event : best, null);
-        if (sunday && main.readings) assert.ok(data.celebrations[main.key]?.[day.sunday_cycle], `${calendar} ${day.date} ${main.key}`);
+        const isPlanned = main.rank >= 6 && !planObstacle(day, main);
+        if ((sunday && main.readings) || isPlanned) assert.ok(data.celebrations[main.key]?.[day.sunday_cycle], `${calendar} ${day.date} ${main.key}`);
       }
     }
   }

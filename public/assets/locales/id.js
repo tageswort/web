@@ -68,6 +68,8 @@ export default {
     "readings.weekday": "Bacaan hari biasa: {day}",
     "readings.own": "Khusus untuk peringatan ini: {parts}",
     "readings.suggested": "Bacaan lain yang dianjurkan untuk peringatan ini",
+    "readings.commemoration": "Peringatan: {name}",
+    "readings.commemorationNote": "Misa dan bacaan tetap menurut hari ini. Hanya Doa Pembuka (Kolekta) yang dapat diambil dari peringatan ini.",
     "readings.or": "atau",
     "readings.sources": "Sumber kalender",
     "readings.license": "Lisensi data",

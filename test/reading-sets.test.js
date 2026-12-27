@@ -46,7 +46,7 @@ test("solemnities on weekdays can be planned, and nothing with an order of its o
     }
   }
   assert.deepEqual([...open].sort(), ["AllSaints", "Annunciation", "Ascension", "Assumption", "Christmas", "CorpusChristi", "Epiphany", "GuadalupePatronMexico", "ImmaculateConception",
-    "MaryMotherOfGod", "NativityJohnBaptist", "SacredHeart", "StJamesPatronSpain", "StJoseph", "StNicholasFlue", "StsPeterPaulAp"]);
+    "MaryMotherOfGod", "NativityJohnBaptist", "SacredHeart", "StJamesPatronSpain", "StJoseph", "StNicholasFlue", "StPatrick", "StsPeterPaulAp"]);
   assert.deepEqual([...closed.keys()].sort(), ["AllSouls", "AshWednesday", "EasterVigil", "GoodFri", "HolyThurs"]);
   assert.deepEqual(new Set(closed.values()), new Set(["liturgy.ownOrder"]));
 });

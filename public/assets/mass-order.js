@@ -33,7 +33,7 @@ const penitentialSunday = /^(Advent|Lent)\d$|^PalmSun$/;
 const red = new Set(["PalmSun", "Pentecost", "StsPeterPaulAp", "StJamesPatronSpain"]);
 const white = new Set(["MaryMotherOfGod", "Christmas", "Christmas2", "Epiphany", "BaptismLord", "HolyFamily", "StJoseph", "Annunciation",
   "Easter", "Ascension", "Trinity", "CorpusChristi", "SacredHeart", "NativityJohnBaptist", "Assumption", "AllSaints", "ImmaculateConception",
-  "ChristKing", "SantoNino", "GuadalupePatronMexico", "StNicholasFlue", "Willibrord", "VerjaardagWijdingKerken"]);
+  "ChristKing", "SantoNino", "GuadalupePatronMexico", "StNicholasFlue", "StPatrick", "Willibrord", "VerjaardagWijdingKerken"]);
 
 /** The colour of the vestments (General Instruction, no. 346), or nothing for a celebration that isn't known here. */
 export function vestments(key, calendar) {

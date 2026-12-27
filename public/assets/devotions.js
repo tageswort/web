@@ -1,9 +1,9 @@
-import { dateKey } from "./calendar.js?v=59";
-import { language, locale, t } from "./i18n.js?v=59";
-import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=59";
-import { prayerText } from "./prayer-text.js?v=59";
-import { settings } from "./preferences.js?v=59";
-import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=59";
+import { dateKey } from "./calendar.js?v=60";
+import { language, locale, t } from "./i18n.js?v=60";
+import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=60";
+import { prayerNote, prayerText } from "./prayer-text.js?v=60";
+import { settings } from "./preferences.js?v=60";
+import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=60";
 
 const { mysteries, prayers } = locale;
 const byId = (id) => document.getElementById(id);
@@ -22,7 +22,7 @@ function prayerLines(key) {
   const [, words, { source, note } = {}] = prayers[key];
   const text = prayerText(words, source);
   text.className = "prayer";
-  return note ? [text, element("p", note, "quiet")] : [text];
+  return note ? [text, prayerNote(note)] : [text];
 }
 
 function progressOf(id, length = 9) {

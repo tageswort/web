@@ -1446,6 +1446,23 @@
     "kingdom",
     "calling"
    ]
+  },
+  "StPatrick": {
+   "A": [
+    "word",
+    "mission",
+    "kingdom"
+   ],
+   "B": [
+    "word",
+    "mission",
+    "kingdom"
+   ],
+   "C": [
+    "word",
+    "mission",
+    "kingdom"
+   ]
   }
  }
 }

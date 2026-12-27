@@ -66,6 +66,8 @@ export default {
     "readings.weekday": "Readings of the weekday: {day}",
     "readings.own": "Proper to this memorial: {parts}",
     "readings.suggested": "Other readings suggested for this memorial",
+    "readings.commemoration": "Commemoration: {name}",
+    "readings.commemorationNote": "The Mass and the readings are those of the day. Only the Collect can be taken from this memorial.",
     "readings.or": "or",
     "readings.sources": "Calendar sources",
     "readings.license": "Data license",
@@ -360,7 +362,7 @@ export default {
   // Traditional prayer texts.
   prayers: {
     cross: ["Sign of the Cross", "In the name of the Father, and of the Son, and of the Holy Spirit. Amen."],
-    // The Creed keeps the words and lines of the Missal and needs the notice below it, as ICEL asks for free websites.
+    // The Creed keeps the words and lines of the Missal and needs the notice below it. ICEL allows it on non-commercial websites without a fee.
     creed: ["Apostles’ Creed", `I believe in God,
 the Father almighty,
 Creator of heaven and earth,
@@ -381,7 +383,7 @@ the communion of saints,
 the forgiveness of sins,
 the resurrection of the body,
 and life everlasting. Amen.`, {
-      note: "The English translation of the Apostles’ Creed from The Roman Missal © 2010, International Commission on English in the Liturgy Corporation. All rights reserved.",
+      note: ["The English translation of the Apostles’ Creed from ", { title: "The Roman Missal" }, " © 2010, International Commission on English in the Liturgy Corporation. All rights reserved."],
     }],
     father: ["Our Father", "Our Father, who art in heaven, hallowed be thy name. Thy kingdom come, thy will be done, on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us. And lead us not into temptation, but deliver us from evil. Amen."],
     mary: ["Hail Mary", "Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen."],

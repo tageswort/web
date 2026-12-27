@@ -7,12 +7,14 @@ on:
     paths:
       - .github/workflows/bible.yml
       - tools/bible-texts.*
+      - public/assets/bible-passages.js
       - public/assets/bible-text.js
       - test/bible-text.test.js
   pull_request:
     paths:
       - .github/workflows/bible.yml
       - tools/bible-texts.*
+      - public/assets/bible-passages.js
       - public/assets/bible-text.js
       - test/bible-text.test.js
 
@@ -29,7 +31,7 @@ jobs:
         with:
           repository: tageswort/verse
           # A fixed revision, so a change in Verse is taken over on purpose.
-          ref: 0f6e4bd645f169f8bada133596470cf7cd37ba6e
+          ref: 141c392c1fb44c10e894e54039c44798f73cda7b
           path: verse
       - uses: actions/setup-go@v7
         with:

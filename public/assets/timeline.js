@@ -2,7 +2,7 @@
  * An optional timeline of a plan. The Mass begins at the time the team gives: what comes before
  * it counts back from there, and everything else follows. The minutes are only estimates.
  */
-import { additionPlaces } from "./additions.js?v=59";
+import { additionPlaces } from "./additions.js?v=60";
 
 /** The parts of the Mass with starting values that add up to about an hour. */
 export const usualMinutes = { introductory: 7, word: 22, faithful: 4, eucharist: 22, concluding: 5 };
@@ -23,23 +23,51 @@ const clock = /(?<![\d.:])(\d{1,2})(?:[:.h](\d{2})(?!\d))?(?:\s*([Aa]\.?[Mm]\b(?
 
 // "09.05.2027", "9.5.27", and "09.05." are dates, although they begin like a time. "9.15." can only be a time.
 const dates = /(?<![\d.:])(?:\d{1,2}\.\d{1,2}\.(?:\s?\d{4}|\d{2})(?![\d:])|(?:0?[1-9]|[12]\d|3[01])\.(?:0?[1-9]|1[0-2])\.(?!\d))/g;
-// "10–11 Uhr" begins at 10. Only the second number has the word that makes it a time.
-const hourRange = /(?<![\d.:])(\d{1,2})\s?[-–—]\s?(\d{1,2})(?=\s*(?:[ap]\.?m\b|uhr\b|uur\b|h\b))/giu;
+// What stands between the beginning and the end of a Mass, as in "18:00–19:00", "von 18 bis 19 Uhr", or "from 6 to 7 pm".
+const until = /^(?:\s*[-–—]\s*|\s+(?:to|until|till|bis|à|a|al|alle|tot|até|às|sampai|hingga|hanggang)\s+)$/iu;
+const isTimed = ({ minute, word }) => Boolean(minute || word);
 
-/** Every time in a note such as "Confession 17:30, Mass 18:00". "18:00–19:00" counts once, with its beginning. */
+/** The time as "18:30", in the half of the day its own "am" or "pm" says, or the one given. */
+function onClock({ hour, minute = "00", half }, given = half) {
+  const inDay = given && hour <= 12 ? (hour % 12) + (given === "p" ? 12 : 0) : hour;
+  return `${String(inDay).padStart(2, "0")}:${minute}`;
+}
+
+/**
+ * When a range begins. In "6:00–7:00 pm" the end says which half of the day is meant for both. Where that would put
+ * the beginning after the end, as in "11:00–1:00 pm" or "10–12 pm", both halves are possible, so both are returned
+ * and the team is asked.
+ */
+function beginnings(from, to, before, between) {
+  if (from.half || (isTimed(from) && (!to.half || from.hour > 12 || from.hour === 0))) return [onClock(from)];
+  if (to.half) {
+    const begins = onClock(from, to.half);
+    if (begins >= onClock(to)) return [onClock(from, to.half === "p" ? "a" : "p"), begins];
+    if (isTimed(from)) return [begins];
+  }
+  // The 3 of "Halle 3 - 10 Uhr" is no time, nor the 17 of "Room 17 - 18:00". Such a number is only taken for one in a
+  // short range written alike, as in "Sonntag 10 - 11 Uhr".
+  const begins = onClock(from, to.half);
+  const apart = isTime(begins) && isTime(onClock(to)) ? inMinutes(onClock(to)) - inMinutes(begins) : -1;
+  const isName = /\p{L}\s*$/u.test(before) && /^\s+[-–—]\s+$/.test(between) && (apart > 120 || !to.word);
+  return apart > 0 && !isName ? [begins] : [begins, onClock(to)];
+}
+
+/** Every time in a note such as "Confession 17:30, Mass 18:00". A range such as "18:00–19:00" counts once, with its beginning. */
 export function timesIn(text = "") {
-  const note = text.replace(dates, " ").replace(hourRange, (range, from, to) => Number(from) < Number(to) ? from : range);
+  const note = text.replace(dates, " ");
+  const found = [...note.matchAll(clock)].map(({ 0: said, 1: hour, 2: minute, 3: word = "", index }) => (
+    { hour: Number(hour), minute, word, half: word.toLowerCase().match(/^[ap](?=\.?m)/)?.[0], index, end: index + said.length }));
   const times = [];
-  let end = 0;
-  for (const match of note.matchAll(clock)) {
-    const [said, hour, minute, word = ""] = match;
-    if (!minute && !word) continue;
-    const half = Number(hour) <= 12 && word.toLowerCase().match(/^[ap](?=\.?m)/)?.[0];
-    const time = `${String(half ? Number(hour) % 12 + (half === "p" ? 12 : 0) : Number(hour)).padStart(2, "0")}:${minute ?? "00"}`;
-    if (!isTime(time)) continue;
-    const endsRange = times.length > 0 && /^\s*[-–—]\s*$/.test(note.slice(end, match.index));
-    end = match.index + said.length;
-    if (!endsRange && !times.includes(time)) times.push(time);
+  for (let at = 0; at < found.length; at++) {
+    const [from, to] = [found[at], found[at + 1]];
+    const between = to && note.slice(from.end, to.index);
+    const isRange = to && isTimed(to) && until.test(between);
+    if (isRange) at++;
+    else if (!isTimed(from)) continue;
+    for (const time of isRange ? beginnings(from, to, note.slice(0, from.index), between) : [onClock(from)]) {
+      if (isTime(time) && !times.includes(time)) times.push(time);
+    }
   }
   return times;
 }

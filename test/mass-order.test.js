@@ -47,7 +47,7 @@ test("the Gloria is left out on the Sundays of Advent and Lent only", () => {
 
 test("no Alleluia in Lent, also on a solemnity", () => {
   const rules = (key, season) => find(sunday(key, season), "readers").rules;
-  assert.ok(rules("StJoseph", "LENT").includes("lentAcclamation"));
+  for (const key of ["StJoseph", "StPatrick"]) assert.ok(rules(key, "LENT").includes("lentAcclamation"));
   assert.ok(rules("Annunciation", "EASTER").includes("alleluia"));
   assert.equal(find(sunday("StJoseph", "LENT"), "gloria").state, undefined);
 });
@@ -123,11 +123,12 @@ test("the French Creed and Our Father are links, and every other prayer has word
   assert.doesNotMatch(readFileSync(new URL("locales/fr.js", assets), "utf8"), /que ton nom soit sanctifié|le Père tout-puissant, créateur/i);
 });
 
-// ICEL allows its texts on free websites if they are exact and carry its notice.
+// ICEL allows its texts on non-commercial websites without a fee if they are exact and carry its notice.
 test("the English Creed is the one of the Missal, line by line, with the notice of ICEL", () => {
   const [, words, { note }] = locales.find(({ code }) => code === "en").prayers.creed;
   assert.equal(createHash("sha256").update(words).digest("hex"), "ec1daa9d867a5cf16352ae861422256a3669565c34c62c2447e039ad69074f39");
-  assert.match(note, /The Roman Missal © 2010, International Commission on English in the Liturgy Corporation\. All rights reserved\.$/);
+  assert.deepEqual(note, ["The English translation of the Apostles’ Creed from ", { title: "The Roman Missal" },
+    " © 2010, International Commission on English in the Liturgy Corporation. All rights reserved."]);
 });
 
 test("a usual Sunday has its parts in this order", () => {
