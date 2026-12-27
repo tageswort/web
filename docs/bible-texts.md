@@ -38,4 +38,4 @@ The lectionary sometimes divides a verse between two stanzas of a Psalm, as in P
 
 `public/data/numbering-web-catholic.json` lists the verses of the World English Bible that the lectionary counts differently, such as Psalm 46:10, which is 46:11 there. The daily verse keeps the number of its Bible, and the home page adds the lectionary's where they differ. The file comes from the same build as the texts, and the workflow checks that the two match.
 
-All three editions show every reading of the 2026 and 2027 calendars except two. These are citations of Esther with letters, such as Esther C:12, which aren't numbered in any free edition and show the reference only.
+All three editions show every reading of the 2026 and 2027 calendars except two. These are citations of Esther with letters, such as Esther C:12, which aren't numbered in any free edition and show the reference only. The reading of Our Lady of Aparecida in Brazil, Esther 5:1b-2 and 7:2b-3, has a text in the Douay-Rheims and the Vulgate. The World English Bible follows the Greek in chapter 5, which is another text, so there it shows the reference only.

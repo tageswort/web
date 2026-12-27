@@ -64,8 +64,11 @@ test("a citation leads to the verses that hold its words in each edition", () =>
   assert.equal(editionPassage("Cf. Luke 4:18", true), "Luke 4:18-19");
   assert.equal(editionPassage("John 3:16", true), "John 3:16");
   assert.equal(editionPassage("Sirach 1:1-10", true), null, "nobody has compared this reading yet");
+  // The World English Bible has another chapter 5 of Esther, so this one stays a reference there.
+  const esther = "Esther 5:1b-2; 7:2b-3";
+  assert.equal(citationSpans(editionPassage(esther, false), codes), null);
   for (const [citation, { english, vulgate }] of Object.entries(passages)) {
-    for (const passage of [citation, english, vulgate]) if (passage) assert.ok(citationSpans(passage, codes), passage);
+    for (const passage of [citation === esther ? undefined : citation, english, vulgate]) if (passage) assert.ok(citationSpans(passage, codes), passage);
   }
 });
 
@@ -119,12 +122,13 @@ test("no words are lost where two verses become one", () => {
 });
 
 // Forms that the site can't read. Anything new on this list needs a look.
-const unreadable = ["Esther 4:17k, 17l-17m, 17r-17t", "Esther C:12, 14-16, 23-25"];
+const unreadable = ["Esther 4:17k, 17l-17m, 17r-17t", "Esther 5:1b-2; 7:2b-3", "Esther C:12, 14-16, 23-25"];
 
 // The first and last words of readings that an edition counts or divides in its own way, read one by one. A build
 // that only finds every number can still show other verses, so these compare the words.
 const words = {
   "web-catholic": {
+    "Sirach 44:1-15": ["Let us now praise famous men", "The congregation proclaims their praise"],
     "Daniel 3:52, 53, 54, 55, 56": ["“Blessed are you, O Lord, you God of our fathers", "Blessed are you in the firmament of heaven"],
     "Daniel 3:57-59": ["O all you works of the Lord", "O you heavens, bless the Lord"],
     "Daniel 3:68, 69, 70, 71, 72, 73, 74": ["O you dews and storms of snow", "O let the earth bless the Lord"],
@@ -137,6 +141,8 @@ const words = {
     "Isaiah 63:16b-17, 19b; 64:2-7": ["For you are our Father", "But now, LORD, you are our Father"],
   },
   "douay-rheims": {
+    "Esther 5:1b-2; 7:2b-3": ["on the third day Esther put on her royal apparel", "my people for which I request"],
+    "Sirach 44:1-15": ["Let us now praise men of renown", "the church declare their praise"],
     "Judith 13:18-19": ["And Ozias the prince of the people of Israel, said to her", "Because he hath so magnified thy name"],
     "Psalm 11:4, 5 and 7": ["The Lord is in his holy temple", "For the Lord is just"],
     "Psalm 126:5-6": ["They that sow in tears", "Going they went and wept, casting their seeds. But coming"],
@@ -211,7 +217,8 @@ for (const edition of Object.keys(bibleEditions)) {
     const missing = [];
     const repeated = [];
     for (const citation of bundledCitations()) {
-      if (unreadable.includes(citation)) continue;
+      // The Latin editions have one of them after all.
+      if (unreadable.includes(citation) && !citationSpans(editionPassage(citation, Boolean(bibleEditions[edition].vulgate)), codes)) continue;
       const verses = versesOf(citation);
       if (!verses) missing.push(citation);
       else if (new Set(verses.map(({ book, chapter, verse }) => `${book} ${chapter}:${verse}`)).size < verses.length) repeated.push(citation);

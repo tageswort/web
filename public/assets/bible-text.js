@@ -3,7 +3,7 @@
  * as the lectionary numbers them (tools/bible-texts.mjs, docs/bible-texts.md).
  */
 
-import { editionPassage } from "./bible-passages.js?v=60";
+import { editionPassage } from "./bible-passages.js?v=61";
 
 /** Editions with all 73 books of the Catholic Bible, by the language they are written in. */
 export const bibleEditions = {
@@ -108,7 +108,7 @@ const downloads = new Map();
 /** A chapter, or null if the edition doesn't have it. Any other failure throws and is asked for again next time. */
 function chapterFile(edition, book, chapter) {
   // The version keeps a browser from using an older text with a newer table of passages.
-  const url = `/bible/${edition}/${book}/${chapter}.json?v=60`;
+  const url = `/bible/${edition}/${book}/${chapter}.json?v=61`;
   if (!downloads.has(url)) {
     const download = fetch(url).then((response) => {
       if (response.status === 404) return null;

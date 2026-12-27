@@ -1463,6 +1463,40 @@
     "mission",
     "kingdom"
    ]
+  },
+  "AparecidaPatronBrazil": {
+   "A": [
+    "mary",
+    "joy",
+    "prayer"
+   ],
+   "B": [
+    "mary",
+    "joy",
+    "prayer"
+   ],
+   "C": [
+    "mary",
+    "joy",
+    "prayer"
+   ]
+  },
+  "HelpChristiansAustralia": {
+   "A": [
+    "mary",
+    "word",
+    "love"
+   ],
+   "B": [
+    "mary",
+    "word",
+    "love"
+   ],
+   "C": [
+    "mary",
+    "word",
+    "love"
+   ]
   }
  }
 }

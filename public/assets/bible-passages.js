@@ -29,6 +29,7 @@ export const passages = {
   "Sirach 39:6-11": { english: "Sirach 39:6-10", vulgate: "Sirach 39:8-14" },
   "Sirach 39:8-14": { english: "Sirach 39:6-10" },
   "Sirach 42:15-25": { vulgate: "Sirach 42:15-26" },
+  "Sirach 44:1-15": {},
   "Sirach 44:1, 9-13": {},
   "Sirach 44:1, 10-15": {},
   "Sirach 47:2-11": { vulgate: "Sirach 47:2-13" },
@@ -45,6 +46,8 @@ export const passages = {
   "Tobit 12:6-13": {},
   "Tobit 13:2, 3-4a, 4befghn, 7-8": { english: "Tobit 13:2-4, 6", vulgate: "Tobit 13:2-4, 6-8" },
   "Tobit 13:2, 6efgh, 7, 8": { english: "Tobit 13:2, 6" },
+  // Here the letters are parts of a Hebrew verse. The World English Bible has the Greek chapter 5, which differs too much.
+  "Esther 5:1b-2; 7:2b-3": { vulgate: "Esther 5:1-2; 7:2-3" },
   // The Greek song of the three young men lacks "frost and cold" in this edition.
   "Daniel 3:68, 69, 70, 71, 72, 73, 74": { english: "Daniel 3:68, 70-74" },
   // The Latin editions end these verses earlier, and the last idea of the reading stands in the next one.
