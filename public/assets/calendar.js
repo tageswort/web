@@ -1,9 +1,9 @@
-import { formatAlternatives, readingLabel } from "./citations.js?v=54";
-import { formatDate, language, t } from "./i18n.js?v=54";
-import { initLiturgyPlan, planObstacle } from "./liturgy-plan.js?v=54";
-import { populateProfiles, settings } from "./preferences.js?v=54";
-import { profileLabel, profiles } from "./profiles.js?v=54";
-import { readingText } from "./reading-text.js?v=54";
+import { formatAlternatives, readingLabel } from "./citations.js?v=55";
+import { formatDate, language, t } from "./i18n.js?v=55";
+import { initLiturgyPlan, planObstacle } from "./liturgy-plan.js?v=55";
+import { populateProfiles, settings } from "./preferences.js?v=55";
+import { profileLabel, profiles } from "./profiles.js?v=55";
+import { readingText } from "./reading-text.js?v=55";
 
 const sourcesURL = "https://github.com/tageswort/verse/blob/main/data/SOURCES.md";
 const firstYear = 2026;
@@ -26,13 +26,13 @@ function loadJSON(url) {
 function eventNames(year) {
   if (language === "en") return {};
   // The calendar stays useful in English if the names can't be loaded.
-  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=54`).catch(() => ({}));
+  return loadJSON(`/api/calendar/${year}/names/${language}.json?v=55`).catch(() => ({}));
 }
 
 async function calendarDay(profileId, date) {
   const year = Number(date.slice(0, 4));
   if (year < firstYear || year > lastYear) return null;
-  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=54`), eventNames(year)]);
+  const [calendar, names] = await Promise.all([loadJSON(`/api/calendar/${year}/${profileId}.json?v=55`), eventNames(year)]);
   const day = calendar.days.find((item) => item.date === date);
   if (!day) return null;
   const events = day.events.map((event) => {

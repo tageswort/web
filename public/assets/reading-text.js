@@ -1,8 +1,8 @@
-import { bibleEditions, loadPassage } from "./bible-text.js?v=54";
-import { formatCitation } from "./citations.js?v=54";
-import { t } from "./i18n.js?v=54";
-import { settings } from "./preferences.js?v=54";
-import { loadBibleIndex } from "./references.js?v=54";
+import { bibleEditions, loadPassage } from "./bible-text.js?v=55";
+import { formatCitation } from "./citations.js?v=55";
+import { t } from "./i18n.js?v=55";
+import { settings } from "./preferences.js?v=55";
+import { loadBibleIndex } from "./references.js?v=55";
 
 function element(tag, text = "", className = "") {
   const node = document.createElement(tag);
