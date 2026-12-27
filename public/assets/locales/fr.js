@@ -1,3 +1,6 @@
+// The Creed and the Our Father are links here: AELF allows its translations on other websites only with its permission.
+const notShown = "Nous n’affichons pas cette traduction sans l’autorisation de l’AELF, qui publie les textes liturgiques en français.";
+
 export default {
   code: "fr",
   citation: { separator: ", ", psalter: "vulgate" },
@@ -355,8 +358,14 @@ export default {
   rosaryLinks: [["Les mystères", "https://www.vatican.va/special/rosary/documents/misteri_fr.html"]],
   prayers: {
     cross: ["Signe de la croix", "Au nom du Père, et du Fils, et du Saint-Esprit. Amen."],
-    creed: ["Symbole des Apôtres", "Je crois en Dieu, le Père tout-puissant, créateur du ciel et de la terre ; et en Jésus Christ, son Fils unique, notre Seigneur, qui a été conçu du Saint-Esprit, est né de la Vierge Marie, a souffert sous Ponce Pilate, a été crucifié, est mort et a été enseveli, est descendu aux enfers, le troisième jour est ressuscité des morts, est monté aux cieux, est assis à la droite de Dieu le Père tout-puissant, d’où il viendra juger les vivants et les morts. Je crois en l’Esprit Saint, à la sainte Église catholique, à la communion des saints, à la rémission des péchés, à la résurrection de la chair, à la vie éternelle. Amen."],
-    father: ["Notre Père", "Notre Père, qui es aux cieux, que ton nom soit sanctifié, que ton règne vienne, que ta volonté soit faite sur la terre comme au ciel. Donne-nous aujourd’hui notre pain de ce jour. Pardonne-nous nos offenses, comme nous pardonnons aussi à ceux qui nous ont offensés. Et ne nous laisse pas entrer en tentation, mais délivre-nous du Mal. Amen."],
+    creed: ["Symbole des Apôtres", "", {
+      source: ["Lire le Symbole des Apôtres sur eglise.catholique.fr", "https://eglise.catholique.fr/approfondir-sa-foi/prier/prieres/372210-credo-symbole-des-apotres/"],
+      note: notShown,
+    }],
+    father: ["Notre Père", "", {
+      source: ["Lire le Notre Père sur eglise.catholique.fr", "https://eglise.catholique.fr/approfondir-sa-foi/prier/prieres/372214-notre-pere/"],
+      note: notShown,
+    }],
     mary: ["Je vous salue, Marie", "Je vous salue, Marie, pleine de grâce ; le Seigneur est avec vous. Vous êtes bénie entre toutes les femmes, et Jésus, le fruit de vos entrailles, est béni. Sainte Marie, Mère de Dieu, priez pour nous, pauvres pécheurs, maintenant et à l’heure de notre mort. Amen."],
     glory: ["Gloire au Père", "Gloire au Père, et au Fils, et au Saint-Esprit, comme il était au commencement, maintenant et toujours, et dans les siècles des siècles. Amen."],
     queen: ["Salut, ô Reine", "Salut, ô Reine, Mère de miséricorde, notre vie, notre douceur et notre espérance, salut ! Enfants d’Ève, exilés, nous crions vers vous ; vers vous nous soupirons, gémissant et pleurant dans cette vallée de larmes. Ô vous, notre avocate, tournez vers nous vos regards miséricordieux. Et après cet exil, montrez-nous Jésus, le fruit béni de vos entrailles. Ô clémente, ô miséricordieuse, ô douce Vierge Marie."],

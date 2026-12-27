@@ -25,9 +25,12 @@ test("the language menu offers every locale", () => {
 
 for (const locale of translations) {
   test(`${locale.code} translates everything`, () => {
-    for (const part of ["ui", "readings", "mysteries", "prayers", "themes", "order"]) {
+    for (const part of ["ui", "readings", "mysteries", "themes", "order"]) {
       assert.deepEqual(shape(locale[part]), shape(english[part]), part);
     }
+    // A name and words each. What a publisher asks for beside them differs by language.
+    const named = ({ prayers }) => Object.entries(prayers).map(([key, [name, words]]) => [key, shape([name, words])]);
+    assert.deepEqual(named(locale), named(english), "prayers");
     // Songs live in song lists, so every language plans with the same structure.
     assert.deepEqual(shape(locale.plan), shape(english.plan), "plan");
   });

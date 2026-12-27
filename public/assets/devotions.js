@@ -1,8 +1,9 @@
-import { dateKey } from "./calendar.js?v=58";
-import { language, locale, t } from "./i18n.js?v=58";
-import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=58";
-import { settings } from "./preferences.js?v=58";
-import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=58";
+import { dateKey } from "./calendar.js?v=59";
+import { language, locale, t } from "./i18n.js?v=59";
+import { loadCatalog, loadNovena, novenaStatus, orderNovenas } from "./novenas.js?v=59";
+import { prayerText } from "./prayer-text.js?v=59";
+import { settings } from "./preferences.js?v=59";
+import { novenaPrefix, readLocal, rosaryKey, writeLocal } from "./storage.js?v=59";
 
 const { mysteries, prayers } = locale;
 const byId = (id) => document.getElementById(id);
@@ -14,6 +15,14 @@ function element(tag, text = "", className = "") {
   node.textContent = text;
   if (className) node.className = className;
   return node;
+}
+
+/** The words of a prayer or a link to them, and below them whose text it is. */
+function prayerLines(key) {
+  const [, words, { source, note } = {}] = prayers[key];
+  const text = prayerText(words, source);
+  text.className = "prayer";
+  return note ? [text, element("p", note, "quiet")] : [text];
 }
 
 function progressOf(id, length = 9) {
@@ -131,9 +140,8 @@ export function initNovena() {
     byId("novena-prayer").textContent = texts.prayer ?? "";
     byId("novena-closing").hidden = !texts.closing.length && !texts.ending;
     byId("novena-closing-list").replaceChildren(...texts.closing.map((key) => {
-      const [name, words] = prayers[key];
       const box = element("details", "", "plan-suggestions");
-      box.append(element("summary", name), element("p", words, "prayer"));
+      box.append(element("summary", prayers[key][0]), ...prayerLines(key));
       return box;
     }));
     byId("novena-ending").textContent = texts.ending ?? "";
@@ -226,11 +234,10 @@ export function initRosary() {
     const index = currentStep(steps);
     const step = steps[index];
     picker.value = group;
-    const [title, prayer] = step ? prayers[step.prayer] : [t("rosary.complete"), ""];
-    byId("rosary-title").textContent = title;
+    byId("rosary-title").textContent = step ? prayers[step.prayer][0] : t("rosary.complete");
     byId("rosary-step").textContent = step ? [step.label, step.bead && t("rosary.bead", { bead: step.bead })].filter(Boolean).join(" · ") : "";
     byId("rosary-mystery").textContent = step?.mystery ?? "";
-    byId("rosary-prayer").textContent = prayer;
+    byId("rosary-prayer").replaceChildren(...(step ? prayerLines(step.prayer) : []));
     byId("rosary-beads").hidden = !step?.bead;
     beads.forEach((bead, i) => {
       bead.classList.toggle("prayed", i + 1 < step?.bead);

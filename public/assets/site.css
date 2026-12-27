@@ -136,6 +136,7 @@ a.button.secondary { border-color: var(--line); background: transparent; color: 
 .day-buttons button[aria-pressed="true"] { border-color: var(--accent); background: var(--tab); }
 .day-buttons .complete { border-bottom: 3px solid var(--accent); }
 .prayer { font: 1.22rem/1.6 Georgia, serif; margin-top: 1rem; }
+#rosary-prayer .prayer, .mass-words p:first-child { white-space: pre-line; }
 .beads { display: flex; flex-wrap: wrap; gap: clamp(0.35rem, 2vw, 0.7rem); margin: 1rem 0; }
 .beads span { width: 0.85rem; height: 0.85rem; border: 1px solid var(--accent); border-radius: 50%; }
 .beads span.prayed { background: var(--accent); }

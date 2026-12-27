@@ -93,6 +93,7 @@ test("every language explains exactly the parts, rules, and colours in use", () 
 
 test("the Our Father at Mass has no Amen, in any language", () => {
   for (const { code, prayers } of locales) {
+    if (code === "fr") continue; // French has a link here instead of the words.
     const prayer = withoutAmen(prayers.father[1]);
     assert.notEqual(prayer, prayers.father[1], code);
     assert.doesNotMatch(prayer, /Am[eéi][nm]/, code);
@@ -104,6 +105,29 @@ test("the Our Father at Mass has no Amen, in any language", () => {
 test("only the Creed and the Our Father have words in a modern language", () => {
   const plan = readFileSync(new URL("liturgy-plan.js", assets), "utf8");
   assert.deepEqual([...plan.matchAll(/locale\.prayers\.(\w+)/g)].map(([, name]) => name).filter((name, index, list) => list.indexOf(name) === index), ["creed", "father"]);
+});
+
+// AELF's terms allow its translations only with permission.
+test("the French Creed and Our Father are links, and every other prayer has words", () => {
+  const linked = locales.flatMap(({ code, prayers }) => Object.entries(prayers)
+    .filter(([, [name, words, { source } = {}]]) => {
+      assert.ok(name && Boolean(words) !== Boolean(source), code);
+      return source;
+    })
+    .map(([key, [, , { source: [text, url], note }]]) => {
+      assert.match(url, /^https:\/\/eglise\.catholique\.fr\//);
+      assert.ok(text.includes("eglise.catholique.fr") && note.includes("AELF"));
+      return `${code} ${key}`;
+    }));
+  assert.deepEqual(linked, ["fr creed", "fr father"]);
+  assert.doesNotMatch(readFileSync(new URL("locales/fr.js", assets), "utf8"), /que ton nom soit sanctifié|le Père tout-puissant, créateur/i);
+});
+
+// ICEL allows its texts on free websites if they are exact and carry its notice.
+test("the English Creed is the one of the Missal, line by line, with the notice of ICEL", () => {
+  const [, words, { note }] = locales.find(({ code }) => code === "en").prayers.creed;
+  assert.equal(createHash("sha256").update(words).digest("hex"), "ec1daa9d867a5cf16352ae861422256a3669565c34c62c2447e039ad69074f39");
+  assert.match(note, /The Roman Missal © 2010, International Commission on English in the Liturgy Corporation\. All rights reserved\.$/);
 });
 
 test("a usual Sunday has its parts in this order", () => {

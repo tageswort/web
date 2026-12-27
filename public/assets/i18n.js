@@ -1,5 +1,5 @@
-import { readLocal, settingsKey } from "./storage.js?v=58";
-import english from "./locales/en.js?v=58";
+import { readLocal, settingsKey } from "./storage.js?v=59";
+import english from "./locales/en.js?v=59";
 
 export const languages = {
   de: "Deutsch",
@@ -27,7 +27,7 @@ const browserLanguages = globalThis.navigator?.languages ?? [];
 const requested = new URLSearchParams(globalThis.location?.search).get("lang");
 const chosen = chooseLanguage(requested, readLocal(settingsKey, {}).language, browserLanguages);
 export const locale = chosen === "en" ? english
-  : await import(`./locales/${chosen}.js?v=58`).then((module) => module.default, () => english);
+  : await import(`./locales/${chosen}.js?v=59`).then((module) => module.default, () => english);
 export const language = locale.code;
 /** Between a label and its value. French sets a space before the colon. */
 export const colon = language === "fr" ? "\u00a0: " : ": ";

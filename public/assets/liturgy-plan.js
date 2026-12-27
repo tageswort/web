@@ -1,24 +1,25 @@
-import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=58";
-import { formatCitation, readingLabel } from "./citations.js?v=58";
-import { colon, formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=58";
-import { icon } from "./icons.js?v=58";
-import { feedbackLink } from "./feedback.js?v=58";
-import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=58";
-import { newsIntentions, validSource } from "./intentions.js?v=58";
-import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=58";
-import { latinTexts, massOrder, ruleNumbers, vestments, withoutAmen } from "./mass-order.js?v=58";
-import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=58";
-import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=58";
-import { songIndex, songProblems } from "./plan-check.js?v=58";
-import { planOutline } from "./plan-outline.js?v=58";
-import { chooseIntentionDrafts, settings } from "./preferences.js?v=58";
-import { profileLabel, profiles } from "./profiles.js?v=58";
-import { readingText } from "./reading-text.js?v=58";
-import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=58";
-import { songLabel, songLanguages } from "./repertoire.js?v=58";
-import { loadRepertoire, readingThemes } from "./songs.js?v=58";
-import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=58";
-import { schedule, startDiffers, startFrom, timesIn, validTimeline } from "./timeline.js?v=58";
+import { additionLimits, additionPlaces, newAddition, validAdditions, writtenAdditions } from "./additions.js?v=59";
+import { formatCitation, readingLabel } from "./citations.js?v=59";
+import { colon, formatDate, formatTime, formatWeekday, language, languages, locale, t } from "./i18n.js?v=59";
+import { icon } from "./icons.js?v=59";
+import { feedbackLink } from "./feedback.js?v=59";
+import { furtherLimits, newIntention, validFurther, validOmitted } from "./further-intentions.js?v=59";
+import { newsIntentions, validSource } from "./intentions.js?v=59";
+import { intentionParts, liturgySuggestions, musicParts, themeNames } from "./liturgy-suggestions.js?v=59";
+import { latinTexts, massOrder, ruleNumbers, vestments, withoutAmen } from "./mass-order.js?v=59";
+import { anotherMass, copyForMass, isMassOf, massesOf, planSetting, removedMass } from "./masses.js?v=59";
+import { prayerLimits, savedPrayers, savePrayer } from "./my-prayers.js?v=59";
+import { songIndex, songProblems } from "./plan-check.js?v=59";
+import { planOutline } from "./plan-outline.js?v=59";
+import { prayerText } from "./prayer-text.js?v=59";
+import { chooseIntentionDrafts, settings } from "./preferences.js?v=59";
+import { profileLabel, profiles } from "./profiles.js?v=59";
+import { readingText } from "./reading-text.js?v=59";
+import { bookAliases, loadBibleIndex, referenceProblems } from "./references.js?v=59";
+import { songLabel, songLanguages } from "./repertoire.js?v=59";
+import { loadRepertoire, readingThemes } from "./songs.js?v=59";
+import { lastEdit, modifiedKey, onStorageChange, planPrefix, prayerPrefix, readLocal, unsavedKeys, writeLocal } from "./storage.js?v=59";
+import { schedule, startDiffers, startFrom, timesIn, validTimeline } from "./timeline.js?v=59";
 
 const requiredReadings = ["first_reading", "responsorial_psalm", "second_reading", "gospel"];
 
@@ -202,13 +203,13 @@ function orderIntro() {
 
 const partLabel = ({ name, state }) => locale.order.parts[name] + (state ? ` — ${locale.order[state]}` : "");
 
-/** What the people pray in this part: in their language where the text is free to use, and in Latin. */
+/** What the people pray in this part: in their language where we may show it, and in Latin. */
 function peoplesWords(name) {
   const { latin, traditional, apostlesCreed, niceneCreed } = locale.order;
-  const own = name === "creed" ? locale.prayers.creed : name === "father" ? [locale.prayers.father[0], withoutAmen(locale.prayers.father[1])] : null;
-  const words = (text, lang, note) => {
+  const own = name === "creed" ? locale.prayers.creed : name === "father" ? locale.prayers.father : null;
+  const words = (text, lang, note, source) => {
     const quote = node("blockquote", "", "mass-words");
-    const prayer = node("p", text);
+    const prayer = prayerText(text, source);
     prayer.lang = lang;
     quote.append(prayer, node("p", note, "quiet"));
     return quote;
@@ -216,9 +217,10 @@ function peoplesWords(name) {
   const inLatin = words(latinTexts[name], "la", latin);
   if (!own) return [inLatin];
   const latinName = languageName(new Intl.DisplayNames([language], { type: "language", fallback: "code" }), "la");
+  const [title, text, { source, note = traditional } = {}] = own;
   // The two creeds are different texts, not translations of each other.
-  const [ownTitle, latinTitle] = name === "creed" ? [apostlesCreed, niceneCreed] : [own[0], own[0]];
-  return [node("h4", ownTitle), words(own[1], language, traditional), node("h4", `${latinTitle} — ${latinName}`), inLatin];
+  const [ownTitle, latinTitle] = name === "creed" ? [apostlesCreed, niceneCreed] : [title, title];
+  return [node("h4", ownTitle), words(name === "father" ? withoutAmen(text) : text, language, note, source), node("h4", `${latinTitle} — ${latinName}`), inLatin];
 }
 
 function ruleLine(rule, text = locale.order.rules[rule]) {
