@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
+import { languages } from "../public/assets/i18n.js";
 
 const site = mkdtempSync(join(tmpdir(), "tageswort-site-"));
 const port = 8900 + Math.floor(Math.random() * 90);
@@ -16,6 +17,8 @@ before(async () => {
   writeFileSync(join(site, "bible/web-catholic/JHN/3.json"), JSON.stringify({ 16: "For God so loved the world" }));
   writeFileSync(join(site, "index.html"), "<!doctype html><title>Tageswort</title>");
   writeFileSync(join(site, "assets/site.js"), "export {};");
+  mkdirSync(join(site, "about"));
+  writeFileSync(join(site, "about/index.html"), "<!doctype html><title>About</title>");
   mkdirSync(join(site, "novenas"), { recursive: true });
   writeFileSync(join(site, "novenas/index.json"), "{}");
   writeFileSync(join(site, ".git/HEAD"), "secret");
@@ -43,6 +46,23 @@ test("pages carry a strict content security policy", async () => {
   }
   assert.equal(response.headers.get("cache-control"), "no-cache, no-transform");
   assert.doesNotMatch(response.headers.get("server"), /Python/);
+});
+
+// Without this, a search engine takes the home page in German for a copy of the English one and leaves it out.
+test("each page names the one address that search engines should list", async () => {
+  const link = async (path, options) => (await fetch(base + path, { redirect: "manual", ...options })).headers.get("link");
+  const names = (url) => `<https://tageswort.com/${url}>; rel="canonical"`;
+  for (const code of Object.keys(languages)) {
+    const own = names(code === "en" ? "" : `?lang=${code}`);
+    assert.equal(await link(`/?lang=${code}`), own, code);
+    assert.equal(await link(`/?calendar=nz&lang=${code}&repertoire=default-de`), own, `a community link in ${code}`);
+  }
+  for (const path of ["/", "/index.html", "/?calendar=ie", "/?code=one-time", "/?lang=xx", "/?lang=%0d%0aX-Evil:1"]) assert.equal(await link(path), names(""), path);
+  assert.equal(await link("/?lang=tl"), names("?lang=fil"));
+  for (const path of ["/about/", "/about/index.html", "/about/?lang=de", "/x/../about/"]) assert.equal(await link(path), names("about/"), path);
+  const modified = (await fetch(`${base}/`)).headers.get("last-modified");
+  assert.equal(await link("/?lang=de", { headers: { "If-Modified-Since": modified } }), names("?lang=de"));
+  for (const path of ["/about", "/assets/site.js", "/api/account.json", "/api/", "/missing/", "/.git/HEAD"]) assert.equal(await link(path), null, path);
 });
 
 test("versioned assets are cached for a year", async () => {

@@ -3,10 +3,11 @@
 
     python3 serve.py --port 8805 --directory "$HOME/Library/Application Support/Tageswort/site"
 
-It differs from `python3 -m http.server` in four ways: every response carries
-security headers, directories are never listed, files whose name starts with
-a dot are never served, and the log leaves out query strings, which can hold
-one-time sign-in codes.
+It differs from `python3 -m http.server` in five ways: every response carries
+security headers, pages name the address that search engines should list,
+directories are never listed, files whose name starts with a dot are never
+served, and the log leaves out query strings, which can hold one-time sign-in
+codes.
 """
 import argparse
 import json
@@ -20,6 +21,9 @@ YEAR = 365 * 24 * 60 * 60
 # Data files change with a release, a new reflection, or a news run. Ten minutes lets
 # Cloudflare answer most requests while every change still arrives within ten minutes.
 DATA = "public, max-age=600"
+SITE = "https://tageswort.com/"
+# The home page is one file in every language. English has the address without ?lang=.
+LANGUAGES = {"de", "es", "fil", "fr", "id", "it", "nl", "pt"}
 
 
 def account_origin(directory, cache={}):
@@ -59,6 +63,21 @@ def cache_control(path, query, status):
     # also reach the reader unchanged: no scripts injected on the way, which the page's
     # content security policy would refuse anyway.
     return "no-cache, no-transform"
+
+
+def canonical(name, query):
+    """The address of a page for search engines, without a calendar, a song list, or a sign-in code.
+
+    `name` is the page's file in the site's folder. Other files have no such address.
+    """
+    folder, file = os.path.split(name)
+    if file != "index.html":
+        return ""
+    if folder:
+        return f"{SITE}{folder}/"
+    language = parse_qs(query).get("lang", [""])[0].lower()
+    language = "fil" if language == "tl" else language
+    return f"{SITE}?lang={language}" if language in LANGUAGES else SITE
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -104,9 +123,20 @@ class Handler(SimpleHTTPRequestHandler):
             "Cross-Origin-Opener-Policy": "same-origin",
             "Cache-Control": cache_control(address.path, address.query, getattr(self, "_status", 200)),
         }
+        page = self.canonical_address(address.query)
+        if page:
+            headers["Link"] = f'<{page}>; rel="canonical"'
         for name, value in headers.items():
             self.send_header(name, value)
         super().end_headers()
+
+    def canonical_address(self, query):
+        if getattr(self, "_status", 200) not in (HTTPStatus.OK, HTTPStatus.NOT_MODIFIED):
+            return ""
+        file = self.translate_path(self.path)
+        if os.path.isdir(file):
+            file = os.path.join(file, "index.html")
+        return canonical(os.path.relpath(file, self.directory), query)
 
     def log_request(self, code="-", size="-"):
         path = urlsplit(self.path).path if hasattr(self, "path") else "-"

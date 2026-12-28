@@ -82,7 +82,7 @@ Still open are the roles in a team, how members are invited and removed, and the
 
 ## Publishing
 
-The public Cloudflare tunnel points at the Delphi static origin on port 8805. The live document root is `~/Library/Application Support/Tageswort/site`. The live site is served by `serve.py`, which adds security headers such as a content security policy, never lists directories, never serves hidden files, and keeps sign-in codes out of its log. The policy allows connections only to this site and to the sign-in service in `api/account.json`, so restart the server after changing that address. The LaunchAgent `com.tageswort.public-origin` runs a copy next to the live folder, so changes in this repository only take effect on the next update:
+The public Cloudflare tunnel points at the Delphi static origin on port 8805. The live document root is `~/Library/Application Support/Tageswort/site`. The live site is served by `serve.py`, which adds security headers such as a content security policy, never lists directories, never serves hidden files, and keeps sign-in codes out of its log. It also names the canonical address of each page in a `Link` header, because the home page is one file for every language. The policy allows connections only to this site and to the sign-in service in `api/account.json`, so restart the server after changing that address. The LaunchAgent `com.tageswort.public-origin` runs a copy next to the live folder, so changes in this repository only take effect on the next update:
 
 ```sh
 /opt/homebrew/bin/python3 "$HOME/Library/Application Support/Tageswort/serve.py" --port 8805 --bind 127.0.0.1 --directory "$HOME/Library/Application Support/Tageswort/site"
